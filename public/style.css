@@ -24,7 +24,7 @@ section { padding-top: clamp(3.5rem, 8vw, 6rem); }
 .controls label, legend { display: block; font-size: 1rem; color: var(--soft); padding: 0; margin-bottom: .3rem; }
 fieldset { border: 0; margin: 0; padding: 0; }
 select { font: 600 1.125rem/1.2 var(--text); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 3px; padding: .6rem .7rem; max-width: 100%; min-height: 2.9rem; }
-.switch { display: flex; }
+.switch { display: flex; } .switch label { display: grid; place-content: center; }
 .switch input { position: absolute; opacity: 0; }
 .switch label { margin: 0; color: var(--ink); font-weight: 600; font-size: 1.125rem; line-height: 1.2; padding: .72rem 1rem; border: 1.5px solid var(--ink); cursor: pointer; background: var(--sheet); min-height: 2.9rem; }
 .switch label:first-of-type { border-radius: 3px 0 0 3px; border-right: 0; }
@@ -67,7 +67,7 @@ button:hover { background: var(--ink); color: #fff; }
 .plot { margin: 1.6rem 0 .5rem; }
 .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
 .plot text { font: 400 16px var(--text); fill: var(--ink); }
-.plot .m { fill: var(--soft); }
+@media (max-width: 700px) { .plot text { font-size: 15px; } }
 .plot .row:hover rect.bg { fill: #ebe6f1; }
 .key.dots i { border-radius: 50%; } .key .o { border: 2px solid var(--ink); } .key .p { background: var(--order); }
 .notes { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 3.5rem; margin-top: 1.4rem; color: var(--soft); font-size: 1rem; } .notes b { color: var(--ink); }
