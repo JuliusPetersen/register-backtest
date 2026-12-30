@@ -1,0 +1,212 @@
+{
+ "ada-support/4gl42x0j9y99@azure-2026-02-02": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a messaging integration."
+ },
+ "ada-support/c3xc6k92d7lg@gcp-2026-09-01": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a voice provider."
+ },
+ "ada-support/hwfb6ptkwtzy@azure-2025-10-29": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a voice provider."
+ },
+ "adapty/1kgq8x23d71p@aws-2026-11-11": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: hardware maintenance at a hosting provider in the US."
+ },
+ "akamai/4g8m4k9l3xwj@azure-2025-09-26": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a network provider in India."
+ },
+ "anthropic/6xskhw7rn4tf@gcp-2026-08-20": {
+  "is": "none",
+  "read": "named",
+  "why": "The text blames another kind of supplier, not the failed cloud: connectors to Google Docs and Sheets."
+ },
+ "arctic-wolf/x3xm55z9vnks@azure-2026-07-23": {
+  "is": "none",
+  "read": "named",
+  "why": "The text blames another kind of supplier, not the failed cloud: ESET and Office 365 feeds."
+ },
+ "artera/83k99h84dfnh@gcp-2025-06-12": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a phone partner."
+ },
+ "buildkite/9hd5d7qxhtq4@gcp-2026-09-01": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: an email provider."
+ },
+ "callrail/hd4b5qp8pn9p@gcp-2026-09-01": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a phone vendor."
+ },
+ "circleci/wzg0fsnzs7hq@azure-2026-02-02": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: an email provider."
+ },
+ "clarify/ph8plp1v0rpn@cloudflare-2025-11-18": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a notification provider."
+ },
+ "cm-com/kwl260ys860w@azure-2026-12-13": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a bank."
+ },
+ "digitalocean/7vlmhcd05d8x@azure-2025-09-26": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a network provider in Bangalore."
+ },
+ "digitalocean/p3zyn7c4jyx7@aws-2026-05-08": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: the certificate provider Let's Encrypt."
+ },
+ "easypost/y5kwkb6v1kq8@azure-2026-07-23": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: the network of its own data centre."
+ },
+ "github/3frb6d8ttxj6@azure-2026-12-13": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a database it moved to another region."
+ },
+ "github/9klytnsknx20@aws-2025-10-20": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: an AI model provider."
+ },
+ "grafana/x84fc9x32w3b@aws-2026-11-11": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a cloud database in a US region, while the outage was in Tokyo."
+ },
+ "infobip/6s4vyx2mn14d@aws-2025-10-20": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: the messaging service Viber."
+ },
+ "iproyal/ftbmrkhx5vdt@azure-2026-12-13": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: an internet provider in Brazil."
+ },
+ "iterable/0nmhc376178n@azure-2025-10-09": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a defect at a vendor."
+ },
+ "jamf/schmxx747glh@cloudflare-2025-11-18": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a login provider."
+ },
+ "lattice/5zy83dgrrvh7@azure-2026-02-02": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: the notification provider Courier."
+ },
+ "link-mobility-group-asa/fy573w0n2tj9@gcp-2026-10-20": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a phone network."
+ },
+ "livekit/wfwdx9wrq319@aws-2026-11-11": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: an AI model provider."
+ },
+ "livekit/xkcpnmycy5m3@aws-2026-03-01": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a phone provider."
+ },
+ "mews/v6jm7cg2tjrl@gcp-2025-06-12": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text says its own service was not affected."
+ },
+ "new-relic/hvrk72hwhbhp@aws-2026-03-01": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: delays in the US and EU, while the outage was in the Gulf."
+ },
+ "omnea/33dh1kl51wrk@aws-2026-05-08": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: the database provider Hasura."
+ },
+ "opentag/jdx03s6zcc0v@gcp-2026-10-20": {
+  "is": "none",
+  "read": "named",
+  "why": "The text blames another kind of supplier, not the failed cloud: a Google rate limit."
+ },
+ "parentsquare/4m51yl3h863m@gcp-2026-09-01": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: an SMS provider."
+ },
+ "productboard/vdxy1yltj8n0@aws-2026-03-01": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a payment provider."
+ },
+ "scaleway/d0dq7b4qp6m6@azure-2026-12-13": {
+  "is": "none",
+  "read": "named",
+  "why": "The text blames another kind of supplier, not the failed cloud: Microsoft blocking its mail servers."
+ },
+ "snyk/xq9894k8gnjk@azure-2025-10-09": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a webhook vendor."
+ },
+ "spond/qv0vq6498749@aws-2026-05-08": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: an SMS provider."
+ },
+ "stripe/kjn6f9xs515n@gcp-2026-10-20": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: Revolut."
+ },
+ "strongdm/ct3yjzs9h6gy@aws-2026-01-28": {
+  "is": "none",
+  "read": "named",
+  "why": "The text says the cause was a faulty release of its own."
+ },
+ "trackvia/tcg7xrn708vm@azure-2026-02-02": {
+  "is": "none",
+  "read": "named",
+  "why": "The text blames another kind of supplier, not the failed cloud: email delivery to Microsoft 365 mailboxes."
+ },
+ "vanta/32y0h6nd0d80@azure-2026-02-02": {
+  "is": "none",
+  "read": "named",
+  "why": "The text blames another kind of supplier, not the failed cloud: notifications to Slack and Teams."
+ },
+ "webflow/t84031v054np@aws-2026-03-01": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: purchases at a payment provider."
+ },
+ "zoom/ptq9slypf8wy@gcp-2026-09-01": {
+  "is": "none",
+  "read": "named",
+  "why": "The text blames another kind of supplier, not the failed cloud: its own add-on for Google Workspace."
+ }
+}

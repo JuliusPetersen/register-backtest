@@ -6,7 +6,21 @@ from match import *
 spec = importlib.util.spec_from_file_location('status', 'scripts/02_status.py'); status = importlib.util.module_from_spec(spec); spec.loader.exec_module(status)
 O = json.load(open('data/outages.json'))['outages']; W = {o['id']: window(o) for o in O}
 L = {s['slug']: s for s in json.load(open('data/lists.json'))}; chain = json.load(open('data/chain.json'))
-H = [h for h in json.load(open('.cache/history.json')) if 'error' not in h]
+def one_per_page(H):
+    """Brands of one group share a status page. Keep the brand whose own domain the page runs on, else the one with the longest list."""
+    best = {}
+    for h in H:
+        s = L.get(h['slug'])
+        if not s: continue
+        own = s['domain'].split('.')[0] in h['base']
+        key = (own, len(s['rows']), h['slug'])
+        if h['base'] not in best or key > best[h['base']][0]: best[h['base']] = (key, h)
+    seen = {}                            # the same page under two addresses has the same incidents
+    for _, h in sorted(best.values(), key=lambda x: x[0], reverse=True):
+        sig = tuple(i['code'] for i in h['incidents'][:5]) or h['slug']
+        seen.setdefault(sig, h)
+    return sorted(seen.values(), key=lambda h: h['slug'])
+H = one_per_page([h for h in json.load(open('.cache/history.json')) if 'error' not in h])
 AREA = dict(US=r'united states|\busa?\b|u\.s\.|america', CH=r'switzerland|\bch\b', IE=r'ireland|\bie\b|\beu\b|\beea\b|europe', GB=r'united kingdom|\buk\b|\bgb\b|england|britain', JP=r'japan|\bjp\b|asia|apac', AE=r'emirates|\buae\b|\bae\b|middle east')
 WORLD = r'global|world|various|multiple|all regions|any'
 ROLE = r'host|infrastruct|cloud|server|storage|comput|data ?cent|databas|platform|cdn|content delivery|network|dns|firewall|waf|security|ddos|backup|iaas|paas'
@@ -42,7 +56,7 @@ def main():
             base = [any(window(o, k)[0] <= t <= window(o, k)[1] for t, _ in inc) for k in ks]
             for i in inside: need[(h['slug'], i['code'])] = h['base'] + '/incidents/%s.json' % i['code']
             out.append(dict(slug=h['slug'], outage=o['id'], rules=rules(s, o), codes=[i['code'] for i in inside], base=[sum(base), len(base)]))
-    print(len(out), 'supplier and outage pairs,', len(need), 'incident texts,', dict(skipped), flush=True)
+    print(len(H), 'suppliers,', len(out), 'supplier and outage pairs,', len(need), 'incident texts,', dict(skipped), flush=True)
     keys = list(need)
     with cf.ThreadPoolExecutor(10) as ex: txt = dict(zip(keys, ex.map(lambda k: status.get(need[k]), keys)))
     inc = {}

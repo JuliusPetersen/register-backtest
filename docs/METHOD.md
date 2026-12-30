@@ -37,3 +37,12 @@ The first sample came from a smaller vendor map. 119 of its 127 suppliers named 
 4. *Chain*: it names the provider, or it names a company whose own list names the provider.
 
 A rule is good when many of the suppliers it warns about are hit, and few suppliers it stays silent about are hit.
+
+## Second change on 30 December 2026, after the first match and before rule 5 was computed
+
+**Reading errors.** I read the notices behind all matches that did not name the provider, and all matches of the 18 smaller outages. Those that blame something else, such as an SMS provider or a bank, no longer count as hits. Each one is listed with its reason in `data/corrections.json`. Matches that name the provider in the four largest outages were only sampled.
+
+**Rule 5, Provider and past incident.** The first match showed that rules 1 to 4 warn hundreds of suppliers for outages that hit a handful. Supervisors plan to link the register with incident reports, so I test that idea as well.
+- *Provider and past incident*: the supplier names the provider, and an earlier incident of its own, in an earlier outage from the list, was blamed on the same provider. It uses only what was known on the day. It cannot be tested for the first outage of a provider.
+
+**A trap, and the control for it.** Some companies write more on their status page than others. Rule 5 could simply find the talkative ones. The control group therefore holds suppliers that name the provider and blamed a *different* provider in an earlier outage. They are just as talkative. Rule 5 only means something if it beats this control group.
