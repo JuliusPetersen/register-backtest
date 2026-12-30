@@ -30,7 +30,7 @@ def history(v):
             for i in m['incidents']: inc.append(dict(code=i['code'], name=i['name'], impact=i['impact'], ts=i['timestamp'], year=m['year'], msg=i['message'][:400]))
     return dict(slug=v['slug'], base=base, tz=tz, created=created, months=months, incidents=inc)
 if __name__ == '__main__':
-    todo = json.load(open('data/lists.json'))
+    todo = json.load(open('.cache/lists.json'))
     with cf.ThreadPoolExecutor(20) as ex: res = list(ex.map(history, todo))
     json.dump(res, open('.cache/history.json', 'w'))
     ok = [r for r in res if 'error' not in r]

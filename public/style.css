@@ -9,17 +9,17 @@ html { color-scheme: light; scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.55 var(--text); }
 main, footer { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; }
 h1, h2, h3 { font-family: var(--cond); font-weight: 800; line-height: 1.02; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(2.9rem, 8.4vw, 6.25rem); max-width: 14ch; padding-top: clamp(2rem, 6vw, 4.5rem); }
-h2 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); max-width: 24ch; margin-bottom: 1.1rem; }
+h1 { font-size: clamp(2.9rem, 7.6vw, 5.25rem); max-width: 21ch; padding-top: clamp(1.75rem, 4vw, 2.75rem); }
+h2 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); max-width: 32ch; margin-bottom: 1.1rem; }
 h3 { font-size: 1.4rem; margin: 1.75rem 0 .35rem; }
 p { max-width: 41rem; margin: 0 0 1rem; }
 a { color: var(--order); text-decoration-thickness: 1px; text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--order); outline-offset: 3px; }
 section { padding-top: clamp(3.5rem, 8vw, 6rem); }
-.lede { font-size: clamp(1.2rem, 2vw, 1.4rem); line-height: 1.45; max-width: 46rem; margin: 1.5rem 0 0; }
+.lede { font-size: clamp(1.2rem, 1.9vw, 1.35rem); line-height: 1.45; max-width: 52rem; margin: 1.25rem 0 0; }
 
-.desk { padding-top: 2.75rem; }
+.desk { padding-top: 2.25rem; }
 .controls { display: flex; flex-wrap: wrap; gap: 1.1rem 2.5rem; align-items: end; }
 .controls label, legend { display: block; font-size: 1rem; color: var(--soft); padding: 0; margin-bottom: .3rem; }
 fieldset { border: 0; margin: 0; padding: 0; }
@@ -31,10 +31,11 @@ select { font: 600 1.125rem/1.2 var(--text); color: var(--ink); background: var(
 .switch label:last-of-type { border-radius: 0 3px 3px 0; }
 .switch input:checked + label { background: var(--ink); color: #fff; }
 .switch input:focus-visible + label { outline: 3px solid var(--order); outline-offset: 3px; }
-.answer { font-family: var(--cond); font-weight: 700; font-size: clamp(1.6rem, 3.6vw, 2.35rem); line-height: 1.12; margin: 2rem 0 .4rem; max-width: 34ch; text-wrap: balance; }
-.about { color: var(--soft); margin-bottom: 1.2rem; }
+.answer { font-family: var(--cond); font-weight: 700; font-size: clamp(1.6rem, 3.6vw, 2.35rem); line-height: 1.12; margin: 1.6rem 0 .3rem; max-width: none; text-wrap: balance; }
+.about { color: var(--soft); margin-bottom: 1.1rem; max-width: 60rem; }
 .field { position: relative; }
 .cell { position: absolute; left: 0; top: 0; background: var(--idle); border-radius: 2px; transition: transform .8s cubic-bezier(.3, 0, .1, 1), background-color .2s; }
+.still .cell { transition: none; }
 .cell.on { background: var(--called); }
 .cell.hit { background: var(--paper); box-shadow: inset 0 0 0 2px var(--hit); }
 .cell.hit.on { background: var(--hit); }

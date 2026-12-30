@@ -18,7 +18,7 @@
 <main>
 <header>
   <h1>A cloud provider fails. Whom do you call first?</h1>
-  <p class="lede">A supplier register lists everyone who uses the failed provider. In <span data-n="outages">18</span> real outages those were <span data-n="named_min">307</span> to <span data-n="named_max">668</span> software companies at a time, and <span data-n="silent_pct">97</span>% of them never reported a problem. If you go through the register from A to Z, 50 calls per outage reach <span data-n="az50">26</span> of the <span data-n="hit">229</span> companies that were hit. If you start with those the same provider has hurt before, they reach <span data-n="order50">88</span>.</p>
+  <p class="lede">A supplier register shows everyone who uses the failed provider. That is usually far too many. In <span data-n="outages">18</span> real outages, <span data-n="silent_pct">97</span>% of the software companies on such a list never reported a problem. Going through the list from A to Z, 50 calls per outage reach <span data-n="az50">26</span> of the <span data-n="hit">228</span> companies that were hit. Starting with those the same provider has hurt before, they reach <span data-n="order50">88</span>.</p>
 </header>
 
 <section class="desk" aria-label="Try it on a real outage">
@@ -26,7 +26,7 @@
     <div><label for="outage">Outage</label><select id="outage"></select></div>
     <fieldset><legend>Order of the calls</legend>
       <div class="switch">
-        <input type="radio" name="order" id="o-az" value="az"><label for="o-az">Register, A to Z</label>
+        <input type="radio" name="order" id="o-az" value="az"><label for="o-az">A to Z</label>
         <input type="radio" name="order" id="o-past" value="past" checked><label for="o-past">Past incidents first</label>
       </div>
     </fieldset>
@@ -43,7 +43,7 @@
     <table aria-labelledby="sheet-title"><thead><tr><th scope="col">Call</th><th scope="col">Company</th><th scope="col">Why it is here</th><th scope="col">What its status page said</th></tr></thead><tbody id="rows"></tbody></table>
     <button type="button" id="more"></button>
   </div>
-  <p class="note">A company counts as hit when its own status page opened an incident during the outage and blamed the provider, or a cloud provider without giving a name. Every orange square links to that notice in the call list.</p>
+  <p class="note">Past incidents first means sorted by the number of earlier outages for which a company blamed this provider, then by the number of notices it has published. It only uses what was known when the outage began. A company counts as hit when its own status page opened an incident during the outage and blamed the provider, or a cloud provider without giving a name. Every orange square links to that notice in the call list.</p>
 </section>
 
 <section>
@@ -51,22 +51,22 @@
   <p>Each row is one outage. The bar ends at the number of companies that were hit. The dots show how many of them 50 calls reach.</p>
   <ul class="key dots"><li><i class="c"></i>register alone, average order</li><li><i class="p"></i>past incidents first</li></ul>
   <div class="plot" id="plot"></div>
-  <p>In <span data-n="zero_word">two</span> outages nobody in the sample blamed the provider, so every call would have been wasted. On 6 November 2026 the sorted list did worse than chance. The last <span data-n="fwd_outages_word">six</span> outages are the hardest test, because the supplier lists were already on file before they began. There 50 calls reach <span data-n="fwd50">19</span> of <span data-n="fwd_hit">36</span> hit companies, against <span data-n="fwd_register50">4</span> with the register alone.</p>
+  <p>In <span data-n="zero_word">two</span> outages nobody in the sample blamed the provider, so every call would have been wasted. On 7 February and 6 November 2026 a few companies were hit, but none of them was among the first 50. The last <span data-n="fwd_outages_word">six</span> outages are the hardest test, because the supplier lists were already on file before they began. There 50 calls reach <span data-n="fwd50">19</span> of <span data-n="fwd_hit">35</span> hit companies, against <span data-n="fwd_register50">4</span> with the register alone.</p>
 </section>
 
 <section>
   <h2>Does this only find the companies that write a lot?</h2>
-  <p>Partly, yes. Some companies report every hiccup and others report nothing. Sorting by the plain number of past notices, whatever they were about, reaches <span data-n="writes50">71</span> hit companies in 50 calls. Sorting only by past incidents on the failed provider reaches <span data-n="past50">70</span>. The list above uses both and reaches <span data-n="order50">88</span>.</p>
-  <p>So I compared companies that write equally much. In each of the four groups below, those with a past incident on the same provider were hit more often. Taken together their odds are <span data-n="odds">4.7</span> times as high (95% interval <span data-n="odds_lo">3.2</span> to <span data-n="odds_hi">6.9</span>).</p>
+  <p>Partly, yes. Some companies report every hiccup and others report nothing. Sorting by the plain number of past notices, whatever they were about, reaches <span data-n="writes50">70</span> hit companies in 50 calls. Sorting only by past incidents on the failed provider reaches <span data-n="past50">70</span>. The list above uses both and reaches <span data-n="order50">88</span>.</p>
+  <p>So I compared companies that write equally much. In each of the four groups below, those with a past incident on the same provider were hit more often. Taken together their odds are <span data-n="odds">4.8</span> times as high (95% interval <span data-n="odds_lo">3.3</span> to <span data-n="odds_hi">7.1</span>).</p>
   <ul class="key dots"><li><i class="c"></i>no past incident on this provider</li><li><i class="p"></i>past incident on this provider</li></ul>
   <div class="plot" id="talk"></div>
 </section>
 
 <section>
-  <h2>Two things the register gets wrong</h2>
+  <h2>What the register cannot tell you</h2>
   <div class="two">
-    <div><h3>The country can hide the right companies</h3>
-      <p>Google's London data centres failed on 20 October 2026. If you only call companies whose list places Google in the UK, somewhere worldwide or gives no place, <span data-n="london_place_n">149</span> of <span data-n="london_n">555</span> remain. Only <span data-n="london_place_k">2</span> of the <span data-n="london_k">12</span> hit companies are among them. The others had written down another country, often the United States.</p></div>
+    <div><h3>Where the company really runs</h3>
+      <p>The register also has a country field, so I tried that too. When Azure failed in Switzerland, it cut the list from <span data-n="swiss_n">307</span> to <span data-n="swiss_place_n">105</span> companies and kept all <span data-n="swiss_k_word">six</span> that were hit. When Google failed in London, it cut the list from <span data-n="london_n">555</span> to <span data-n="london_place_n">169</span> and lost <span data-n="london_lost_word">five</span> of <span data-n="london_k">11</span>. Their lists named the United States, Ireland or simply Europe.</p></div>
     <div><h3>Some dependencies are missing</h3>
       <p>When Cloudflare failed on 18 November 2025, <span data-n="cf_all">154</span> companies in the sample blamed it or an unnamed provider. <span data-n="cf_silent">68</span> of them did not have Cloudflare on their list. No order of calls can fix that.</p></div>
   </div>
@@ -74,7 +74,7 @@
 
 <section>
   <h2>How a supervisor could test this on banks</h2>
-  <p>BaFin expects register data to help <a href="https://www.bafin.de/SharedDocs/Veroeffentlichungen/EN/Fachartikel/2025/fa_250115_DORA_Informationsregister_und_Anzeigepflichten_en.html">identify and warn potentially affected companies early</a>. The European supervisory authorities want to <a href="https://www.esma.europa.eu/">analyse the register together with incident reports</a>. My data covers software companies, not banks. But both sources a supervisor needs exist under the EU rules on digital resilience (DORA), and they share a key.</p>
+  <p>BaFin expects register data to help <a href="https://www.bafin.de/SharedDocs/Veroeffentlichungen/EN/Fachartikel/2025/fa_250115_DORA_Informationsregister_und_Anzeigepflichten_en.html">identify and warn potentially affected companies early</a>. The European supervisory authorities want to <a href="https://www.eba.europa.eu/sites/default/files/2026-06/29b60c21-4ff3-4e1e-9308-7c8225d5cc01/ESAs%202025%20report%20on%20major%20ICT-related%20incidents.pdf">analyse the register together with incident reports</a>. My data covers software companies, not banks. But both sources a supervisor needs exist under the EU rules on digital resilience (DORA), and they share a key.</p>
   <ol class="steps">
     <li>Take past major incident reports. <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/302/oj/eng">Field 2.8</a> gives the name and identification code of the provider that caused the incident.</li>
     <li>Match that code with column B_05.02.0030 in the <a href="https://eur-lex.europa.eu/eli/reg_impl/2024/2956/oj/eng">register of information</a>. It lists every provider in the supply chain, with its rank.</li>
@@ -91,10 +91,10 @@
     <li>A silent status page does not prove that nothing happened. The real number of hit companies is higher.</li>
     <li>The public lists only cover subcontractors that handle personal data. A register under DORA is broader.</li>
     <li>The index I used has kept its lists since September 2026. For older outages I had to use a list that was read later.</li>
-    <li>I chose the final order after seeing the first results. The outages after 21 September 2026 are the cleanest check, but they only contain <span data-n="fwd_hit">36</span> hit companies.</li>
+    <li>I chose the final order after seeing the first results. The outages after 21 September 2026 are the cleanest check, but they only contain <span data-n="fwd_hit">35</span> hit companies.</li>
     <li>Nobody who works in supervision has tried this yet.</li>
   </ul>
-  <details><summary>How I built it</summary><p>I took <span data-n="outages_all">22</span> outages of AWS, Microsoft, Google Cloud and Cloudflare from June 2025 to December 2026, each at least two hours long and dated by the provider itself. For every company I read its status history and the text of each incident that opened between one hour before an outage and two hours after it. The first outage of each provider is left out of the results, because there is no past to sort by. I checked the unclear notices by hand and removed <span data-n="read">59</span> that blamed something else, such as an SMS provider. Each one is listed with its reason in the code. The method was written down before the results, and every later change is dated in the same file.</p></details>
+  <details><summary>How I built it</summary><p>I took <span data-n="outages_all">22</span> outages of AWS, Microsoft, Google Cloud and Cloudflare from June 2025 to December 2026, each at least two hours long and dated by the provider itself. For every company I read its status history and the text of each incident that opened between one hour before an outage and two hours after it. The first outage of each provider is left out of the results, because there is no past to sort by. I checked the unclear notices by hand and removed <span data-n="read">60</span> that blamed something else, such as an SMS provider. Each one is listed with its reason in the code. The method was written down before the results, and every later change is dated in the same file.</p></details>
   <details><summary>What exists already</summary><p><a href="https://thirdpartyindex.com/">Third Party Index</a> collects the subcontractor lists and shows which companies report trouble while a provider is down. <a href="https://github.com/dharmeshdev1/mercalli">Mercalli</a> estimates who is hit from technical traces such as DNS. I found no published test of how well a register itself predicts who is hit, or of sorting it by past incidents.</p></details>
   <details><summary>Sources and data</summary><p>The subcontractor lists come from <a href="https://thirdpartyindex.com/">Third Party Index</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with my own selection and matching. Incidents come from the public status page of each company. Outage times come from the reports of the four providers, linked above for each outage. You can <a href="data.json" download>download the data of this page</a>.</p></details>
 </section>

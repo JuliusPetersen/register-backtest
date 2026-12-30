@@ -9,7 +9,7 @@ let D, O, by, cells = new Map(), shown = 10;
 function why(i) {
   const p = PROVIDER[O.provider], past = O.past[i], n = O.notices[O.order.indexOf(i)];
   if ($('o-az').checked) return `Has ${p} on its list`;
-  return past ? `Hurt by ${p} ${past.length === 1 ? 'once' : past.length + ' times'} before (${past.map(x => day(D.past_labels[x][1])).join(', ')}), ${many(n, 'notice')} in all` : `No past incident on ${p}, ${many(n, 'notice')} in all`;
+  return past ? `${past.length === 1 ? '1 past incident' : past.length + ' past incidents'} on ${p}, ${many(n, 'notice')} in all` : `No past incident on ${p}, ${many(n, 'notice')} in all`;
 }
 function place() {
   const list = by[document.querySelector('[name=order]:checked').value], g = grid($('field').clientWidth, list.length);
@@ -38,7 +38,7 @@ function choose(id) {
   for (const c of O.order) { const e = el('div', null, 'cell' + (O.hit[c] ? ' hit' : '')); e.dataset.c = c; cells.set(c, e); $('field').append(e); }
   $('calls').max = O.order.length;
   const about = $('about'), a = el('a', 'Report by the provider'); a.href = O.source; a.rel = 'noopener';
-  about.replaceChildren(`${O.order.length} companies have ${PROVIDER[O.provider]} on their list. The outage lasted about ${many(hours(O.start, O.end), 'hour')}. `, a, O.outside ? `. Not shown are ${many(O.outside, 'hit company', 'hit companies')} without ${PROVIDER[O.provider]} on the list.` : '.');
+  about.replaceChildren(`${O.order.length} companies have ${PROVIDER[O.provider]} on their list. The outage lasted about ${many(hours(O.start, O.end), 'hour')}. `, a, O.outside ? `. ${O.outside === 1 ? 'One more company was hit but does' : O.outside + ' more companies were hit but do'} not have ${PROVIDER[O.provider]} on the list, so nobody would call ${O.outside === 1 ? 'it' : 'them'}.` : '.');
   place(); count(); table();
 }
 function tip(e) {
@@ -48,13 +48,13 @@ function tip(e) {
   const r = e.target.getBoundingClientRect(), w = t.offsetWidth; t.style.left = Math.max(8, Math.min(r.left + scrollX, scrollX + document.documentElement.clientWidth - w - 8)) + 'px'; t.style.top = r.bottom + scrollY + 8 + 'px';
 }
 function chart(host, rows, max, label, unit) {
-  const W = host.clientWidth, narrow = W < 620, left = narrow ? 0 : 255, right = narrow ? 86 : 110, H = narrow ? 56 : 34, x = v => left + v / max * (W - left - right), s = svg('svg', { viewBox: `0 0 ${W} ${rows.length * H + 4}`, role: 'img', 'aria-label': label });
+  const W = host.clientWidth, narrow = W < 620, left = narrow ? 0 : 385, right = narrow ? 86 : 110, H = narrow ? 56 : 34, x = v => left + v / max * (W - left - right), s = svg('svg', { viewBox: `0 0 ${W} ${rows.length * H + 4}`, role: 'img', 'aria-label': label });
   rows.forEach((r, i) => {
     const g = svg('g', { class: 'row' }), y = i * H + (narrow ? 40 : H / 2);
     g.append(svg('rect', { class: 'bg', x: 0, y: i * H, width: W, height: H, fill: 'transparent' }), svg('text', { x: 0, y: narrow ? i * H + 22 : y + 5 }, r.name));
     if (r.all != null) g.append(svg('line', { x1: x(0), x2: x(r.all), y1: y, y2: y, stroke: '#ddd6e4', 'stroke-width': 10 }));
-    g.append(svg('line', { x1: x(Math.min(r.a, r.b)), x2: x(Math.max(r.a, r.b)), y1: y, y2: y, stroke: '#26152f', 'stroke-width': 1.5 }));
-    g.append(svg('circle', { cx: x(r.a), cy: y, r: 6, fill: '#a898b8', stroke: '#f5f3f8', 'stroke-width': 2 }), svg('circle', { cx: x(r.b), cy: y, r: 7, fill: '#6b3fa0', stroke: '#f5f3f8', 'stroke-width': 2 }));
+    if (r.all !== 0) g.append(svg('line', { x1: x(Math.min(r.a, r.b)), x2: x(Math.max(r.a, r.b)), y1: y, y2: y, stroke: '#26152f', 'stroke-width': 1.5 }));
+    if (r.all !== 0) g.append(svg('circle', { cx: x(r.a), cy: y, r: 6, fill: '#a898b8', stroke: '#f5f3f8', 'stroke-width': 2 }), svg('circle', { cx: x(r.b), cy: y, r: 7, fill: '#6b3fa0', stroke: '#f5f3f8', 'stroke-width': 2 }));
     g.append(svg('text', { x: W, y: y + 5, 'text-anchor': 'end' }, unit(r)), svg('title', {}, r.title)); s.append(g);
   });
   host.replaceChildren(s);
@@ -73,3 +73,10 @@ $('more').addEventListener('click', () => { shown = shown < 50 ? 50 : O.order.le
 $('field').addEventListener('pointerover', tip); $('field').addEventListener('pointerleave', () => { $('tip').hidden = true; }); $('field').addEventListener('click', tip);
 let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; place(); charts(); } });
 choose(D.outages.at(-1).id); charts();
+// One movement on load: the list starts from A to Z and then sorts itself, unless the reader was faster or prefers no motion.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let own = false; for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => { own = true; }, { once: true });
+  const set = id => { $(id).checked = true; place(); count(); table(); };
+  $('field').classList.add('still'); set('o-az'); requestAnimationFrame(() => requestAnimationFrame(() => $('field').classList.remove('still')));
+  setTimeout(() => { if (!own) set('o-past'); }, 1600);
+}

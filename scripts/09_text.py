@@ -2,7 +2,7 @@
 import json, re
 N = json.load(open('data/numbers.json')); W = 'zero one two three four five six seven eight nine ten'.split()
 V = {k: str(v) for k, v in N.items() if isinstance(v, (int, float))}
-V.update(zero_word=W[N['zero']], fwd_outages_word=W[N['fwd_outages']], london_place_n=str(N['london']['place']['n']), london_place_k=str(N['london']['place']['k']), london_n=str(N['london']['named']['n']), london_k=str(N['london']['named']['k']),
+V.update(zero_word=W[N['zero']], fwd_outages_word=W[N['fwd_outages']], swiss_n=str(N['swiss']['named']['n']), swiss_place_n=str(N['swiss']['place']['n']), swiss_k_word=W[N['swiss']['place']['k']], london_lost_word=W[N['london']['named']['k'] - N['london']['place']['k']], london_place_n=str(N['london']['place']['n']), london_n=str(N['london']['named']['n']), london_k=str(N['london']['named']['k']),
          cf_all=str(N['cf']['named']['k'] + N['cf']['silent']['k']), cf_silent=str(N['cf']['silent']['k']), odds=f"{N['odds']:.1f}")
 t = open('public/index.html').read(); seen = set()
 def fill(m): seen.add(m[1]); return f'<span data-n="{m[1]}">{V[m[1]]}</span>'

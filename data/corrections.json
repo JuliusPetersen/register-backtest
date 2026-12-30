@@ -249,6 +249,11 @@
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: Revolut."
  },
+ "stripe/wklqnr97wbqs@gcp-2026-10-20": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text blames another kind of supplier, not the failed cloud: a payment partner."
+ },
  "strongdm/15klg805cghn@aws-2025-10-20": {
   "is": "none",
   "read": "named",

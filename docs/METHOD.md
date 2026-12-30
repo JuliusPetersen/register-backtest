@@ -66,3 +66,7 @@ I compared the call order with two rivals (`scripts/06_rivals.py`). Sorting by t
 ## Third set of reading errors, 30 December 2026, found while building the page
 
 Some notices name the provider only to say that the company is not affected, or that it is watching. I searched all matches for such wording and read the results. Notices that report no problem of their own no longer count as hits. Partial problems still count. All results were computed again afterwards.
+
+## Fix of the country rule, 30 December 2026
+
+Reading the lists of the companies hit in London showed that rule 2 missed city names ("Europe West2 (London)") and wording such as "selected by customer". Both now count as a match. This makes rule 2 look better than before.
