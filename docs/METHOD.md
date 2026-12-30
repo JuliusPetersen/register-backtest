@@ -5,7 +5,7 @@
 **Why it can be tested.** Software companies publish the subcontractors they use (GDPR Article 28 lists). They also publish their own incidents on status pages. Large cloud outages are dated by the cloud providers themselves. The three together allow a back-test.
 
 ## Sample
-- Suppliers: all companies that (1) run a status page on the Statuspage platform with a public history, and (2) have a public subcontractor list that can be read. Frame: the vendor map of APProjects (CC BY 4.0) joined with list addresses from SpecStream (CC BY 4.0). No supplier is added or removed by hand after results are seen, except for documented reading errors.
+- Suppliers: every company in Third Party Index (CC BY 4.0) with at least three listed subcontractors and a status page on the Statuspage platform whose history is public back to June 2025. No supplier is added or removed by hand after results are seen, except for documented reading errors.
 - Outages: outages of AWS, Microsoft, Google Cloud and Cloudflare from June 2025 to December 2026 with a dated statement of the provider, at least two hours long, and touching general services (not one product for a small group). The list is fixed in `data/outages.json` before the match.
 
 ## Measures
@@ -25,3 +25,15 @@
 - The lists were read in December 2026, most outages are older. A check with archived lists follows where copies exist.
 - The suppliers are software companies with public pages, not the suppliers of any bank. No bank is named or examined.
 - Subcontractor lists cover personal data. A cloud that never touches personal data may be missing.
+
+## Change made on 30 December 2026 after a first look at 127 suppliers
+
+The first sample came from a smaller vendor map. 119 of its 127 suppliers named AWS, so there was almost nobody left to compare with. I widened the sample to the whole index and added the warning rules below. Both changes were committed before the match was run on the wide sample.
+
+**Warning rules.** Each rule turns the register into a list of suppliers to worry about on the day of the outage.
+1. *Provider*: the supplier's list names the provider.
+2. *Provider and country*: it names the provider and gives a location that includes the country of the failed region, or gives no location. For a global outage this equals rule 1.
+3. *Provider and role*: it names the provider for hosting or infrastructure, or gives no purpose.
+4. *Chain*: it names the provider, or it names a company whose own list names the provider.
+
+A rule is good when many of the suppliers it warns about are hit, and few suppliers it stays silent about are hit.
