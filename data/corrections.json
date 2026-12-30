@@ -64,6 +64,21 @@
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: a bank."
  },
+ "contentstack/57l45wjs31rz@azure-2026-05-29": {
+  "is": "none",
+  "read": "named",
+  "why": "The text says the company itself was not affected."
+ },
+ "customer-io/hyxvqchgrzg0@gcp-2025-06-12": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text says the company itself was not affected."
+ },
+ "databox/4kkv19swtcl1@aws-2025-10-20": {
+  "is": "none",
+  "read": "named",
+  "why": "The text says the company itself was not affected."
+ },
  "digitalocean/7vlmhcd05d8x@azure-2025-09-26": {
   "is": "none",
   "read": "upstream",
@@ -74,10 +89,20 @@
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: the certificate provider Let's Encrypt."
  },
+ "dock/jq7tjyfrvy1n@aws-2025-10-20": {
+  "is": "none",
+  "read": "named",
+  "why": "The text says the company itself was not affected."
+ },
  "easypost/y5kwkb6v1kq8@azure-2026-07-23": {
   "is": "none",
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: the network of its own data centre."
+ },
+ "envoy/ppyg5rgzn38n@gcp-2025-06-12": {
+  "is": "none",
+  "read": "upstream",
+  "why": "The text says the company itself was not affected."
  },
  "github/3frb6d8ttxj6@azure-2026-12-13": {
   "is": "none",
@@ -99,6 +124,11 @@
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: the messaging service Viber."
  },
+ "invoca/f159gtyz304s@aws-2026-05-08": {
+  "is": "none",
+  "read": "named",
+  "why": "The text says the company itself was not affected."
+ },
  "iproyal/ftbmrkhx5vdt@azure-2026-12-13": {
   "is": "none",
   "read": "upstream",
@@ -113,6 +143,11 @@
   "is": "none",
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: a login provider."
+ },
+ "jfrog/wksfd4t2vchb@aws-2026-03-01": {
+  "is": "none",
+  "read": "named",
+  "why": "The text only says that the company is watching the outage. It reports no problem of its own."
  },
  "lattice/5zy83dgrrvh7@azure-2026-02-02": {
   "is": "none",
@@ -139,6 +174,11 @@
   "read": "upstream",
   "why": "The text says its own service was not affected."
  },
+ "mongodb/fjy561l9mm35@azure-2025-10-29": {
+  "is": "none",
+  "read": "named",
+  "why": "The text says the company itself was not affected."
+ },
  "new-relic/hvrk72hwhbhp@aws-2026-03-01": {
   "is": "none",
   "read": "upstream",
@@ -159,20 +199,45 @@
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: an SMS provider."
  },
+ "ping-identity/tf74r3193cs9@cloudflare-2025-11-18": {
+  "is": "none",
+  "read": "named",
+  "why": "The text says the company itself was not affected."
+ },
  "productboard/vdxy1yltj8n0@aws-2026-03-01": {
   "is": "none",
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: a payment provider."
+ },
+ "readme/twc27sqc1k2n@gcp-2025-06-12": {
+  "is": "none",
+  "read": "named",
+  "why": "The text says the company itself was not affected."
+ },
+ "reltio/t4q3yygv3rz1@azure-2025-10-29": {
+  "is": "none",
+  "read": "named",
+  "why": "The text says the company itself was not affected."
  },
  "scaleway/d0dq7b4qp6m6@azure-2026-12-13": {
   "is": "none",
   "read": "named",
   "why": "The text blames another kind of supplier, not the failed cloud: Microsoft blocking its mail servers."
  },
+ "sisense/4jlrgc7q7vvk@cloudflare-2025-11-18": {
+  "is": "none",
+  "read": "named",
+  "why": "The text only says that the company is watching the outage. It reports no problem of its own."
+ },
  "snyk/xq9894k8gnjk@azure-2025-10-09": {
   "is": "none",
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: a webhook vendor."
+ },
+ "socure/2d0pn1ywdl6l@gcp-2025-06-12": {
+  "is": "none",
+  "read": "named",
+  "why": "The text says the company itself was not affected."
  },
  "spond/qv0vq6498749@aws-2026-05-08": {
   "is": "none",
@@ -184,10 +249,25 @@
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: Revolut."
  },
+ "strongdm/15klg805cghn@aws-2025-10-20": {
+  "is": "none",
+  "read": "named",
+  "why": "The text only says that the company is watching the outage. It reports no problem of its own."
+ },
  "strongdm/ct3yjzs9h6gy@aws-2026-01-28": {
   "is": "none",
   "read": "named",
   "why": "The text says the cause was a faulty release of its own."
+ },
+ "svix/y1sntc22ygk0@aws-2025-10-20": {
+  "is": "none",
+  "read": "named",
+  "why": "The text says the company itself was not affected."
+ },
+ "tonkean/pt1rx9gkpt6b@aws-2025-10-20": {
+  "is": "none",
+  "read": "named",
+  "why": "The text only says that the company is watching the outage. It reports no problem of its own."
  },
  "trackvia/tcg7xrn708vm@azure-2026-02-02": {
   "is": "none",
@@ -203,6 +283,11 @@
   "is": "none",
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: purchases at a payment provider."
+ },
+ "workspot/gqhmb2dsbpfm@aws-2025-10-20": {
+  "is": "none",
+  "read": "named",
+  "why": "The text says the company itself was not affected."
  },
  "zoom/ptq9slypf8wy@gcp-2026-09-01": {
   "is": "none",

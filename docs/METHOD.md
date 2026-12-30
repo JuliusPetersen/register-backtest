@@ -62,3 +62,7 @@ Rule 5 passed its control in the first table. A yes or no list is still of littl
 I compared the call order with two rivals (`scripts/06_rivals.py`). Sorting by the plain number of incidents a supplier has ever published reaches about as many hit suppliers from 50 calls on. Sorting by incidents blamed on other providers does well for the first 25 calls. So the call order alone does not prove that the past incident is what counts. The next check was therefore defined after seeing this result.
 
 **Same talkativeness.** For each outage, the suppliers that name the provider are cut into four equal groups by the number of incidents they had published before that day. Inside each group I compare those with a past incident on this provider and those without. The groups are pooled with the Mantel-Haenszel odds ratio. A value near 1 means that the past incident adds nothing.
+
+## Third set of reading errors, 30 December 2026, found while building the page
+
+Some notices name the provider only to say that the company is not affected, or that it is watching. I searched all matches for such wording and read the results. Notices that report no problem of their own no longer count as hits. Partial problems still count. All results were computed again afterwards.
