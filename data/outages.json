@@ -85,12 +85,13 @@
   {
    "id": "aws-2026-03-01",
    "provider": "aws",
-   "label": "AWS, United Arab Emirates",
+   "label": "AWS, UAE and Bahrain",
    "start": "2026-03-01T12:51",
    "end": "2026-03-02T12:51",
    "area": "AE",
    "note": "Still open. Only the first 24 hours are matched.",
-   "source": "https://health.aws.amazon.com/health/status?eventID=arn:aws:health:me-central-1::event/MULTIPLE_SERVICES/AWS_MULTIPLE_SERVICES_OPERATIONAL_ISSUE/AWS_MULTIPLE_SERVICES_OPERATIONAL_ISSUE_5E6B8_EF2498889B5"
+   "source": "https://health.aws.amazon.com/health/status?eventID=arn:aws:health:me-central-1::event/MULTIPLE_SERVICES/AWS_MULTIPLE_SERVICES_OPERATIONAL_ISSUE/AWS_MULTIPLE_SERVICES_OPERATIONAL_ISSUE_5E6B8_EF2498889B5",
+   "open": true
   },
   {
    "id": "azure-2026-04-24",
@@ -194,11 +195,13 @@
   {
    "id": "azure-2026-12-13",
    "provider": "microsoft",
-   "label": "Azure Storage, many regions",
+   "label": "Azure Storage, then Azure DNS",
    "start": "2026-12-13T17:20",
    "end": "2026-12-14T16:00",
    "area": "global",
-   "source": "https://azure.status.microsoft/en-us/status/history/?trackingid=YG6T-SK8"
+   "source": "https://azure.status.microsoft/en-us/status/history/?trackingid=YG6T-SK8",
+   "source2": "https://azure.status.microsoft/en-us/status/history/?trackingid=JR7S-M18",
+   "note": "Two outages that overlap. Storage in many regions from 17:20 on 13 December to 11:55 on 14 December, DNS in West Europe from 10:55 to 16:00 on 14 December. Notices in the overlap cannot be told apart, so both count as one."
   }
  ],
  "left_out": [

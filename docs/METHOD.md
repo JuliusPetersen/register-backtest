@@ -75,9 +75,29 @@ Reading the lists of the companies hit in London showed that rule 2 missed city 
 
 A reviewer who had not built this recomputed the numbers and read the rules. These points changed.
 
-- **A bank in the sample.** One company in the index, Banking Circle, has a bank licence. No bank should be part of this test, so it is left out. The sample has 764 companies now.
-- **Forward test.** The text above says that the lists existed before the last six outages. That was wrong for some entries. The index notes when it first saw an entry, and up to 182 entries per outage were added later. The forward test now counts only entries that were on file on the day of the outage. It finds 16 of 27 hits in 50 calls instead of 19 of 35. The final order was chosen after these outages had been seen, so this is not an independent test.
+- **A bank in the sample.** One company in the index, Banking Circle, has a bank licence. No bank should be part of this test, so it is left out.
+- **Forward test.** The text above says that the lists existed before the last six outages. That was wrong for some entries. The index notes when it first saw an entry, and up to 182 entries per outage were added later. The forward test now counts only entries that were on file on the day of the outage. The final order was chosen after these outages had been seen, so this is not an independent test.
 - **What silence means.** About 7% of the entries did open an incident during an outage but did not blame the provider. The text no longer says that they reported nothing.
-- **Hits, not companies.** The 228 hits come from 154 companies.
-- **Interval.** The odds ratio is now also checked by drawing whole outages. The page shows the wider range, 3.1 to 9.4.
+- **Hits, not companies.** A hit is one company in one outage. One company can be hit several times.
+- **Interval.** The odds ratio is now also checked by drawing whole outages. The page shows the wider range.
 - **AWS sources.** Each AWS outage now links to its own event.
+- **December outage.** The entry for 13 December 2026 joined two outages of Microsoft, storage in many regions and DNS in West Europe, which overlapped by an hour. It stays one entry, because notices in the overlap cannot be told apart, but it now says so and links to both reports.
+
+## Second check of the data, 30 December 2026
+
+A second reviewer read 60 of the 228 hits and found five wrong ones. After that, Claude Code read the notice behind every hit in the 18 outages. These points changed.
+
+- **Wrong page.** The status address of Chronosphere leads to the page of its new owner, Palo Alto Networks. The company is left out. The sample has 763 companies now.
+- **Time zones.** The script did not know seven zone names and dropped 288 notices. It also used the zone of the closing time for the start, and gave notices that ran past New Year the wrong year. It now uses the zone that is set for each page.
+- **Wrong hits.** Fourteen notices were taken out. Some only named the cloud as the place where a product runs, some passed on the news without a problem of their own, and four were about another Microsoft problem with language models on the same day.
+- **Missed hits.** Nine notices were added. Eight blamed a supplier in words the search did not know, such as "vendor outage". One had been taken out earlier for a reason that is not in its text.
+- **AWS on 1 March 2026.** The outage covered the Emirates and Bahrain. The label now says so.
+- **Not covered.** In the first outage of each provider, notices that name the provider were only sampled. They only count as past incidents.
+
+| | Before | After |
+|---|---|---|
+| Hits | 228 | 222 |
+| Found in 50 calls, past incidents first | 88 | 82 |
+| Found in 50 calls, A to Z | 26 | 27 |
+| Odds ratio at equal activity | 4.8 (3.1 to 9.4) | 4.4 (2.7 to 9.4) |
+| Last six outages, entries on file on the day | 16 of 27 | 14 of 23 |

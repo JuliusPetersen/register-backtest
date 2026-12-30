@@ -38,7 +38,7 @@ function choose(id) {
   for (const c of O.order) { const e = el('div', null, 'cell' + (O.hit[c] ? ' hit' : '')); e.dataset.c = c; cells.set(c, e); $('field').append(e); }
   $('calls').max = O.order.length;
   const about = $('about'), a = el('a', 'Report by the provider'); a.href = O.source; a.rel = 'noopener';
-  about.replaceChildren(`${O.order.length} companies have ${PROVIDER[O.provider]} on their list. ${O.open ? 'The outage was still open when I built this, so I only looked at the first 24 hours.' : `The outage lasted about ${many(hours(O.start, O.end), 'hour')}.`} `, a, O.outside ? `. ${O.outside === 1 ? 'One more company was hit but does' : O.outside + ' more companies were hit but do'} not have ${PROVIDER[O.provider]} on the list, so nobody would call ${O.outside === 1 ? 'it' : 'them'}.` : '.');
+  about.replaceChildren(`${O.order.length} companies have ${PROVIDER[O.provider]} on their list. ${O.open ? 'The outage was still open when I built this, so I only looked at the first 24 hours.' : O.source2 ? `Two outages overlapped, together about ${hours(O.start, O.end)} hours.` : `The outage lasted about ${many(hours(O.start, O.end), 'hour')}.`} `, a, ...(O.source2 ? [' and ', Object.assign(el('a', 'second report'), { href: O.source2, rel: 'noopener' })] : []), O.outside ? `. ${O.outside === 1 ? 'One more company was hit but does' : O.outside + ' more companies were hit but do'} not have ${PROVIDER[O.provider]} on the list, so nobody would call ${O.outside === 1 ? 'it' : 'them'}.` : '.');
   place(); count(); table();
 }
 function tip(e) {
@@ -60,7 +60,7 @@ function chart(host, rows, max, label, unit) {
   host.replaceChildren(s);
 }
 function charts() {
-  const rows = D.outages.map(o => { const all = Object.keys(o.hit).length, b = reached(o.order, o.hit, 50), a = average(o.order.length, all, 50); return { name: `${o.label}, ${day(o.start).replace(/(\w{3})\w* (\d{4})/, '$1 $2')}`, all, a, b, size: o.order.length, title: `${o.label}: ${all} hit. 50 calls reach ${a.toFixed(1)} on average from A to Z and ${b} with past incidents first.` }; });
+  const rows = D.outages.map(o => { const all = Object.keys(o.hit).length, b = reached(o.order, o.hit, 50), a = average(o.order.length, all, 50); return { name: `${o.label}, ${day(o.start).replace(/(\w{3})\w* (\d{4})/, '$1 $2')}`, all, a, b, size: o.order.length, title: `${o.label}: ${all} hit. 50 calls reach ${a.toFixed(1)} on average without an order and ${b} with past incidents first.` }; });
   $('plot-rows').replaceChildren(...rows.map(r => { const tr = el('tr'), th = el('th', r.name); th.scope = 'row'; tr.append(th, el('td', r.size), el('td', r.all), el('td', r.a.toFixed(1)), el('td', r.b)); return tr; }));
   chart($('plot'), rows, Math.max(...rows.map(r => r.all)), 'Hit companies reached within 50 calls, per outage. The table below holds the same numbers.', r => r.all ? `${r.b} of ${r.all}` : 'none hit');
   chart($('talk'), D.quarters.map((q, i) => ({ name: ['Quarter with the fewest notices', 'Second quarter', 'Third quarter', 'Quarter with the most notices'][i], a: q[1], b: q[0], title: `Past incident: ${q[2]} of ${q[3]} hit. No past incident: ${q[4]} of ${q[5]} hit.` })), 10, 'Share of entries hit, without and with a past incident on the provider, in four groups by number of notices. ' + D.quarters.map((q, i) => `Group ${i + 1}: ${q[1]}% and ${q[0]}%.`).join(' '), r => `${r.a.toFixed(1)}% and ${r.b.toFixed(1)}%`);

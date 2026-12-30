@@ -5,8 +5,9 @@ sys.path.insert(0, 'scripts')
 from match import *
 spec = importlib.util.spec_from_file_location('status', 'scripts/02_status.py'); status = importlib.util.module_from_spec(spec); spec.loader.exec_module(status)
 O = json.load(open('data/outages.json'))['outages']; W = {o['id']: window(o) for o in O}
-BANKS = {'banking-circle'}      # has a bank licence. No bank is part of this test
-L = {s['slug']: s for s in json.load(open('.cache/lists.json')) if s['slug'] not in BANKS}; chain = json.load(open('.cache/chain.json'))
+OUT = {'banking-circle',           # has a bank licence. No bank is part of this test
+       'chronosphere'}             # its status address leads to the page of its new owner, Palo Alto Networks
+L = {s['slug']: s for s in json.load(open('.cache/lists.json')) if s['slug'] not in OUT}; chain = json.load(open('.cache/chain.json'))
 def one_per_page(H):
     """Brands of one group share a status page. Keep the brand whose own domain the page runs on, else the one with the longest list."""
     best = {}
@@ -47,7 +48,7 @@ def main():
         inc = []
         for i in h['incidents']:
             if i['impact'] == 'maintenance' or re.match(r'\s*\[?scheduled', i['name'], re.I): continue
-            t = opened(i['ts'], i['year'])
+            t = opened(i['ts'], i['year'], h['tz'])
             if t is None: skipped['time zone'] += 1; continue
             inc.append((t, i))
         first = datetime.strptime(h['created'][:10], '%Y-%m-%d')

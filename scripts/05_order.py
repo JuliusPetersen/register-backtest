@@ -12,7 +12,7 @@ for k, (b, c) in hits.items():
     if b == 'named': blamed[s].append(o)
 when = {}                                  # opening times of all unplanned notices, to count what was published before an outage
 for h in json.load(open('.cache/history.json')):
-    if 'error' not in h: when[h['slug']] = [t for t in (opened(i['ts'], i['year']) for i in h['incidents'] if i['impact'] != 'maintenance' and not re.match(r'\s*\[?scheduled', i['name'], re.I)) if t]
+    if 'error' not in h: when[h['slug']] = [t for t in (opened(i['ts'], i['year'], h['tz']) for i in h['incidents'] if i['impact'] != 'maintenance' and not re.match(r'\s*\[?scheduled', i['name'], re.I)) if t]
 first = {p: min(o['start'] for o in O if o['provider'] == p) for p in {o['provider'] for o in O}}
 lists = {s['slug']: s['rows'] for s in json.load(open('.cache/lists.json'))}
 def filed(s, o): return any(r['since'] and r['since'] <= o['start'][:10] for r in names(o['provider'], lists[s]))   # was the entry already in the index on that day

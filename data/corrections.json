@@ -9,11 +9,6 @@
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: a voice provider."
  },
- "ada-support/hwfb6ptkwtzy@azure-2025-10-29": {
-  "is": "none",
-  "read": "upstream",
-  "why": "The text blames another kind of supplier, not the failed cloud: a voice provider."
- },
  "adapty/1kgq8x23d71p@aws-2026-11-11": {
   "is": "none",
   "read": "upstream",
@@ -39,6 +34,36 @@
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: a phone partner."
  },
+ "bitbucket/c3yknqk2vt11@aws-2026-01-28": {
+  "is": "none",
+  "read": "named",
+  "why": "The text only names the region it runs in. It gives no cause."
+ },
+ "black-forest-labs/6m0d8w3gf68z@azure-2025-10-09": {
+  "is": "upstream",
+  "read": "none",
+  "why": "The text blames a supplier without a name, in words the search did not know: third party dependency."
+ },
+ "blackbaud/b71z2ljc1tn4@azure-2026-07-23": {
+  "is": "upstream",
+  "read": "none",
+  "why": "The text blames a supplier without a name, in words the search did not know: vendor region."
+ },
+ "boost-ai/7cpxq5ysjk1q@azure-2026-05-29": {
+  "is": "none",
+  "read": "named",
+  "why": "Another problem of Microsoft on the same day, with language models hosted in Europe. The outage was the network in West US 2."
+ },
+ "boost-ai/qhk355tlxw2y@azure-2026-05-29": {
+  "is": "none",
+  "read": "named",
+  "why": "Another problem of Microsoft on the same day, with language models. The outage was the network in West US 2."
+ },
+ "box/z4z29n5t7wkr@azure-2026-12-13": {
+  "is": "none",
+  "read": "named",
+  "why": "The report gives another cause, a configuration change, and the problem began hours before the outage."
+ },
  "buildkite/9hd5d7qxhtq4@gcp-2026-09-01": {
   "is": "none",
   "read": "upstream",
@@ -63,6 +88,16 @@
   "is": "none",
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: a bank."
+ },
+ "confluent/nsz4rmp776m5@azure-2026-04-24": {
+  "is": "none",
+  "read": "named",
+  "why": "The text only names Azure as the place where the product runs. The company rolled out its own fix."
+ },
+ "contentsquare/qn9ny6qwjcgl@azure-2026-12-13": {
+  "is": "none",
+  "read": "named",
+  "why": "The text passes on the news about Azure and reports no problem of its own."
  },
  "contentstack/57l45wjs31rz@azure-2026-05-29": {
   "is": "none",
@@ -94,6 +129,16 @@
   "read": "named",
   "why": "The text says the company itself was not affected."
  },
+ "doit/jxzxqzsc9f9d@aws-2026-05-08": {
+  "is": "none",
+  "read": "named",
+  "why": "The text is about importing AWS billing data. It blames no outage."
+ },
+ "doit/m50xhp71t7gp@gcp-2026-09-01": {
+  "is": "none",
+  "read": "named",
+  "why": "The text passes on the news about Google Cloud and says that its own console might be affected."
+ },
  "easypost/y5kwkb6v1kq8@azure-2026-07-23": {
   "is": "none",
   "read": "upstream",
@@ -103,6 +148,11 @@
   "is": "none",
   "read": "upstream",
   "why": "The text says the company itself was not affected."
+ },
+ "genesys/xqymbm5hjkv2@aws-2026-05-08": {
+  "is": "upstream",
+  "read": "none",
+  "why": "The text blames a supplier without a name, in words the search did not know: platform provider."
  },
  "github/3frb6d8ttxj6@azure-2026-12-13": {
   "is": "none",
@@ -124,6 +174,16 @@
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: the messaging service Viber."
  },
+ "infoblox/svvjg0c1xhxy@aws-2026-03-01": {
+  "is": "none",
+  "read": "named",
+  "why": "The company moved traffic as a precaution and expected no interruption."
+ },
+ "intapp/frdxlnvjd3dk@azure-2025-10-09": {
+  "is": "upstream",
+  "read": "none",
+  "why": "The text blames a supplier without a name, in words the search did not know: gateway provider."
+ },
  "invoca/f159gtyz304s@aws-2026-05-08": {
   "is": "none",
   "read": "named",
@@ -143,6 +203,11 @@
   "is": "none",
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: a login provider."
+ },
+ "jfrog/6p07mkb2t69m@azure-2026-04-24": {
+  "is": "none",
+  "read": "named",
+  "why": "The text only names Azure as the place where the product runs. It gives no cause."
  },
  "jfrog/wksfd4t2vchb@aws-2026-03-01": {
   "is": "none",
@@ -199,6 +264,16 @@
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: an SMS provider."
  },
+ "pinecone/8r9x4bfy9yrm@azure-2026-12-13": {
+  "is": "none",
+  "read": "named",
+  "why": "The text only names Azure as the place where the product runs. It gives no cause."
+ },
+ "ping-identity/hrfv2rnvd4gw@gcp-2026-09-01": {
+  "is": "upstream",
+  "read": "none",
+  "why": "The text blames a supplier without a name, in words the search did not know: third-party system."
+ },
  "ping-identity/tf74r3193cs9@cloudflare-2025-11-18": {
   "is": "none",
   "read": "named",
@@ -208,6 +283,16 @@
   "is": "none",
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: a payment provider."
+ },
+ "rapid7/8gdv71kzft71@aws-2026-05-08": {
+  "is": "upstream",
+  "read": "none",
+  "why": "The text blames a supplier without a name, in words the search did not know: vendor dependency."
+ },
+ "rapid7/s8xs5pjsjcys@aws-2026-03-01": {
+  "is": "upstream",
+  "read": "none",
+  "why": "The text blames a supplier without a name, in words the search did not know: vendor outage."
  },
  "readme/twc27sqc1k2n@gcp-2025-06-12": {
   "is": "none",
@@ -244,6 +329,16 @@
   "read": "upstream",
   "why": "The text blames another kind of supplier, not the failed cloud: an SMS provider."
  },
+ "sprinklr/2znhqsmxph17@azure-2026-05-29": {
+  "is": "none",
+  "read": "named",
+  "why": "Another problem of Microsoft on the same day, with language models. The outage was the network in West US 2."
+ },
+ "sprinklr/7mtgybjqsc20@aws-2026-05-08": {
+  "is": "none",
+  "read": "named",
+  "why": "The text says that AWS had no impact on this company."
+ },
  "stripe/kjn6f9xs515n@gcp-2026-10-20": {
   "is": "none",
   "read": "upstream",
@@ -279,10 +374,20 @@
   "read": "named",
   "why": "The text blames another kind of supplier, not the failed cloud: email delivery to Microsoft 365 mailboxes."
  },
+ "uipath/x4rn64rwr8fy@azure-2026-05-29": {
+  "is": "none",
+  "read": "named",
+  "why": "Another problem of Microsoft on the same day, with language models in Europe and Australia. The outage was the network in West US 2."
+ },
  "vanta/32y0h6nd0d80@azure-2026-02-02": {
   "is": "none",
   "read": "named",
   "why": "The text blames another kind of supplier, not the failed cloud: notifications to Slack and Teams."
+ },
+ "visier/yck2lk3qdctf@aws-2026-05-08": {
+  "is": "upstream",
+  "read": "none",
+  "why": "The text blames a supplier without a name, in words the search did not know: one of our service providers."
  },
  "webflow/t84031v054np@aws-2026-03-01": {
   "is": "none",
