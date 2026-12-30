@@ -4,7 +4,7 @@
 
 **The job.** Decide whom to ask first, with data that is already there.
 
-**Why now.** BaFin wrote in May 2025 that register data can help to identify potentially affected companies and warn them early. The European supervisory authorities wrote in June 2026 that they want to analyse the register together with major incident reports. I found no published test of whether that works.
+**Why now.** BaFin wrote in January 2025 that register data can help to identify potentially affected companies and warn them early. The European supervisory authorities wrote in June 2026 that they want to analyse the register together with major incident reports. I found no published test of whether that works.
 
 **What I tried and dropped.** The country field helps in some outages and misleads in others. The purpose field is safer. Leaving out companies that use Microsoft or Google only for something like office software cuts their lists by 29% and loses 7 of 142 hits. The second level of the supply chain, taken from the lists of the listed companies, warns far too many. The plain provider name warns nearly everyone.
 

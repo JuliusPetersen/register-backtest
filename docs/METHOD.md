@@ -90,7 +90,7 @@ A second reviewer read 60 of the 228 hits and found five wrong ones. After that,
 - **Wrong page.** The status address of Chronosphere leads to the page of its new owner, Palo Alto Networks. The company is left out. The sample has 763 companies now.
 - **Time zones.** The script did not know seven zone names and dropped 288 notices. It also used the zone of the closing time for the start, and gave notices that ran past New Year the wrong year. It now uses the zone that is set for each page.
 - **Wrong hits.** Fourteen notices were taken out. Some only named the cloud as the place where a product runs, some passed on the news without a problem of their own, and four were about another Microsoft problem with language models on the same day.
-- **Missed hits.** Nine notices were added. Eight blamed a supplier in words the search did not know, such as "vendor outage". One had been taken out earlier for a reason that is not in its text.
+- **Missed hits.** Nine notices were added. Eight blamed a supplier in words the search did not know, such as "vendor outage". One had been taken out earlier for a reason that is not in its text. To find them, all 385 notices that opened during an outage without being counted were searched for words about suppliers. The matches were read, and so was a sample of 40. The other notices were not read one by one, so a few hits may still be missing.
 - **AWS on 1 March 2026.** The outage covered the Emirates and Bahrain. The label now says so.
 - **Not covered.** In the first outage of each provider, notices that name the provider were only sampled. They only count as past incidents.
 
