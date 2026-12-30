@@ -62,7 +62,7 @@
    "start": "2026-01-28T17:14",
    "end": "2026-01-28T19:22",
    "area": "IE",
-   "source": "https://health.aws.amazon.com/health/status"
+   "source": "https://health.aws.amazon.com/health/status?eventID=arn:aws:health:eu-west-1::event/EC2/AWS_EC2_OPERATIONAL_ISSUE/AWS_EC2_OPERATIONAL_ISSUE_BB3D2_61B6325B9E6"
   },
   {
    "id": "azure-2026-02-02",
@@ -90,7 +90,7 @@
    "end": "2026-03-02T12:51",
    "area": "AE",
    "note": "Still open. Only the first 24 hours are matched.",
-   "source": "https://health.aws.amazon.com/health/status"
+   "source": "https://health.aws.amazon.com/health/status?eventID=arn:aws:health:me-central-1::event/MULTIPLE_SERVICES/AWS_MULTIPLE_SERVICES_OPERATIONAL_ISSUE/AWS_MULTIPLE_SERVICES_OPERATIONAL_ISSUE_5E6B8_EF2498889B5"
   },
   {
    "id": "azure-2026-04-24",
@@ -108,7 +108,7 @@
    "start": "2026-05-08T00:25",
    "end": "2026-05-09T03:04",
    "area": "US",
-   "source": "https://health.aws.amazon.com/health/status"
+   "source": "https://health.aws.amazon.com/health/status?eventID=arn:aws:health:us-east-1::event/EC2/AWS_EC2_OPERATIONAL_ISSUE/AWS_EC2_OPERATIONAL_ISSUE_FFA94_A4DC515D30F"
   },
   {
    "id": "azure-2026-05-29",
@@ -171,7 +171,7 @@
    "start": "2026-11-06T22:51",
    "end": "2026-11-07T01:12",
    "area": "US",
-   "source": "https://health.aws.amazon.com/health/status"
+   "source": "https://health.aws.amazon.com/health/status?eventID=arn:aws:health:us-west-2::event/EC2/AWS_EC2_OPERATIONAL_ISSUE/AWS_EC2_OPERATIONAL_ISSUE_62978_C9C1126888D"
   },
   {
    "id": "aws-2026-11-11",
@@ -180,7 +180,7 @@
    "start": "2026-11-11T15:40",
    "end": "2026-11-11T21:11",
    "area": "JP",
-   "source": "https://health.aws.amazon.com/health/status"
+   "source": "https://health.aws.amazon.com/health/status?eventID=arn:aws:health:ap-northeast-1::event/EC2/AWS_EC2_OPERATIONAL_ISSUE/AWS_EC2_OPERATIONAL_ISSUE_EC778_EFC270B4609"
   },
   {
    "id": "aws-2026-11-15",
@@ -189,7 +189,7 @@
    "start": "2026-11-15T12:38",
    "end": "2026-11-15T14:53",
    "area": "US",
-   "source": "https://health.aws.amazon.com/health/status"
+   "source": "https://health.aws.amazon.com/health/status?eventID=arn:aws:health:us-east-1::event/MULTIPLE_SERVICES/AWS_MULTIPLE_SERVICES_OPERATIONAL_ISSUE/AWS_MULTIPLE_SERVICES_OPERATIONAL_ISSUE_7EB95_9ACD11D39CE"
   },
   {
    "id": "azure-2026-12-13",

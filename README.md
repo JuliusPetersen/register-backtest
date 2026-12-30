@@ -1,17 +1,17 @@
 # Whom to call first when a cloud provider fails
 
-A supplier register shows who uses which cloud. When that cloud fails, does the register tell you who is hit? I tested it on 18 real outages of AWS, Microsoft and Google Cloud between October 2025 and December 2026, with the public subcontractor lists and status pages of 765 software companies.
+A supplier register shows who uses which cloud. When that cloud fails, does the register tell you who is hit? Registers of banks are not public. I tested the idea on 18 real outages of AWS, Microsoft and Google Cloud between October 2025 and December 2026, with the public subcontractor lists and status pages of 764 companies, almost all of them software companies.
 
-**Result.** The register alone warns 307 to 668 companies per outage, and 97% of them report nothing. Going through it from A to Z, 50 calls per outage reach 26 of the 228 companies that were hit. Sorted by past incidents on the same provider, then by the number of notices published, 50 calls reach 88. Among companies that write equally much, those with a past incident have 4.8 times the odds of being hit again (95% interval 3.3 to 7.1).
+**Result.** The list alone names 306 to 668 companies per outage, and 97% of these entries never blamed the provider for a problem. From A to Z, 50 calls per outage find 26 of 228 hits. A hit is one company in one outage. Sorted by past incidents on the same provider, then by the number of notices published, 50 calls find 88. Among companies that write equally much, those with a past incident have 4.8 times the odds of being hit again (95% interval 3.1 to 9.4).
 
-**What it does not show.** The companies are not banks. A silent status page proves nothing. The final order was chosen after the first results, so the six outages after 21 September 2026 are the cleanest check (19 of 35 hit companies in 50 calls, against 4). Nobody who works in supervision has tried it yet.
+**What it does not show.** The companies are not banks, and a public list of subcontractors is narrower than a bank's register. A silent status page proves nothing. The final order was chosen after the first results. For the last six outages, counting only entries that were on file on the day, 50 calls find 16 of 27 hits, against 4 from A to Z. Nobody who works in supervision has tried it yet.
 
 ## Look around
 - `public/` is the page. Start it with `python3 -m http.server 8951 --directory public`.
 - `docs/METHOD.md` was written before the first result. Every later change is dated there.
 - `docs/PRODUCT.md` says who this is for, what is unproven and what exists already.
 - `data/outages.json` holds the outages with the providers' own reports, and the ones I left out with the reason.
-- `data/corrections.json` lists the 60 notices that I read and did not count, each with the reason.
+- `data/corrections.json` lists the 60 notices that were read and not counted, each with the reason.
 - `data/providers_on_lists.json` holds what each company's list says about the four providers.
 
 ## Run it again
@@ -20,4 +20,4 @@ Scripts 01 to 03 read the web and fill `.cache/`. `./build.sh` computes everythi
 ## Sources
 Subcontractor lists from [Third Party Index](https://thirdpartyindex.com/), CC BY 4.0, selected and matched by me. Incidents from the public status page of each company. Outage times from the reports of the four providers. Fonts Sofia Sans and Sofia Sans Condensed, SIL Open Font License.
 
-The code is under the MIT License. This is an independent work sample. It is not connected to or endorsed by any authority or company named here.
+I built this with Claude Code, which wrote the code and read the status notices. The code is under the MIT License. This is an independent work sample. It is not connected to or endorsed by any authority or company named here.

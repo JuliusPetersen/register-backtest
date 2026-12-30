@@ -1,7 +1,7 @@
 @font-face { font-family: "Sofia Sans"; src: url(fonts/sofia-sans-latin-wght-normal.woff2) format("woff2"); font-weight: 1 1000; font-display: swap; }
 @font-face { font-family: "Sofia Sans Condensed"; src: url(fonts/sofia-sans-condensed-latin-wght-normal.woff2) format("woff2"); font-weight: 1 1000; font-display: swap; }
 :root {
-  --paper: #f5f3f8; --sheet: #ffffff; --ink: #26152f; --soft: #5d4d69; --line: #d9d1e1; --idle: #ddd6e4; --called: #a898b8; --order: #6b3fa0; --hit: #cf4f08;
+  --paper: #f5f3f8; --sheet: #ffffff; --ink: #26152f; --soft: #5d4d69; --line: #d9d1e1; --idle: #d3cadd; --called: #75638a; --order: #6b3fa0; --hit: #cf4f08;
   --cond: "Sofia Sans Condensed", "Arial Narrow", sans-serif; --text: "Sofia Sans", "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
@@ -32,13 +32,13 @@ select { font: 600 1.125rem/1.2 var(--text); color: var(--ink); background: var(
 .switch input:checked + label { background: var(--ink); color: #fff; }
 .switch input:focus-visible + label { outline: 3px solid var(--order); outline-offset: 3px; }
 .answer { font-family: var(--cond); font-weight: 700; font-size: clamp(1.6rem, 3.6vw, 2.35rem); line-height: 1.12; margin: 1.6rem 0 .3rem; max-width: none; text-wrap: balance; }
-.about { color: var(--soft); margin-bottom: 1.1rem; max-width: 60rem; }
+.about { color: var(--soft); margin: 1rem 0 0; max-width: 60rem; }
 .field { position: relative; }
 .cell { position: absolute; left: 0; top: 0; background: var(--idle); border-radius: 2px; transition: transform .8s cubic-bezier(.3, 0, .1, 1), background-color .2s; }
 .still .cell { transition: none; }
 .cell.on { background: var(--called); }
 .cell.hit { background: var(--paper); box-shadow: inset 0 0 0 2px var(--hit); }
-.cell.hit.on { background: var(--hit); }
+.cell.hit.on { background: radial-gradient(circle, #fff 24%, var(--hit) 27%); box-shadow: none; }
 .cell.pick { outline: 2px solid var(--ink); outline-offset: 1px; z-index: 2; }
 .tip { position: absolute; z-index: 5; pointer-events: none; background: var(--ink); color: #fff; padding: .5rem .7rem; border-radius: 3px; font-size: 1rem; line-height: 1.3; width: max-content; max-width: min(19rem, 80vw); }
 .tip b { display: block; }
@@ -48,10 +48,10 @@ select { font: 600 1.125rem/1.2 var(--text); color: var(--ink); background: var(
 input[type=range] { width: 100%; height: 2.75rem; margin: 0; accent-color: var(--order); cursor: pointer; }
 .key { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; list-style: none; padding: 0; margin: 0; font-size: 1rem; color: var(--soft); }
 .key i { display: inline-block; width: .85rem; height: .85rem; border-radius: 2px; margin-right: .45rem; vertical-align: -.08rem; }
-.key .a { background: var(--hit); } .key .b { box-shadow: inset 0 0 0 2px var(--hit); } .key .c { background: var(--called); } .key .d { background: var(--idle); }
+.key .a { background: radial-gradient(circle, #fff 24%, var(--hit) 27%); } .key .b { box-shadow: inset 0 0 0 2px var(--hit); } .key .c { background: var(--called); } .key .d { background: var(--idle); }
 
 .sheet { background: var(--sheet); margin-top: 2.5rem; padding: 1.4rem clamp(1rem, 3vw, 2rem) 1.6rem; border-radius: 3px; }
-.sheet h3 { margin: 0 0 .6rem; }
+.sheet h2 { font-size: 1.5rem; margin: 0 0 .6rem; }
 table { border-collapse: collapse; width: 100%; font-size: 1.0625rem; line-height: 1.35; }
 th { text-align: left; font-weight: 600; color: var(--soft); font-size: 1rem; }
 th, td { padding: .5rem 1rem .5rem 0; vertical-align: top; border-bottom: 1px solid var(--line); }
@@ -69,18 +69,21 @@ button:hover { background: var(--ink); color: #fff; }
 .plot text { font: 400 16px var(--text); fill: var(--ink); }
 .plot .m { fill: var(--soft); }
 .plot .row:hover rect.bg { fill: #ebe6f1; }
-.key.dots i { border-radius: 50%; } .key .p { background: var(--order); }
-.note { color: var(--soft); font-size: 1rem; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3.5rem; }
+.key.dots i { border-radius: 50%; } .key .o { border: 2px solid var(--ink); } .key .p { background: var(--order); }
+.notes { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 3.5rem; margin-top: 1.4rem; color: var(--soft); font-size: 1rem; } .notes b { color: var(--ink); }
+.axis { font-size: 1rem; color: var(--soft); margin: 1.4rem 0 0; }
+.scroll { overflow-x: auto; } .data th, .data td { text-align: right; white-space: nowrap; width: auto; font-variant-numeric: tabular-nums; } .data th:first-child { text-align: left; color: var(--ink); font-weight: 400; } .data thead th:first-child { color: var(--soft); font-weight: 600; }
+.say h3:first-child { margin-top: .2rem; }
+@media (min-width: 900px) { .part { display: grid; grid-template-columns: 4fr 7fr; column-gap: 3.5rem; align-items: start; } .part > * { grid-column: 1 / -1; } .part > h2 { grid-column: 1; } .part > .say { grid-column: 2; } .part > h2 { font-size: 2.6rem; } }
 ol.steps { max-width: 41rem; padding-left: 1.3rem; margin: 0 0 1rem; } ol.steps li { margin-bottom: .7rem; padding-left: .3rem; }
 ul.plain { max-width: 41rem; padding-left: 1.1rem; margin: 0 0 1rem; } ul.plain li { margin-bottom: .55rem; }
-details { max-width: 41rem; border-top: 1px solid var(--line); } details:last-of-type { border-bottom: 1px solid var(--line); }
+details { max-width: 41rem; } details.wide { max-width: none; margin-bottom: 1.6rem; } details { border-top: 1px solid var(--line); } details:last-of-type { border-bottom: 1px solid var(--line); }
 summary { font-weight: 600; padding: .85rem 0; cursor: pointer; } details > :last-child { padding-bottom: 1rem; margin-bottom: 0; }
 code { font: inherit; font-weight: 600; }
 footer { padding-top: 4rem; padding-bottom: 4rem; color: var(--soft); font-size: 1.0625rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 700px) {
-  .two { grid-template-columns: 1fr; }
+  .notes { grid-template-columns: 1fr; }
   .controls > * { width: 100%; } .controls select { width: 100%; } .switch label { flex: 1; padding-inline: .6rem; text-align: center; }
   .sheet table, .sheet tbody { display: block; } .sheet thead { position: absolute; clip-path: inset(50%); }
   .sheet tr { display: grid; grid-template-columns: 2.6rem 1fr; border-bottom: 1px solid var(--line); padding: .55rem 0; }

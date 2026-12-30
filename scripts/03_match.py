@@ -5,7 +5,8 @@ sys.path.insert(0, 'scripts')
 from match import *
 spec = importlib.util.spec_from_file_location('status', 'scripts/02_status.py'); status = importlib.util.module_from_spec(spec); spec.loader.exec_module(status)
 O = json.load(open('data/outages.json'))['outages']; W = {o['id']: window(o) for o in O}
-L = {s['slug']: s for s in json.load(open('.cache/lists.json'))}; chain = json.load(open('.cache/chain.json'))
+BANKS = {'banking-circle'}      # has a bank licence. No bank is part of this test
+L = {s['slug']: s for s in json.load(open('.cache/lists.json')) if s['slug'] not in BANKS}; chain = json.load(open('.cache/chain.json'))
 def one_per_page(H):
     """Brands of one group share a status page. Keep the brand whose own domain the page runs on, else the one with the longest list."""
     best = {}

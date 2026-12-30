@@ -23,7 +23,7 @@
 ## Known limits, stated in advance
 - A silent status page does not mean nothing happened. Hit rates are a lower bound.
 - The lists were read in December 2026, most outages are older. A check with archived lists follows where copies exist.
-- The suppliers are software companies with public pages, not the suppliers of any bank. No bank is named or examined.
+- The suppliers are companies with public pages, almost all software firms, not the suppliers of any bank. No bank is examined.
 - Subcontractor lists cover personal data. A cloud that never touches personal data may be missing.
 
 ## Change made on 30 December 2026 after a first look at 127 suppliers
@@ -40,7 +40,7 @@ A rule is good when many of the suppliers it warns about are hit, and few suppli
 
 ## Second change on 30 December 2026, after the first match and before rule 5 was computed
 
-**Reading errors.** I read the notices behind all matches that did not name the provider, and all matches of the 18 smaller outages. Those that blame something else, such as an SMS provider or a bank, no longer count as hits. Each one is listed with its reason in `data/corrections.json`. Matches that name the provider in the four largest outages were only sampled.
+**Reading errors.** Claude Code read the notices behind all matches that did not name the provider, and all matches of the 18 smaller outages. Those that blame something else, such as an SMS provider or a bank, no longer count as hits. Each one is listed with its reason in `data/corrections.json`. Matches that name the provider in the four largest outages were only sampled.
 
 **Rule 5, Provider and past incident.** The first match showed that rules 1 to 4 warn hundreds of suppliers for outages that hit a handful. Supervisors plan to link the register with incident reports, so I test that idea as well.
 - *Provider and past incident*: the supplier names the provider, and an earlier incident of its own, in an earlier outage from the list, was blamed on the same provider. It uses only what was known on the day. It cannot be tested for the first outage of a provider.
@@ -65,8 +65,19 @@ I compared the call order with two rivals (`scripts/06_rivals.py`). Sorting by t
 
 ## Third set of reading errors, 30 December 2026, found while building the page
 
-Some notices name the provider only to say that the company is not affected, or that it is watching. I searched all matches for such wording and read the results. Notices that report no problem of their own no longer count as hits. Partial problems still count. All results were computed again afterwards.
+Some notices name the provider only to say that the company is not affected, or that it is watching. All matches were searched for such wording and the results were read. Notices that report no problem of their own no longer count as hits. Partial problems still count. All results were computed again afterwards.
 
 ## Fix of the country rule, 30 December 2026
 
 Reading the lists of the companies hit in London showed that rule 2 missed city names ("Europe West2 (London)") and wording such as "selected by customer". Both now count as a match. This makes rule 2 look better than before.
+
+## Corrections after an independent review, 30 December 2026
+
+A reviewer who had not built this recomputed the numbers and read the rules. These points changed.
+
+- **A bank in the sample.** One company in the index, Banking Circle, has a bank licence. No bank should be part of this test, so it is left out. The sample has 764 companies now.
+- **Forward test.** The text above says that the lists existed before the last six outages. That was wrong for some entries. The index notes when it first saw an entry, and up to 182 entries per outage were added later. The forward test now counts only entries that were on file on the day of the outage. It finds 16 of 27 hits in 50 calls instead of 19 of 35. The final order was chosen after these outages had been seen, so this is not an independent test.
+- **What silence means.** About 7% of the entries did open an incident during an outage but did not blame the provider. The text no longer says that they reported nothing.
+- **Hits, not companies.** The 228 hits come from 154 companies.
+- **Interval.** The odds ratio is now also checked by drawing whole outages. The page shows the wider range, 3.1 to 9.4.
+- **AWS sources.** Each AWS outage now links to its own event.
