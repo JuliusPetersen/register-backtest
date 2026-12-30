@@ -1,0 +1,57 @@
+"""Match outages with supplier incidents. Writes data/match.json (one row per supplier and outage) and fetches the text of every incident in a window."""
+import concurrent.futures as cf, importlib.util, json, re, sys
+from collections import Counter
+sys.path.insert(0, 'scripts')
+from match import *
+spec = importlib.util.spec_from_file_location('status', 'scripts/02_status.py'); status = importlib.util.module_from_spec(spec); spec.loader.exec_module(status)
+O = json.load(open('data/outages.json'))['outages']; W = {o['id']: window(o) for o in O}
+L = {s['slug']: s for s in json.load(open('data/lists.json'))}; chain = json.load(open('data/chain.json'))
+H = [h for h in json.load(open('.cache/history.json')) if 'error' not in h]
+AREA = dict(US=r'united states|\busa?\b|u\.s\.|america', CH=r'switzerland|\bch\b', IE=r'ireland|\bie\b|\beu\b|\beea\b|europe', GB=r'united kingdom|\buk\b|\bgb\b|england|britain', JP=r'japan|\bjp\b|asia|apac', AE=r'emirates|\buae\b|\bae\b|middle east')
+WORLD = r'global|world|various|multiple|all regions|any'
+ROLE = r'host|infrastruct|cloud|server|storage|comput|data ?cent|databas|platform|cdn|content delivery|network|dns|firewall|waf|security|ddos|backup|iaas|paas'
+def rules(s, o):
+    rows = names(o['provider'], s['rows']); p = o['provider']
+    hop = {r['slug'] for r in s['rows'] if r['slug']}
+    second = any(re.search({'aws': 'amazon-web|^aws|^amazon', 'google': '^google', 'microsoft': '^microsoft|azure', 'cloudflare': 'cloudflare'}[p], x, re.I) for h in hop for x in chain.get(h, []))
+    place = o['area'] == 'global' or any(not r['where'] or re.search(AREA[o['area']] + '|' + WORLD, r['where'], re.I) for r in rows) if rows else False
+    role = any(not r['purpose'] or re.search(ROLE, r['purpose'], re.I) for r in rows)
+    return dict(provider=bool(rows), place=bool(place), role=role, chain=bool(rows) or second)
+SHIFT = (-14, -7, 7, 14)
+def control(o):
+    """Shifted windows that do not touch any outage in the list."""
+    return [k for k in SHIFT if not any(overlaps(window(o, k), w) for w in W.values())]
+def main():
+    out = []; need = {}
+    skipped = Counter()
+    for h in H:
+        s = L.get(h['slug'])
+        if not s: continue
+        inc = []
+        for i in h['incidents']:
+            if i['impact'] == 'maintenance' or re.match(r'\s*\[?scheduled', i['name'], re.I): continue
+            t = opened(i['ts'], i['year'])
+            if t is None: skipped['time zone'] += 1; continue
+            inc.append((t, i))
+        first = datetime.strptime(h['created'][:10], '%Y-%m-%d')
+        for o in O:
+            a, b = W[o['id']]
+            if first > a - timedelta(days=14): skipped['page younger than outage'] += 1; continue
+            inside = [i for t, i in inc if a <= t <= b]
+            ks = [k for k in control(o) if window(o, k)[1] < datetime(2026, 12, 29)]
+            base = [any(window(o, k)[0] <= t <= window(o, k)[1] for t, _ in inc) for k in ks]
+            for i in inside: need[(h['slug'], i['code'])] = h['base'] + '/incidents/%s.json' % i['code']
+            out.append(dict(slug=h['slug'], outage=o['id'], rules=rules(s, o), codes=[i['code'] for i in inside], base=[sum(base), len(base)]))
+    print(len(out), 'supplier and outage pairs,', len(need), 'incident texts,', dict(skipped), flush=True)
+    keys = list(need)
+    with cf.ThreadPoolExecutor(10) as ex: txt = dict(zip(keys, ex.map(lambda k: status.get(need[k]), keys)))
+    inc = {}
+    for (slug, code), t in txt.items():
+        try: d = json.loads(t)
+        except ValueError: inc[slug + '/' + code] = dict(error=t[:20]); continue
+        d = d.get('incident', d); ups = d.get('incident_updates') or []
+        body = [re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', u.get('body') or '')).strip() for u in ups]
+        inc[slug + '/' + code] = dict(name=d.get('name'), impact=d.get('impact'), started=d.get('started_at') or d.get('created_at'), resolved=d.get('resolved_at'), post=d.get('postmortem_body') or '', body=body[::-1])
+    json.dump(inc, open('.cache/incidents.json', 'w')); json.dump(out, open('.cache/match_raw.json', 'w'))
+    print(sum('error' in v for v in inc.values()), 'texts not readable')
+if __name__ == '__main__': main()

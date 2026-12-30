@@ -39,7 +39,8 @@ if __name__ == '__main__':
     if sys.argv[1] == 'pages':
         with cf.ThreadPoolExecutor(6) as ex: list(ex.map(page, want))
     if sys.argv[1] == 'build':
-        P = {s: parse(page(s)) for s in want}
+        P = {s: parse(open('.cache/tpi/%s.md' % s, encoding='utf8').read()) for s in want if os.path.exists('.cache/tpi/%s.md' % s)}
+        print(len(P), 'pages read')
         sup = [dict(slug=s, name=ix[s][0], domain=ix[s][1], status=p['status'], list_source=p['source'], rows=p['rows']) for s, p in P.items() if p['status'] and len(p['rows']) >= 3]
         json.dump(sup, open('data/lists.json', 'w'), indent=1)
         json.dump({s: [r['slug'] or r['name'] for r in p['rows']] for s, p in P.items() if p['rows']}, open('data/chain.json', 'w'))
