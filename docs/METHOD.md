@@ -56,3 +56,9 @@ Rule 5 passed its control in the first table. A yes or no list is still of littl
 **Measure.** After a given number of calls, how many of the suppliers that were hit have been reached. The comparison is the register alone, where every supplier that names the provider is equally likely to be next. The first outage of each provider is left out, because there is no past yet.
 
 **Forward test.** The index has kept its lists since September 2026. For the outages after 21 September 2026 both the list and the past incidents existed before the outage. They are reported separately.
+
+## Fourth step on 30 December 2026, after a rival order did as well
+
+I compared the call order with two rivals (`scripts/06_rivals.py`). Sorting by the plain number of incidents a supplier has ever published reaches about as many hit suppliers from 50 calls on. Sorting by incidents blamed on other providers does well for the first 25 calls. So the call order alone does not prove that the past incident is what counts. The next check was therefore defined after seeing this result.
+
+**Same talkativeness.** For each outage, the suppliers that name the provider are cut into four equal groups by the number of incidents they had published before that day. Inside each group I compare those with a past incident on this provider and those without. The groups are pooled with the Mantel-Haenszel odds ratio. A value near 1 means that the past incident adds nothing.
