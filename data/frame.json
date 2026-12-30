@@ -1,0 +1,1162 @@
+[
+ {
+  "slug": "acquia",
+  "name": "Acquia",
+  "status": "https://status.acquia.com",
+  "domain": "acquia.com",
+  "list_urls": [
+   "https://www.acquia.com/about-us/legal/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "activecampaign",
+  "name": "ActiveCampaign",
+  "status": "https://status.activecampaign.com",
+  "domain": "activecampaign.com",
+  "list_urls": [
+   "https://www.activecampaign.com/legal/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "addigy",
+  "name": "Addigy",
+  "status": "https://status.addigy.com",
+  "domain": "addigy.com",
+  "list_urls": [
+   "https://addigy.com/legal/subprocessors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "amplitude",
+  "name": "Amplitude",
+  "status": "https://status.amplitude.com",
+  "domain": "amplitude.com",
+  "list_urls": [
+   "https://trust.amplitude.com/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "api-video",
+  "name": "API Video",
+  "status": "https://status.api.video",
+  "domain": "api.video",
+  "list_urls": [
+   "https://api.video/sub-processors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "appsflyer",
+  "name": "Appsflyer",
+  "status": "https://status.appsflyer.com",
+  "domain": "appsflyer.com",
+  "list_urls": [
+   "https://www.appsflyer.com/legal/subprocessors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "atlassian",
+  "name": "Atlassian",
+  "status": "https://status.atlassian.com",
+  "domain": "atlassian.com",
+  "list_urls": [
+   "https://www.atlassian.com/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "atlassian-access",
+  "name": "Atlassian Access",
+  "status": "https://access.status.atlassian.com",
+  "domain": "atlassian.com",
+  "list_urls": [
+   "https://www.atlassian.com/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "atlassian-compass",
+  "name": "Atlassian Compass",
+  "status": "https://compass.status.atlassian.com",
+  "domain": "atlassian.com",
+  "list_urls": [
+   "https://www.atlassian.com/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "atlassian-developer",
+  "name": "Atlassian Developer",
+  "status": "https://developer.status.atlassian.com",
+  "domain": "atlassian.com",
+  "list_urls": [
+   "https://www.atlassian.com/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "atlassian-partners",
+  "name": "Atlassian Partners",
+  "status": "https://partners.status.atlassian.com",
+  "domain": "atlassian.com",
+  "list_urls": [
+   "https://www.atlassian.com/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "atlassian-support",
+  "name": "Atlassian Support",
+  "status": "https://support.status.atlassian.com",
+  "domain": "atlassian.com",
+  "list_urls": [
+   "https://www.atlassian.com/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "auvik",
+  "name": "Auvik",
+  "status": "https://status.auvik.com",
+  "domain": "auvik.com",
+  "list_urls": [
+   "https://www.auvik.com/sub-processors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "barracuda",
+  "name": "Barracuda",
+  "status": "https://status.barracuda.com",
+  "domain": "barracuda.com",
+  "list_urls": [
+   "https://trust.barracuda.com/privacy/sub-processors-and-cricital-vendors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "bettercloud",
+  "name": "BetterCloud",
+  "status": "https://status.bettercloud.com",
+  "domain": "bettercloud.com",
+  "list_urls": [
+   "https://www.bettercloud.com/subprocessors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "bitbucket",
+  "name": "Bitbucket",
+  "status": "https://bitbucket.status.atlassian.com",
+  "domain": "atlassian.com",
+  "list_urls": [
+   "https://www.atlassian.com/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "bizzabo",
+  "name": "Bizzabo",
+  "status": "https://status.bizzabo.com",
+  "domain": "bizzabo.com",
+  "list_urls": [
+   "https://www.bizzabo.com/legal/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "carta",
+  "name": "Carta",
+  "status": "https://status.carta.com",
+  "domain": "carta.com",
+  "list_urls": [
+   "https://carta.com/legal/privacy/sub-processors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "check-point",
+  "name": "Check Point",
+  "status": "https://status.checkpoint.com",
+  "domain": "checkpoint.com",
+  "list_urls": [
+   "https://www.checkpoint.com/sub-processors-list/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "circle",
+  "name": "Circle",
+  "status": "https://status.circle.com",
+  "domain": "circle.com",
+  "list_urls": [
+   "https://www.circle.com/fr/legal/sub-processor-list"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "confluence",
+  "name": "Confluence",
+  "status": "https://confluence.status.atlassian.com",
+  "domain": "atlassian.com",
+  "list_urls": [
+   "https://www.atlassian.com/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "courier",
+  "name": "Courier",
+  "status": "https://status.courier.com",
+  "domain": "courier.com",
+  "list_urls": [
+   "https://www.courier.com/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "cypress",
+  "name": "Cypress",
+  "status": "https://status.cypress.io",
+  "domain": "cypress.io",
+  "list_urls": [
+   "https://www-production.cypress.io/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "datadog",
+  "name": "Datadog",
+  "status": "https://status.datadoghq.com",
+  "domain": "datadoghq.com",
+  "list_urls": [
+   "https://www.datadoghq.com/legal/subprocessors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "datarobot",
+  "name": "Datarobot",
+  "status": "https://status.datarobot.com",
+  "domain": "datarobot.com",
+  "list_urls": [
+   "https://www.datarobot.com/privacy/subprocessors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "deskpro",
+  "name": "Deskpro",
+  "status": "https://www.deskprostatus.com",
+  "domain": "deskpro.com",
+  "list_urls": [
+   "https://www.deskpro.com/legal/sub-processors"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "digitalocean",
+  "name": "Digitalocean",
+  "status": "https://status.digitalocean.com",
+  "domain": "digitalocean.com",
+  "list_urls": [
+   "https://www.digitalocean.com/trust/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "doit",
+  "name": "Doit",
+  "status": "https://status.doit.com",
+  "domain": "doit.com",
+  "list_urls": [
+   "https://help.doit.com/docs/vendor-information/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "doodle",
+  "name": "Doodle",
+  "status": "https://uptime.doodle.com",
+  "domain": "doodle.com",
+  "list_urls": [
+   "https://doodle.com/en/data-subprocessors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "doppler",
+  "name": "Doppler",
+  "status": "https://www.dopplerstatus.com",
+  "domain": "doppler.com",
+  "list_urls": [
+   "https://www.doppler.com/legal/sub-processors"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "dronedeploy",
+  "name": "Dronedeploy",
+  "status": "https://status.dronedeploy.com",
+  "domain": "dronedeploy.com",
+  "list_urls": [
+   "https://www.dronedeploy.com/legal/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "epic-games",
+  "name": "Epic Games",
+  "status": "https://status.epicgames.com",
+  "domain": "epicgames.com",
+  "list_urls": [
+   "https://onlineservices.epicgames.com/services/terms/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "experian",
+  "name": "Experian",
+  "status": "https://status.edq.com",
+  "domain": "experian.com",
+  "list_urls": [
+   "https://www.experian.com/privacy/gdpr-sub-processors"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "expo",
+  "name": "Expo",
+  "status": "https://status.expo.io",
+  "domain": "expo.dev",
+  "list_urls": [
+   "https://expo.dev/privacy/subprocessors"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "figma",
+  "name": "Figma",
+  "status": "https://status.figma.com",
+  "domain": "figma.com",
+  "list_urls": [
+   "https://www.figma.com/sub-processors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "flagsmith",
+  "name": "Flagsmith",
+  "status": "https://flagsmith.statuspage.io",
+  "domain": "flagsmith.com",
+  "list_urls": [
+   "https://www.flagsmith.com/gdpr-sub-processor-list"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "flyio",
+  "name": "Flyio",
+  "status": "https://status.fly.io",
+  "domain": "fly.io",
+  "list_urls": [
+   "https://fly.io/legal/sub-processors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "gainsight",
+  "name": "Gainsight",
+  "status": "https://status.gainsight.com",
+  "domain": "gainsight.com",
+  "list_urls": [
+   "https://www.gainsight.com/policy/sub-processors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "geckoboard",
+  "name": "Geckoboard",
+  "status": "https://geckoboard.statuspage.io",
+  "domain": "geckoboard.com",
+  "list_urls": [
+   "https://www.geckoboard.com/legal/subprocessors/"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "hackerone",
+  "name": "HackerOne",
+  "status": "https://www.hackeronestatus.com",
+  "domain": "hackerone.com",
+  "list_urls": [
+   "https://www.hackerone.com/terms/subprocessors"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "hashicorp",
+  "name": "Hashicorp",
+  "status": "https://status.hashicorp.com",
+  "domain": "hashicorp.com",
+  "list_urls": [
+   "https://discuss.hashicorp.com/t/hcsec-2026-45-updates-to-hashicorp-subprocessors/77833"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "helpscout",
+  "name": "HelpScout",
+  "status": "https://status.helpscout.com",
+  "domain": "helpscout.com",
+  "list_urls": [
+   "https://www.helpscout.com/company/legal/sub-processors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "helpshift",
+  "name": "Helpshift",
+  "status": "https://status.helpshift.com",
+  "domain": "helpshift.com",
+  "list_urls": [
+   "https://www.helpshift.com/legal/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "herocoders",
+  "name": "HeroCoders",
+  "status": "https://status.herocoders.com",
+  "domain": "herocoders.com",
+  "list_urls": [
+   "https://www.herocoders.com/legal/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "hivebrite",
+  "name": "Hivebrite",
+  "status": "https://status.hivebrite.com",
+  "domain": "hivebrite.io",
+  "list_urls": [
+   "https://hivebrite.io/legal/subprocessors/"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "illiz",
+  "name": "Illiz",
+  "status": "https://status.zilliz.com",
+  "domain": "zilliz.com",
+  "list_urls": [
+   "https://zilliz.com/trust-center/subprocessors-list"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "influxdata",
+  "name": "InfluxData",
+  "status": "https://status.influxdata.com",
+  "domain": "influxdata.com",
+  "list_urls": [
+   "https://www.influxdata.com/legal/influxdata-subprocessors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "infoblox",
+  "name": "Infoblox",
+  "status": "https://status.infoblox.com",
+  "domain": "infoblox.com",
+  "list_urls": [
+   "https://www.infoblox.com/company/legal/data-subprocessors-list/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "it-portal",
+  "name": "IT Portal",
+  "status": "https://itportal1.statuspage.io",
+  "domain": "itportal.com",
+  "list_urls": [
+   "https://www.itportal.com/subprocessors/"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "jamf",
+  "name": "Jamf",
+  "status": "https://status.jamf.com",
+  "domain": "jamf.com",
+  "list_urls": [
+   "https://www.jamf.com/trust-center/legal/jamf-sub-processors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "jira-align",
+  "name": "Jira Align",
+  "status": "https://jira-align.status.atlassian.com",
+  "domain": "atlassian.com",
+  "list_urls": [
+   "https://www.atlassian.com/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "jira-product-discovery",
+  "name": "Jira Product Discovery",
+  "status": "https://jira-product-discovery.status.atlassian.com",
+  "domain": "atlassian.com",
+  "list_urls": [
+   "https://www.atlassian.com/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "jira-service-management",
+  "name": "Jira Service Management",
+  "status": "https://jira-service-management.status.atlassian.com",
+  "domain": "atlassian.com",
+  "list_urls": [
+   "https://www.atlassian.com/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "jira-work-management",
+  "name": "Jira Work Management",
+  "status": "https://jira-work-management.status.atlassian.com",
+  "domain": "atlassian.com",
+  "list_urls": [
+   "https://www.atlassian.com/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "kaseya",
+  "name": "Kaseya",
+  "status": "https://status.kaseya.net",
+  "domain": "kaseya.com",
+  "list_urls": [
+   "https://www.kaseya.com/legal/subprocessors/"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "kinsta",
+  "name": "Kinsta",
+  "status": "https://status.kinsta.com",
+  "domain": "kinsta.com",
+  "list_urls": [
+   "https://kinsta.com/legal/subprocessors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "kolide",
+  "name": "Kolide",
+  "status": "https://status.kolide.com",
+  "domain": "kolide.com",
+  "list_urls": [
+   "https://assets2.kolide.com/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "kraken",
+  "name": "Kraken",
+  "status": "https://status.kraken.com",
+  "domain": "kraken.tech",
+  "list_urls": [
+   "https://www.kraken.tech/legal/subprocessors"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "launchdarkly",
+  "name": "LaunchDarkly",
+  "status": "https://status.launchdarkly.com",
+  "domain": "launchdarkly.com",
+  "list_urls": [
+   "https://launchdarkly.com/policies/subprocessors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "lexisnexis",
+  "name": "LexisNexis",
+  "status": "https://status.lexisnexisrisk.com",
+  "domain": "lexisnexis.com",
+  "list_urls": [
+   "https://www.lexisnexis.com/global/privacy/en/subprocessor.page"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "liquid-web",
+  "name": "Liquid Web",
+  "status": "https://status.liquidweb.com",
+  "domain": "liquidweb.com",
+  "list_urls": [
+   "https://www.liquidweb.com/policies/sub-processor-list/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "liveramp",
+  "name": "Liveramp",
+  "status": "https://status.liveramp.com",
+  "domain": "liveramp.fr",
+  "list_urls": [
+   "https://liveramp.fr/gdpr-subprocessors/"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "lokalise",
+  "name": "Lokalise",
+  "status": "https://status.lokalise.com",
+  "domain": "lokalise.com",
+  "list_urls": [
+   "https://lokalise.com/ai-subprocessor-list/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "loom",
+  "name": "Loom",
+  "status": "https://loom.status.atlassian.com",
+  "domain": "atlassian.com",
+  "list_urls": [
+   "https://www.atlassian.com/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "mezmo",
+  "name": "Mezmo",
+  "status": "https://status.mezmo.com",
+  "domain": "mezmo.com",
+  "list_urls": [
+   "https://www.mezmo.com/sub-processor"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "miro",
+  "name": "Miro",
+  "status": "https://status.miro.com",
+  "domain": "miro.com",
+  "list_urls": [
+   "https://trust.miro.com/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "mixpanel",
+  "name": "Mixpanel",
+  "status": "https://www.mixpanelstatus.com",
+  "domain": "mixpanel.com",
+  "list_urls": [
+   "https://mixpanel.com/legal/subprocessor-list/"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "monday",
+  "name": "Monday",
+  "status": "https://status.monday.com",
+  "domain": "monday.com",
+  "list_urls": [
+   "https://monday.com/l/privacy/sub-processors-subsidiaries-support/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "moveworks",
+  "name": "Moveworks",
+  "status": "https://status.moveworks.com",
+  "domain": "moveworks.com",
+  "list_urls": [
+   "https://docs.moveworks.com/platform-management/moveworks-subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "nitro",
+  "name": "Nitro",
+  "status": "https://status.gonitro.com",
+  "domain": "gonitro.com",
+  "list_urls": [
+   "https://www.gonitro.com/security-compliance/data-protection/subprocessors-and-subcontractors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "nowsta",
+  "name": "Nowsta",
+  "status": "https://status.nowsta.com",
+  "domain": "nowsta.com",
+  "list_urls": [
+   "https://nowsta.com/subprocessor/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "nutanix",
+  "name": "Nutanix",
+  "status": "https://status.nutanix.com",
+  "domain": "nutanix.com",
+  "list_urls": [
+   "https://www.nutanix.com/pt_br/trust/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "nylas",
+  "name": "Nylas",
+  "status": "https://status.nylas.com",
+  "domain": "nylas.com",
+  "list_urls": [
+   "https://www.nylas.com/security/subprocessors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "ocrolus",
+  "name": "Ocrolus",
+  "status": "https://status.ocrolus.com",
+  "domain": "ocrolus.com",
+  "list_urls": [
+   "https://legal.ocrolus.com/sub-processors/list-of-ocrolus-sub-processors-f51b4947"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "one",
+  "name": "One",
+  "status": "https://status.one.com",
+  "domain": "withone.ai",
+  "list_urls": [
+   "https://www.withone.ai/legal/subprocessors"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "openai",
+  "name": "OpenAI",
+  "status": "https://status.openai.com",
+  "domain": "openai.com",
+  "list_urls": [
+   "https://openai.com/policies/sub-processor-list/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "opswat",
+  "name": "OPSWAT",
+  "status": "https://trust.opswat.com",
+  "domain": "opswat.com",
+  "list_urls": [
+   "https://traditional-chinese.opswat.com/legal/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "parchment",
+  "name": "Parchment",
+  "status": "https://status.parchment.com",
+  "domain": "parchment.com",
+  "list_urls": [
+   "https://www.int.parchment.com/en-au/subprocessors-digitary-services/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "planetscale",
+  "name": "PlanetScale",
+  "status": "https://www.planetscalestatus.com",
+  "domain": "planetscale.com",
+  "list_urls": [
+   "https://planetscale.com/legal/subprocessors"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "prezi",
+  "name": "Prezi",
+  "status": "https://status.prezi.com",
+  "domain": "prezi.com",
+  "list_urls": [
+   "https://prezi.com/legal/subprocessors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "push-security",
+  "name": "Push Security",
+  "status": "https://status.pushsecurity.com",
+  "domain": "pushsecurity.com",
+  "list_urls": [
+   "https://pushsecurity.com/legal/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "recharge",
+  "name": "ReCharge",
+  "status": "https://status.rechargepayments.com",
+  "domain": "getrecharge.com",
+  "list_urls": [
+   "https://getrecharge.com/subprocessors/"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "resend",
+  "name": "Resend",
+  "status": "https://resend-status.com",
+  "domain": "resend.com",
+  "list_urls": [
+   "https://resend.com/legal/subprocessors"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "roam",
+  "name": "Roam",
+  "status": "https://www.roamstatus.com",
+  "domain": "ro.am",
+  "list_urls": [
+   "https://ro.am/subprocessors"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "rollbar",
+  "name": "Rollbar",
+  "status": "http://status.rollbar.com",
+  "domain": "rollbar.com",
+  "list_urls": [
+   "https://docs.rollbar.com/docs/data-subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "sailpoint",
+  "name": "Sailpoint",
+  "status": "https://status.sailpoint.com",
+  "domain": "sailpoint.com",
+  "list_urls": [
+   "https://www.sailpoint.com/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "sanity",
+  "name": "Sanity",
+  "status": "https://status.sanity.io",
+  "domain": "sanity.io",
+  "list_urls": [
+   "https://www.sanity.io/legal/third-party-sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "scale-ai",
+  "name": "Scale AI",
+  "status": "https://status.scale.com",
+  "domain": "scale.com",
+  "list_urls": [
+   "https://scale.com/legal/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "scaleway",
+  "name": "Scaleway",
+  "status": "https://status.scaleway.com",
+  "domain": "scaleway.com",
+  "list_urls": [
+   "https://www.scaleway.com/en/subprocessorlist/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "section",
+  "name": "Section",
+  "status": "https://status.section.io",
+  "domain": "sectionai.com",
+  "list_urls": [
+   "https://www.sectionai.com/legal/subprocessor-list"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "secureframe",
+  "name": "Secureframe",
+  "status": "https://status.secureframe.com",
+  "domain": "secureframe.com",
+  "list_urls": [
+   "https://secureframe.com/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "segment",
+  "name": "Segment",
+  "status": "https://status.segment.com",
+  "domain": "segment.com",
+  "list_urls": [
+   "https://www.twilio.com/en-us/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "shopify",
+  "name": "Shopify",
+  "status": "https://www.shopifystatus.com",
+  "domain": "shopify.com",
+  "list_urls": [
+   "https://help.shopify.com/en/manual/privacy-and-security/privacy/subprocessors"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "shortcut",
+  "name": "Shortcut",
+  "status": "https://status.shortcut.com",
+  "domain": "shortcut.com",
+  "list_urls": [
+   "https://www.shortcut.com/gdpr-subprocessors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "smartsheet",
+  "name": "Smartsheet",
+  "status": "https://status.smartsheet.com",
+  "domain": "smartsheet.com",
+  "list_urls": [
+   "https://jp.smartsheet.com/legal/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "snowflake",
+  "name": "Snowflake",
+  "status": "https://status.snowflake.com",
+  "domain": "snowflake.com",
+  "list_urls": [
+   "https://www.snowflake.com/en/legal/privacy/snowflake-sub-processors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "snyk",
+  "name": "Snyk",
+  "status": "https://status.snyk.io",
+  "domain": "snyk.io",
+  "list_urls": [
+   "https://snyk.io/policies/subprocessors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "splashtop",
+  "name": "Splashtop",
+  "status": "http://status.splashtop.com",
+  "domain": "splashtop.com",
+  "list_urls": [
+   "https://www.splashtop.com/legal/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "sumo-logic-us1",
+  "name": "Sumo Logic US1",
+  "status": "http://status.us1.sumologic.com",
+  "domain": "sumologic.com",
+  "list_urls": [
+   "https://www.sumologic.com/solutions/security/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "surveymonkey",
+  "name": "SurveyMonkey",
+  "status": "https://surveymonkey.statuspage.io",
+  "domain": "surveymonkey.com",
+  "list_urls": [
+   "https://de.surveymonkey.com/mp/legal/subprocessor-list/"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "tailscale",
+  "name": "Tailscale",
+  "status": "https://status.tailscale.com",
+  "domain": "tailscale.com",
+  "list_urls": [
+   "https://tailscale.com/dpa-subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "teamsupport",
+  "name": "TeamSupport",
+  "status": "http://status.teamsupport.com",
+  "domain": "teamsupport.com",
+  "list_urls": [
+   "https://www.teamsupport.com/subprocessors_list/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "tenable",
+  "name": "Tenable",
+  "status": "https://uptime.tenable.com",
+  "domain": "tenable.com",
+  "list_urls": [
+   "https://www.tenable.com/gdpr-alignment/third-party-data-sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "tuple",
+  "name": "Tuple",
+  "status": "https://status.tuple.app",
+  "domain": "tuple.app",
+  "list_urls": [
+   "https://tuple.app/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "twilio",
+  "name": "Twilio",
+  "status": "https://status.twilio.com",
+  "domain": "twilio.com",
+  "list_urls": [
+   "https://www.twilio.com/en-us/legal/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "twingate",
+  "name": "Twingate",
+  "status": "https://status.twingate.com",
+  "domain": "twingate.com",
+  "list_urls": [
+   "https://www.twingate.com/privacy/subprocessors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "uphold",
+  "name": "Uphold",
+  "status": "https://status.uphold.com",
+  "domain": "uphold.com",
+  "list_urls": [
+   "https://uphold.com/legal/uphold-subprocessor-list"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "uploadcare",
+  "name": "Uploadcare",
+  "status": "https://status.uploadcare.com",
+  "domain": "uploadcare.com",
+  "list_urls": [
+   "https://uploadcare.com/about/sub-processors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "veracode",
+  "name": "Veracode",
+  "status": "https://status.veracode.com",
+  "domain": "veracode.com",
+  "list_urls": [
+   "https://www.veracode.com/legal-privacy/subprocessors-notification/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "voximplant",
+  "name": "Voximplant",
+  "status": "https://status.voximplant.com",
+  "domain": "voximplant.com",
+  "list_urls": [
+   "https://voximplant.com/legal/subprocessors-list"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "walkme",
+  "name": "Walkme",
+  "status": "https://status.walkme.com",
+  "domain": "walkme.com",
+  "list_urls": [
+   "https://www.walkme.com/walkme-sub-processors/"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "watchguard",
+  "name": "WatchGuard",
+  "status": "https://status.watchguard.com",
+  "domain": "watchguard.com",
+  "list_urls": [
+   "https://www.watchguard.com/wgrd-trust-center/watchguard-sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "wiz",
+  "name": "Wiz",
+  "status": "https://status.wiz.io",
+  "domain": "getwiz.app",
+  "list_urls": [
+   "https://getwiz.app/subprocessors"
+  ],
+  "matched_by": "name"
+ },
+ {
+  "slug": "workspot",
+  "name": "Workspot",
+  "status": "https://status.workspot.com",
+  "domain": "workspot.com",
+  "list_urls": [
+   "https://docs.workspot.com/docs/list-of-sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "zenoti",
+  "name": "Zenoti",
+  "status": "https://status.zenoti.com",
+  "domain": "zenoti.com",
+  "list_urls": [
+   "https://www.zenoti.com/trust/sub-processors"
+  ],
+  "matched_by": "domain"
+ },
+ {
+  "slug": "zyte",
+  "name": "Zyte",
+  "status": "https://status.zyte.com",
+  "domain": "zyte.com",
+  "list_urls": [
+   "https://www.zyte.com/terms-policies/subprocessor/"
+  ],
+  "matched_by": "domain"
+ }
+]
