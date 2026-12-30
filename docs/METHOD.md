@@ -46,3 +46,13 @@ A rule is good when many of the suppliers it warns about are hit, and few suppli
 - *Provider and past incident*: the supplier names the provider, and an earlier incident of its own, in an earlier outage from the list, was blamed on the same provider. It uses only what was known on the day. It cannot be tested for the first outage of a provider.
 
 **A trap, and the control for it.** Some companies write more on their status page than others. Rule 5 could simply find the talkative ones. The control group therefore holds suppliers that name the provider and blamed a *different* provider in an earlier outage. They are just as talkative. Rule 5 only means something if it beats this control group.
+
+## Third step on 30 December 2026, defined before the call order was computed
+
+Rule 5 passed its control in the first table. A yes or no list is still of little use on the day, because nobody can call hundreds of companies at once. So I turn it into an order.
+
+**Call order.** Only suppliers whose list names the failed provider are called. They are sorted by the number of earlier outages in the list for which they blamed this provider by name, most first. Suppliers with the same number have no order among themselves, so I use the average over all orders of that group.
+
+**Measure.** After a given number of calls, how many of the suppliers that were hit have been reached. The comparison is the register alone, where every supplier that names the provider is equally likely to be next. The first outage of each provider is left out, because there is no past yet.
+
+**Forward test.** The index has kept its lists since September 2026. For the outages after 21 September 2026 both the list and the past incidents existed before the outage. They are reported separately.
