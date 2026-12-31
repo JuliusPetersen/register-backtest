@@ -108,9 +108,19 @@ The plan is in [PLAN_FINANCE.md](PLAN_FINANCE.md). It was committed before any i
 
 **Result.** 61 companies, 18 outages, 9 hits from 7 companies in 5 outages. 6 of the 9 hits sit in the first quarter of the order, against 2.25 expected by chance. The 95% interval of the share is 33% to 100%. Both conditions of the plan are met.
 
-**How to read it.** Nine hits are few. Sorted only by the number of notices, 5 of the 9 are in the first quarter. Sorted only by past incidents, 2 are. The test supports the order as a whole. It does not show that past incidents add anything for financial companies. In 13 outages none of the 61 blamed the provider.
+**How to read it.** Nine hits are few. Sorted only by the number of notices, 5 of the 9 are in the first quarter. Sorted only by past incidents, 2 are. So the order cannot be told apart from sorting by notices, and the test does not show that past incidents add anything for financial companies. In 13 outages none of the 61 blamed the provider.
 
 **Reading decisions.** All 138 notices that opened during an outage were listed and the unclear ones read in full. Ten decisions are in `data/finance_corrections.json`, each with its reason. They were committed before the count.
+
+**Weak hits, checked after the count.** Two of the six hits in the first quarter, MoonPay and Solidgate on 20 October 2026, say that Revolut was down because of Google Cloud. They pass on the trouble of another company. A third, MoonPay on 8 May 2026, blames an upstream service provider without a name for late deliveries of some crypto-assets. The rule in the plan counts all three, so the result stays. The same bootstrap without them gives this.
+
+| Hits counted | In the first quarter | 95% interval | Mark of 25% |
+|---|---|---|---|
+| All nine | 6 of 9 | 33% to 100% | met |
+| Without the two about Revolut | 4 of 7 | 20% to 100% | missed |
+| Without all three | 3 of 6 | 0% to 100% | missed |
+
+**When it was done.** Plan, list of companies, corrections and count were all committed on 31 December 2026, within a short time and in this order. Claude Code read the notices.
 
 **One gap.** The payment register of the EBA was closed for maintenance over the turn of the year, so the companies come from the two ESMA registers and Open Banking Tracker only.
 

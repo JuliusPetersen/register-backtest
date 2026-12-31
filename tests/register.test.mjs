@@ -25,8 +25,13 @@ test('a subcontractor is found through the supply chain', () => { const b = bank
 test('initial and final report count as one incident and keep the provider', () => {
   const i = R.incidents([{ bank: 'A', ref: '1', at: 5, name: '', code: '' }, { bank: 'A', ref: '1', at: 3, name: 'Cloud X', code: 'X1' }]); assert.equal(i.length, 1); assert.deepEqual([i[0].at, i[0].code], [3, 'X1']); });
 test('replay sorts each past outage only with what was known before it', () => {
-  const B = 'ABCDEFGHIJ'.split('').map(x => bank(x, 'X1')), g = R.groups(B)[0], day = R.DAY, inc = R.incidents([1, 50, 100].flatMap(d => ['H', 'I', 'J'].map(b => ({ bank: b, ref: '' + d, at: d * day, code: 'X1', name: '' }))));
+  const B = 'ABCDEFGHIJ'.split('').map(x => bank(x, 'X1')), g = R.groups(B)[0], day = R.DAY, inc = R.incidents([1, 50, 100].flatMap(d => ['H', 'I', 'J'].map(b => ({ bank: b, ref: '' + d, at: d * day, known: d * day, named: d * day, code: 'X1', name: '' }))));
   const r = R.replay(B, inc, g, 3); assert.equal(r.skipped, 1); assert.deepEqual([r.rows.length, r.hit, r.order], [2, 6, 6]); assert.ok(Math.abs(r.chance - 1.8) < 1e-9); assert.equal(R.verdict(r), 'thin'); });
+test('a report counts in the replay only once it was due, and its provider only once a report names it', () => {
+  const H = 36e5, d = (stage, named) => R.report({ incidentSubmission: stage, affectedEntity: [{ LEI: 'B' }], incident: { financialEntityCode: '1', detectionDateTime: '2026-01-01T00:00:00Z', classificationDateTime: '2026-01-01T02:00:00Z', originatesFromThirdPartyProvider: named } })[0];
+  const t0 = Date.parse('2026-01-01T00:00:00Z'), i = R.incidents([d('final_report', 'Cloud X;X1'), d('initial_notification', '')])[0]; assert.equal(i.known, t0 + 6 * H); assert.equal(i.named, t0 + 2 * H + (76 + 31 * 24) * H);
+  const B = [bank('A', 'X1'), bank('B', 'X1')], g = R.groups(B)[0], at = day => R.callOrder(B, [i], g, t0 + day * 24 * H, false, true).find(x => x.id === 'B');
+  assert.deepEqual([at(.1).all, at(1).all, at(1).past, at(40).past], [0, 1, 0, 1]); assert.equal(R.callOrder(B, [i], g, t0 + 1, false).find(x => x.id === 'B').past, 1); });
 test('the invented example loads completely', async () => {
   const x = await load('public/example.zip'); assert.deepEqual(x.bad, []); assert.equal(x.banks.length, 60); assert.ok(x.reports.length > x.inc.length);
   const G = R.groups(x.banks), g = G.find(y => y.name.startsWith('Northcloud Holding')); assert.ok(g.banks.size > 30); const a = R.alike(g, G); assert.equal(a.length, 1); const j = R.join([g, ...a]); assert.ok(j.banks.size > g.banks.size);

@@ -60,12 +60,15 @@ export function register(t) {
   return { id: who.c0010, name: who.c0020 || who.c0010, uses, providers: (t['b_05.01'] ?? []).filter(r => r.c0010).map(r => ({ code: r.c0010, name: r.c0050 || r.c0060, parent: r.c0110 || r.c0010 })) };
 }
 
+// Latest hour at which a report must be with the supervisor, counted from the classification. Regulation (EU) 2025/301, Article 5: 4 hours, then 72 hours, then one month.
+const H = 36e5, DUE = { initial_notification: 4 * H, intermediate_report: 76 * H, final_report: 76 * H + 31 * 24 * H };
 // One incident report. A provider is named in field 2.8, since September 2026 as "name;code;type;more".
 export function report(d) {
   const i = d.incident ?? {}, e = (d.affectedEntity?.length ? d.affectedEntity : [d.submittingEntity ?? {}]), at = Date.parse(i.incidentOccurrenceDateTime ?? i.detectionDateTime ?? '');
   if (!Number.isFinite(at)) throw new Error('No date of the incident (field 2.2 or 3.2).');
+  const from = [i.classificationDateTime, i.detectionDateTime].map(x => Date.parse(x ?? '')).find(Number.isFinite) ?? at, known = Math.max(at, from) + (DUE[d.incidentSubmission] ?? DUE.final_report);
   const [name = '', code = ''] = String(i.originatesFromThirdPartyProvider ?? '').split(';').map(s => s.trim().replace(/^["”“]|["”“]$/g, ''));
-  return e.map(x => ({ bank: x.LEI || x.code, ref: i.financialEntityCode ?? '', at, name, code })).filter(x => x.bank);
+  return e.map(x => ({ bank: x.LEI || x.code, ref: i.financialEntityCode ?? '', at, known, named: name || code ? known : Infinity, name, code })).filter(x => x.bank);
 }
 
 const LEGAL = /\b(incorporated|inc|corporation|corp|limited|ltd|llc|plc|gmbh|ag|se|sa|sarl|srl|s\.a\.r\.l|s\.a|bv|b\.v|nv|co|company|emea|europe|ireland|international|holding|holdings|group)\b\.?/g;
@@ -101,14 +104,15 @@ export function points(r, g) {
 // Initial, intermediate and final report describe one incident, so a bank and its reference count once.
 export function incidents(reports) {
   const seen = new Map();
-  reports.forEach((r, i) => { const k = r.bank + '|' + (r.ref || 'row ' + i), o = seen.get(k); if (!o) seen.set(k, { ...r }); else { o.at = Math.min(o.at, r.at); if (r.code || r.name) { o.code = r.code || o.code; o.name = r.name || o.name; } } });
+  reports.forEach((r, i) => { const k = r.bank + '|' + (r.ref || 'row ' + i), o = seen.get(k); if (!o) seen.set(k, { ...r }); else { o.at = Math.min(o.at, r.at); o.known = Math.min(o.known, r.known); o.named = Math.min(o.named, r.named); if (r.code || r.name) { o.code = r.code || o.code; o.name = r.name || o.name; } } });
   return [...seen.values()].sort((a, b) => a.at - b.at);
 }
 
 // The call order on a given day: past incidents on this provider, then all earlier incidents, then the name.
-export function callOrder(banks, inc, g, at, onlyCritical = false) {
+// With strict, an incident counts only once its report was due, and the provider only once a report that names it was due.
+export function callOrder(banks, inc, g, at, onlyCritical = false, strict = false) {
   const past = new Map(), all = new Map();
-  for (const r of inc) if (r.at < at) { all.set(r.bank, (all.get(r.bank) ?? 0) + 1); if (points(r, g)) past.set(r.bank, (past.get(r.bank) ?? 0) + 1); }
+  for (const r of inc) if ((strict ? r.known : r.at) < at) { all.set(r.bank, (all.get(r.bank) ?? 0) + 1); if (points(r, g) && (!strict || r.named < at)) past.set(r.bank, (past.get(r.bank) ?? 0) + 1); }
   return banks.flatMap(b => {
     const u = [...b.uses].filter(([c]) => g.codes.has(c)).map(x => x[1]); if (!u.length) return [];
     const functions = new Set(u.flatMap(x => [...x.functions])); if (onlyCritical && !functions.size) return [];
@@ -117,7 +121,7 @@ export function callOrder(banks, inc, g, at, onlyCritical = false) {
   }).sort((a, b) => b.past - a.past || b.all - a.all || (a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1));
 }
 
-// Past outages: moments when several banks blamed the provider within a day. Each is replayed with what was on file before it began.
+// Past outages: moments when several banks blamed the provider within a day. Each is replayed with the reports that were due before it began, and with the registers that are loaded now.
 export const DAY = 864e5;
 export function outages(inc, g, least = 3) {
   const out = []; let now = null;
@@ -126,7 +130,7 @@ export function outages(inc, g, least = 3) {
 }
 export function replay(banks, inc, g, calls, onlyCritical = false, least = 3) {
   const all = outages(inc, g, least), res = all.slice(1).map(o => {
-    const order = callOrder(banks, inc, g, o.start, onlyCritical), n = order.length, k = Math.min(calls, n), hit = order.filter(b => o.banks.has(b.id)).length, first = L => L.slice(0, k).filter(b => o.banks.has(b.id)).map(b => b.id);
+    const order = callOrder(banks, inc, g, o.start, onlyCritical, true), n = order.length, k = Math.min(calls, n), hit = order.filter(b => o.banks.has(b.id)).length, first = L => L.slice(0, k).filter(b => o.banks.has(b.id)).map(b => b.id);
     const a = first(order), m = first([...order].sort((a, b) => b.all - a.all || (a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1)));
     return { start: o.start, list: n, hit, order: a.length, most: m.length, only: a.filter(x => !m.includes(x)).length, missed: m.filter(x => !a.includes(x)).length, chance: n ? hit * k / n : 0, spread: n > 1 ? hit * k / n * (1 - hit / n) * (n - k) / (n - 1) : 0, outside: o.banks.size - hit };
   });

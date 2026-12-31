@@ -4,9 +4,9 @@ A supplier register shows who uses which cloud. When that cloud fails, does the 
 
 **Result.** The list alone names 306 to 668 companies per outage, and 97% of these entries never blamed the provider for a problem. From A to Z, 50 calls per outage find 27 of 222 hits. A hit is one company in one outage. Sorted by past incidents on the same provider, then by the number of notices published, 50 calls find 82. Among companies that write equally much, those with a past incident have 4.4 times the odds of being hit again (95% interval 2.7 to 9.4).
 
-**Second test.** I fixed the plan first, then sorted 61 licensed financial companies the same way. 6 of 9 hits sit in the first quarter of the order, where chance would put about two. Nine hits are few, and the number of earlier notices does most of the work.
+**Second test.** I fixed the plan first, then sorted 61 licensed financial companies the same way. 6 of 9 hits sit in the first quarter of the order, where chance would put about two. It passed the mark only just. Two of the six pass on the trouble of Revolut, and without them the order misses the mark. It also cannot be told apart from sorting by the number of notices.
 
-**London.** The Bank of England and the FCA learned of the Google outage on 20 October 2026 at 09:09. By then six software companies had named Google on public status pages, the first at 07:51. A simple alarm rule, fixed before it was applied to 19 months, rang in 12 of 22 outages and 15 more times, 14 of them for real trouble.
+**London.** The Bank of England and the FCA learned of the Google outage on 20 October 2026 at 09:09. By then six software companies had named Google on public status pages, the first at 07:51. Customers of Revolut could not pay for hours, also in Ireland, and the ECB supervises Revolut's European group directly. A simple alarm rule, fixed before it was applied to 19 months, rang in 12 of 22 outages and 15 more times, 14 of them for real trouble.
 
 **For real registers.** `public/own.html` reads registers of information and major incident reports in the official DORA formats, builds the call list and tests the order on past outages. Nothing leaves the computer.
 
