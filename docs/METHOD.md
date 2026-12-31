@@ -101,3 +101,33 @@ A second reviewer read 60 of the 228 hits and found five wrong ones. After that,
 | Found in 50 calls, A to Z | 26 | 27 |
 | Odds ratio at equal activity | 4.8 (3.1 to 9.4) | 4.4 (2.7 to 9.4) |
 | Last six outages, entries on file on the day | 16 of 27 | 14 of 23 |
+
+## Second test, on licensed financial companies, 31 December 2026
+
+The plan is in [PLAN_FINANCE.md](PLAN_FINANCE.md). It was committed before any incident of these companies was read, and so was the list of companies.
+
+**Result.** 61 companies, 18 outages, 9 hits from 7 companies in 5 outages. 6 of the 9 hits sit in the first quarter of the order, against 2.25 expected by chance. The 95% interval of the share is 33% to 100%. Both conditions of the plan are met.
+
+**How to read it.** Nine hits are few. Sorted only by the number of notices, 5 of the 9 are in the first quarter. Sorted only by past incidents, 2 are. The test supports the order as a whole. It does not show that past incidents add anything for financial companies. In 13 outages none of the 61 blamed the provider.
+
+**Reading decisions.** All 138 notices that opened during an outage were listed and the unclear ones read in full. Ten decisions are in `data/finance_corrections.json`, each with its reason. They were committed before the count.
+
+**One gap.** The payment register of the EBA was closed for maintenance over the turn of the year, so the companies come from the two ESMA registers and Open Banking Tracker only.
+
+## Third test, public status pages as an early alarm, 31 December 2026
+
+The plan is in [PLAN_ALARM.md](PLAN_ALARM.md). It was committed before the count. The London case was known before, as the plan says.
+
+**Result.** 1,902 notices from 476 of the 763 companies name one of the four providers. With three companies within 60 minutes the alarm rang in 12 of the 22 outages, 2 to 143 minutes after the start. It rang 15 more times. 14 of these were real trouble at the provider and one is unclear. How each was judged is in `data/alarms_read.json`.
+
+| Companies needed | Rang in | Other alarms |
+|---|---|---|
+| 2 | 16 of 22 | 66, not read |
+| 3 | 12 of 22 | 15, all read |
+| 5 | 6 of 22 | 10, not read separately |
+
+**Against the provider.** In three Google outages the alarm came 29, 31 and 67 minutes before Google's first public notice. For Cloudflare on 18 November 2025 it came 3 minutes after, for AWS on 1 March and 8 May 2026 57 and 2 minutes after. AWS outages are dated by the first notice of AWS, so an alarm before that notice counts as one of the 15 others. This happened once, on 28 January 2026, by two minutes.
+
+**Added after the plan.** The search for a provider's name also finds other products of the same company, such as Microsoft 365, Google Play and Google Pay. These alarms are real, but they are not cloud outages. Pages that belong to a provider's own products were not removed. Reading "24 quiet hours" as 24 hours after the alarm gives the same 27 alarms.
+
+**London.** `scripts/14_london.py` reads when each notice was stored. Six companies had named Google before 09:09 British time, the time the authorities give. Google's own first notice was stored at 09:35.

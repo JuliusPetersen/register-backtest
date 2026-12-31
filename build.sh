@@ -7,3 +7,4 @@ run 04_analyse; run 05_order
 run 06_rivals & a=$!; run 07_strata & b=$!; wait $a; wait $b
 run 08_page
 python3 -I scripts/09_text.py
+python3 -I scripts/13_offline.py

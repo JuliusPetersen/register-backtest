@@ -14,16 +14,23 @@
 - No supervisor and no bank has used this. The assumption that calls are the scarce resource is mine.
 - Banks report only major incidents. Their record per provider may be too thin for this order.
 - I do not know what supervisors already do internally.
-- The order was picked after the first results. A real test needs outages after 30 December 2026.
+- The order was picked after the first results. A second test with a plan written before supports it on 61 licensed financial companies, but with nine hits only.
+- The page for real registers was tested with the official samples and invented files, never with a real register.
 
 ## What exists already
 - Third Party Index shows which companies report trouble while a provider is down. It has no comparison with companies that do not use the provider.
 - Mercalli estimates from technical traces such as DNS who is hit.
-- Commercial products map supply chains for banks. I found none that publishes how often its warnings were right.
+- Line4 sells supervisors software that reads the registers of information. Other products map supply chains for banks. I found none that publishes how often its warnings were right.
+- ShadowGraph raises an alarm when several customers of one provider report trouble at once, and publishes its hit rate. StatusGator, IsDown and IncidentHub warn before the official status page, from user reports and other signals. So the alarm is not new. New is only the comparison with the time at which the authorities knew.
+- Open-source checkers validate a register before a bank files it. They do not use it afterwards.
 
-## How I would test it with real data
-1. Field 2.8 of past major incident reports names the provider that caused the incident, with its identification code.
-2. The register of information holds provider codes in the supply chain table B_05.02. Group them by parent company (B_05.01.0110) first. Subcontractors are mostly listed only where they support a critical or important function, so expect gaps.
-3. Replay past outages. Sort the banks with what was known that day. Count how many later reporters are in the first 20.
-4. Weigh the result by how critical the function is (B_06.01) and how hard the provider is to replace (B_07.01).
-5. Compare with the register alone and with banks that report equally often. Drop the idea if it does not beat both.
+## How to test it with real data
+`public/own.html` does this in the browser, without a server.
+1. It reads field 2.8 of past major incident reports. The field names the provider that caused the incident.
+2. It reads the supply chain in B_05.02 and groups providers by parent company in B_05.01. Subcontractors are mostly listed only where they support a critical or important function, so expect gaps. Providers with similar names are suggested, the user decides.
+3. It replays past outages with what was known that day and counts how many later reporters are among the first calls.
+4. It compares the order with no order and with banks that report most. It says so when the order does not beat both.
+5. It shows how critical the function is (B_06.01) and how hard the provider is to replace (B_07.01). Both can filter or inform, but they do not change the order, because I could not test that.
+
+## What I would do in the first weeks
+Run the page on last year's reports of one supervisory team. If the order does not beat calling the banks that report most, drop it and keep only the dependency list. If it does, ask three supervisors to use it in the next outage and write down whom they called and why.

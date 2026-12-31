@@ -1,0 +1,17 @@
+{
+ "cloudflare@2025-06-12T18:38": "real, a Cloudflare outage that followed the Google outage",
+ "google@2025-07-18T15:37": "real, sign-in and programming interfaces, confirmed by Google",
+ "google@2025-08-06T03:53": "real, network in Iowa, confirmed to Confluent and JFrog",
+ "cloudflare@2025-08-21T19:04": "real, links between Cloudflare and one AWS region, left out of the 22 outages",
+ "cloudflare@2025-12-05T08:59": "real, 25 minutes, left out of the 22 outages",
+ "microsoft@2026-01-22T20:41": "real, Microsoft 365",
+ "aws@2026-01-28T17:12": "real, one of the 22 outages, two minutes before the first notice of AWS",
+ "aws@2026-02-10T21:47": "real, CloudFront, left out of the 22 outages",
+ "microsoft@2026-02-25T10:48": "real, mail to private Microsoft addresses was refused",
+ "aws@2026-07-16T08:35": "real, CloudFront, first notice of AWS at 08:44. One of the three notices was about something else",
+ "aws@2026-09-03T22:33": "real, Oregon, first notice of AWS at 21:49",
+ "microsoft@2026-09-04T11:10": "real, Exchange Online",
+ "google@2026-09-16T16:14": "real, Google Play and Google Pay, confirmed by Google",
+ "aws@2026-10-09T23:27": "unclear, three companies had trouble in N. Virginia, AWS lists nothing",
+ "microsoft@2026-11-12T18:18": "real, Microsoft 365, left out of the 22 outages"
+}

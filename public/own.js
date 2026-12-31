@@ -35,7 +35,7 @@ function show() {
   const g = R.join([all[$('provider').value], ...[...$('alike').querySelectorAll(':checked')].map(c => all[c.value])]), at = Date.parse($('at').value + 'Z'), n = Math.max(1, Math.min(500, Math.round(+$('n').value) || 20)), critical = $('critical').checked, B = [...banks.values()];
   if (!Number.isFinite(at)) { $('answer').textContent = 'Set the start of the outage.'; return; }
   list = R.callOrder(B, inc, g, at, critical); const known = list.filter(b => b.past).length, sub = list.filter(b => b.rank > 1).length;
-  $('answer').textContent = `${many(list.length, 'bank depends', 'banks depend')} on ${g.name}${sub ? `, ${sub} of them only through a subcontractor` : ''}. ${known} had an incident with it before.`;
+  $('answer').textContent = `${many(list.length, 'bank depends', 'banks depend')} on ${g.name}${sub ? `, ${sub} of them only through a subcontractor` : ''}. ${known || 'None'} had an incident with it before.`;
   $('list-title').textContent = list.length > n ? `The first ${n} calls` : 'All calls';
   $('rows').replaceChildren(...list.slice(0, n).map((b, i) => { const tr = el('tr'); tr.append(el('td', i + 1), el('td', b.name), el('td', `${b.past ? many(b.past, 'past incident') : 'No past incident'} with this provider, ${many(b.all, 'report')} in all`), el('td', depends(b))); return tr; }));
   const r = R.replay(B, inc, g, n, critical), v = R.verdict(r), byName = inc.filter(x => R.points(x, g) === 'name').length;

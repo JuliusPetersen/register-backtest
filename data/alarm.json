@@ -1,0 +1,2022 @@
+{
+ "notices": 1902,
+ "companies": 476,
+ "2": {
+  "inside": {
+   "aws-2025-10-20": {
+    "minutes": 29,
+    "at": "2025-10-20T07:17",
+    "who": [
+     "monday-com",
+     "goldcast"
+    ]
+   },
+   "aws-2026-03-01": {
+    "minutes": 26,
+    "at": "2026-03-01T13:17",
+    "who": [
+     "wiz-io",
+     "sprinklr"
+    ],
+    "before_provider": -26
+   },
+   "aws-2026-11-06": {
+    "minutes": 12,
+    "at": "2026-11-06T23:03",
+    "who": [
+     "hightouch",
+     "safe-software"
+    ]
+   },
+   "cloudflare-2025-11-18": {
+    "minutes": 29,
+    "at": "2025-11-18T11:49",
+    "who": [
+     "officernd",
+     "zerobounce"
+    ],
+    "before_provider": -1
+   },
+   "gcp-2025-06-12": {
+    "minutes": 23,
+    "at": "2025-06-12T18:12",
+    "who": [
+     "chalk",
+     "callrail"
+    ],
+    "before_provider": 34
+   },
+   "gcp-2026-08-20": {
+    "minutes": 130,
+    "at": "2026-08-20T17:10",
+    "who": [
+     "mailgun",
+     "confluent"
+    ],
+    "before_provider": -26
+   },
+   "gcp-2026-09-01": {
+    "minutes": 38,
+    "at": "2026-09-01T15:19",
+    "who": [
+     "elasticsearch",
+     "fullstory"
+    ],
+    "before_provider": 44
+   },
+   "gcp-2026-10-20": {
+    "minutes": 67,
+    "at": "2026-10-20T07:07",
+    "who": [
+     "elasticsearch",
+     "jfrog"
+    ],
+    "before_provider": 88
+   },
+   "azure-2025-09-26": {
+    "minutes": 66,
+    "at": "2025-09-27T01:00",
+    "who": [
+     "sprinklr",
+     "confluent"
+    ]
+   },
+   "azure-2025-10-09": {
+    "minutes": 104,
+    "at": "2025-10-09T09:34",
+    "who": [
+     "sprinklr",
+     "skedda"
+    ]
+   },
+   "azure-2025-10-29": {
+    "minutes": 23,
+    "at": "2025-10-29T16:04",
+    "who": [
+     "sprinklr",
+     "skedda"
+    ]
+   },
+   "azure-2026-02-07": {
+    "minutes": 69,
+    "at": "2026-02-07T09:07",
+    "who": [
+     "jfrog",
+     "mongodb"
+    ]
+   },
+   "azure-2026-04-24": {
+    "minutes": 363,
+    "at": "2026-04-24T17:33",
+    "who": [
+     "confluent",
+     "replicated"
+    ]
+   },
+   "azure-2026-05-29": {
+    "minutes": 128,
+    "at": "2026-05-29T06:32",
+    "who": [
+     "confluent",
+     "elasticsearch"
+    ]
+   },
+   "azure-2026-07-23": {
+    "minutes": 97,
+    "at": "2026-07-23T16:21",
+    "who": [
+     "jfrog",
+     "mongodb"
+    ]
+   },
+   "azure-2026-12-13": {
+    "minutes": 106,
+    "at": "2026-12-13T19:06",
+    "who": [
+     "box",
+     "jfrog"
+    ]
+   }
+  },
+  "other": [
+   {
+    "provider": "cloudflare",
+    "at": "2025-06-12T18:33",
+    "who": [
+     "kinsta",
+     "tuple"
+    ],
+    "checked": null,
+    "said": [
+     "Sites displaying \"Domain configuration pending\" page | Cloudflare is currently experiencing an issue that is impacting our integration. Cloudflare has their own status page open here: https://www.cloudflarestatus.com/incidents/25r9t0vz99rp We will continue to provide updates as they b",
+     "Interimittent TURN errors | TURN connections are currently impacted by Cloudflare's outage: https://www.cloudflarestatus.com/incidents/25r9t0vz99rp We are investigating temporary mitigations and monitoring the Cloudflare incident status."
+    ],
+    "url": [
+     "https://status.kinsta.com/incidents/xxy7fv9qk77f",
+     "https://status.tuple.app/incidents/9d0q0dycgcqb"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2025-07-02T22:17",
+    "who": [
+     "invoca",
+     "customer-io"
+    ],
+    "checked": null,
+    "said": [
+     "Google Ads and SA360 Delays | Google is having some minor issues related to the Google Ads and SA360 integrations. Impact at this time is delays in reported conversions. We are continuing to monitor the issue with Google.",
+     "Google Ads operations delayed. | We're currently experiencing intermittent issues sending data to Google Ads. Additionally, some customers may notice longer load times on the integrations page."
+    ],
+    "url": [
+     "https://status.invoca.com/incidents/dvpttj27fhm1",
+     "https://status.customerio.com/incidents/0z8402mbhbl8"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2025-07-11T09:18",
+    "who": [
+     "codio",
+     "confluent"
+    ],
+    "checked": null,
+    "said": [
+     "AWS EFS inaccessible, projects are not available | The issue has been identified and a fix is being implemented.",
+     "Confluent Cloud Flink - Customers may face issues with running or newly submitted Flink statements in AWS US-West2 | We are currently investigating the issue and attempting to mitigate or provide a work-around."
+    ],
+    "url": [
+     "https://status.codio.com/incidents/gg560dh445nq",
+     "https://status.confluent.cloud/incidents/c4nvjkxz5vqc"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2025-07-15T16:28",
+    "who": [
+     "savvymoney",
+     "front"
+    ],
+    "checked": null,
+    "said": [
+     "Performance Degradation: External APIs and Credit Score Services | We continue to experience performance issues affecting external API services and credit score functionality. The incident began at 7:45 AM Pacific Time and is ongoing. Our team is actively working on mitigation and is engaged with",
+     "Front not loading [us-west-2][by_company_00007] | Some customers might experience issues loading the app. We are currently investigating the root cause."
+    ],
+    "url": [
+     "https://status.savvymoney.com/incidents/bpfrx4j0gfsh",
+     "https://www.frontstatus.com/incidents/q6d74jdgcyc3"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2025-07-18T15:33",
+    "who": [
+     "coveo",
+     "ashby"
+    ],
+    "checked": null,
+    "said": [
+     "[All Regions] Login with Google Issues | We have identified an ongoing issue with the Login with Google feature. Users attempting to login with this third party identity provider are currently seeing abnormally elevated error rates and/or slowness. If you need help or to",
+     "All-in-One & Analytics: Intermittent Downgraded Performance Due To Google APIs | We have identified an issue where Google APIs are slow to respond. This may cause intermittent slowness in Ashby pages as well as affect authentication, scheduling, and integrations admin performance."
+    ],
+    "url": [
+     "https://status.cloud.coveo.com/incidents/crvnbd0tjbcq",
+     "https://status.ashbyhq.com/incidents/cx584rzd0dv0"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2025-08-06T03:25",
+    "who": [
+     "confluent",
+     "aftership"
+    ],
+    "checked": null,
+    "said": [
+     "Performance degradation for resources in GCP us-central1-a | Affected resources are limited to a single zone in GCP, us-central1-a. We are continuing to investigate.",
+     "Google Cloud Platform (GCP) outage. | We are currently experiencing network anomalies in Google Cloud Platform (GCP) since 2025/08/06 2:43 AM UTC, which are resulting in widespread service disruptions. Our team is actively investigating the issue. We have contacted GC"
+    ],
+    "url": [
+     "https://status.confluent.cloud/incidents/zkd516j6ntdl",
+     "https://www.aftershipstatus.com/incidents/30pf955ndwbq"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2025-08-13T13:21",
+    "who": [
+     "twilio",
+     "ciptex"
+    ],
+    "checked": null,
+    "said": [
+     "Webhooks Failures in IE1 Region | We are experiencing issue where network degradation affecting webhooks delivery in eu-west-1. Our engineers are actively working to resolve the issue. We will provide another update in 1 hour or as soon as more information becomes",
+     "Twilio - Webhooks Failures in IE1 Region | Twilio is experiencing an issue where network degradation is affecting webhook delivery in eu-west-1. Their engineers are actively working to resolve the issue and will provide another update in 1 hour or as soon as more informati"
+    ],
+    "url": [
+     "https://status.twilio.com/incidents/bzn9zdmnwkvr",
+     "https://status.ciptex.com/incidents/78mp5hwwdmd1"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2025-08-21T18:12",
+    "who": [
+     "pinecone",
+     "fountain"
+    ],
+    "checked": null,
+    "said": [
+     "[Serverless][AWS][us-west-2] Unavailability for some read path operations for some indexes | We are currently investigating this issue.",
+     "Service Disruption Due to Vendor Outage | AWS and Cloudflare are currently experiencing an outage or partial outage, and it is impacting all our systems. We are monitoring the situation, and will update when we are fully operational."
+    ],
+    "url": [
+     "https://status.pinecone.io/incidents/yfz1ytsw0syr",
+     "https://status.fountain.com/incidents/g5sfh5tb2t6j"
+    ]
+   },
+   {
+    "provider": "cloudflare",
+    "at": "2025-08-21T18:50",
+    "who": [
+     "fountain",
+     "sisense"
+    ],
+    "checked": null,
+    "said": [
+     "Service Disruption Due to Vendor Outage | AWS and Cloudflare are currently experiencing an outage or partial outage, and it is impacting all our systems. We are monitoring the situation, and will update when we are fully operational.",
+     "Degraded Availability of AI Features in us-east-1 Due to Cloudflare Network Performance | We are currently experiencing degraded availability of certain AI-powered features, including Natural Language Queries (NLQ), in the us-east-1 region. This is related to ongoing network performance issues reported by our security "
+    ],
+    "url": [
+     "https://status.fountain.com/incidents/g5sfh5tb2t6j",
+     "https://status.sisense.com/incidents/16ghrm0ftsfv"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2025-09-09T13:45",
+    "who": [
+     "pinecone",
+     "parchment-com"
+    ],
+    "checked": null,
+    "said": [
+     "[Serverless][AWS][us-east-1] 5xx errors on write operations for some indexes | We are currently investigating this issue.",
+     "AWS Transfer Service Login Interruptions | We have identified and are implementing a fix for our SFTP services at sftp.aws.parchment.com to resolve intermittent login issues."
+    ],
+    "url": [
+     "https://status.pinecone.io/incidents/7c1l7n8dbw80",
+     "https://status.parchment.com/incidents/f338rhxsb9rv"
+    ]
+   },
+   {
+    "provider": "cloudflare",
+    "at": "2025-09-09T19:16",
+    "who": [
+     "lattice",
+     "opengov"
+    ],
+    "checked": null,
+    "said": [
+     "Issue with upstream provider | Our upstream provider, Cloudflare, is currently experiencing an issue which is affecting Lattice site performance and may result in Something Went Wrong errors across the site. We will resolve this incident once we have received c",
+     "Cloudflare is experiencing an outage which might affect logins. | The issue has been identified and a fix is being implemented."
+    ],
+    "url": [
+     "https://status.lattice.com/incidents/wwd4zjcdy3jw",
+     "https://www.opengovstatus.com/incidents/d5c6jjy4r3wj"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2025-09-10T12:56",
+    "who": [
+     "mongodb",
+     "snowflake"
+    ],
+    "checked": null,
+    "said": [
+     "Delayed cluster modifications in Azure East US 2 | We are observing elevated error when provisioning resources due to an Azure service issue. Customers may see delayed cluster modifications for Azure clusters in East US 2. Please refer to the Azure dashboard for their service issu",
+     "Azure - East US 2 (Virginia): INC0142943 | Current status: We're investigating an issue with Snowflake Data Cloud. We'll provide an update within 60 minutes. Customer experience: Customers hosted in the specified regions may experience delays or intermittent failures when "
+    ],
+    "url": [
+     "https://status.mongodb.com/incidents/62s7qc3rnwj3",
+     "https://status.snowflake.com/incidents/n1qg2jyvr3x5"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2025-09-18T15:29",
+    "who": [
+     "peerbound",
+     "clever"
+    ],
+    "checked": null,
+    "said": [
+     "Google SSO errors | There is a widespread incident involving Google SSO. Users that need to re-authenticate to the Peerbound web app may not be able to login until Google SSO is restored.",
+     "Google Outage preventing some Logins to Clever | Google, used to login to Chromebooks and Clever for many districts, is experiencing an outage. This is preventing some users from being able to login to Clever via Google. We are monitoring the issue and will provide status update"
+    ],
+    "url": [
+     "https://status.peerbound.com/incidents/4s4wgwj0srck",
+     "https://status.clever.com/incidents/zkl805hgfr3x"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2025-10-16T03:44",
+    "who": [
+     "ciptex",
+     "workspot"
+    ],
+    "checked": null,
+    "said": [
+     "OKTA - Intermittent Okta Verify login issues | OKTA's third-party vendor, Microsoft, has successfully deployed a critical hotfix, and service stability has been confirmed on their end. To fully implement the resolution, impacted customers are required to perform a system resta",
+     "Users are experiencing Authentication failures while using Workspot Windows Client. | Microsoft has confirmed that the issue is caused by recent Windows updates — specifically KB5065789, KB5066835, and KB5066131 — which interfere with the HTTP.sys component used in server-side applications. This affects environment"
+    ],
+    "url": [
+     "https://status.ciptex.com/incidents/7cpk3bftpzd9",
+     "https://status.workspot.com/incidents/bc7tzc2cclh4"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2025-10-17T06:01",
+    "who": [
+     "expel",
+     "courier"
+    ],
+    "checked": null,
+    "said": [
+     "Failures sending messages to Microsoft Teams channels | At 01:09UTC Oct 17th 2025, we began experiencing a problem with an upstream messaging provider that is preventing Workbench from sending automated messages to Microsoft Teams channels. We escalated the incident to the provider. Th",
+     "Microsoft Teams Tenant Id Errors | Release is in production and Microsoft Teams messages are passing successfully."
+    ],
+    "url": [
+     "https://status.expel.io/incidents/9cyd21m1qcrq",
+     "https://status.courier.com/incidents/b6h4m22g9w7t"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2025-10-28T17:09",
+    "who": [
+     "m3ter",
+     "aptible"
+    ],
+    "checked": null,
+    "said": [
+     "Elevated API Errors | We are investigating elevated error rates across the m3ter API and Console. An ongoing incident affecting multiple services in AWS's us-east-1 region is believed to be the underlying cause. An update will be provided in 30 minutes",
+     "Delays and failures for provisioning-related operations in us-east-1 | We are seeing significantly increased provisioning times in the AWS us-east-1 region. This is affecting operations that require new capacity, including deployments, scaling, and creation of new resources. These operations may time"
+    ],
+    "url": [
+     "https://status.m3ter.com/incidents/7jcs6h9yzw2c",
+     "https://status.aptible.com/incidents/m6b805n2pbv2"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2025-10-29T22:01",
+    "who": [
+     "sinch",
+     "twilio"
+    ],
+    "checked": null,
+    "said": [
+     "Delivery Issue United States - Google Voice | We are currently observing delivery issues in United States - Google Voice. Incident Start Time: 2025-10-29 21:13 UTC Impact: Delayed MT's/Delayed MO's/Missing delivery receipts/Late delivery receipts We will update as soon as we ",
+     "SMS Delivery Delays to Google Voice in United States of America via Subset of Shortcodes | We are experiencing SMS delivery delays when sending messages to Google Voice in United States of America. Our engineers are working with our carrier partner to resolve the issue. We will provide another update in 1 hour or as soo"
+    ],
+    "url": [
+     "https://status.sinch.com/incidents/ybr0jxns5j2y",
+     "https://status.twilio.com/incidents/8cbnxss3mfln"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2025-11-05T18:57",
+    "who": [
+     "confluent",
+     "mongodb"
+    ],
+    "checked": null,
+    "said": [
+     "Availability issues for Kafka clusters in Azure West Europe | We are currently experiencing an issue that appears to be related to an ongoing incident with Microsoft Azure. We are actively working with the Azure team to confirm the impact and will provide updates as soon as more information ",
+     "Partial outage in Azure West Europe | We are observing widespread issues in a single AZ in Azure West Europe. Customers may see nodes reporting as \"down\" and delayed cluster modifications for Azure clusters in West Europe. There are three total AZs in Azure West Europ"
+    ],
+    "url": [
+     "https://status.confluent.cloud/incidents/ly00wpd666q8",
+     "https://status.mongodb.com/incidents/tj2rtbcb348w"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2025-11-06T15:58",
+    "who": [
+     "pinecone",
+     "actionstep"
+    ],
+    "checked": null,
+    "said": [
+     "[Serverless][AWS][eu-west-1] 5xx errors on some write path operations | We are currently investigating this issue.",
+     "Feature Degridation - us-east-1, us-west-1 - Actionstep Payments Unavailable - Nov 06 2025 | Users with Actionstep Payments may see a 403 Forbidden error when attempting to use the feature. We are currently investigating the cause."
+    ],
+    "url": [
+     "https://status.pinecone.io/incidents/knqbclkz22d6",
+     "https://pm.actionstep-status.com/incidents/64rgsgyyw5mx"
+    ]
+   },
+   {
+    "provider": "cloudflare",
+    "at": "2025-12-05T08:59",
+    "who": [
+     "mews",
+     "smartrecruiters"
+    ],
+    "checked": "real, 25 minutes, left out of the 22 outages",
+    "said": [
+     "Unplanned Outage - Cloudflare issues | We are currently experiencing an unplanned outage, one of our major cloud provision services (Cloudflare) is having a major incident, and it is preventing traffic reaching our Mews applications. We are working with them to remedia",
+     "Global Cloudflare Issues impacting Smartrecruiters | There is currently a global outage on Cloudflare which is impacting our services. We are working on a resolution and will provide updates as soon as possible. We apologise for the inconvenience being caused."
+    ],
+    "url": [
+     "https://status.mews.com/incidents/hd85j348htjm",
+     "https://status.smartrecruiters.com/incidents/wrzk65rsq0lx"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2025-12-10T00:23",
+    "who": [
+     "twilio",
+     "snowflake"
+    ],
+    "checked": null,
+    "said": [
+     "Our Engineers are Investigating an Issue with 10dlc and TF Compliance impacted during the AWS DynamoDB outage on Dec 3rd | Our engineers are currently investigating the customer impact of a retroactive issue with 10dlc and TF Compliance impacted during the AWS DynamoDB outage on Dec 3rd. We will follow up and provide customer impact details within 2 h",
+     "AWS - US West (Oregon): INC0148166 | Current status: We're investigating an issue with Snowflake Data Cloud. We'll provide an update within 60 minutes. Customer experience: Customers hosted in the specified regions may experience degraded performance or delayed query"
+    ],
+    "url": [
+     "https://status.twilio.com/incidents/4jh9fjq8b8g7",
+     "https://status.snowflake.com/incidents/b66r9g23j04m"
+    ]
+   },
+   {
+    "provider": "cloudflare",
+    "at": "2025-12-19T11:47",
+    "who": [
+     "mews",
+     "optimizely"
+    ],
+    "checked": null,
+    "said": [
+     "Downgraded Performance Cloudflare | We're monitoring a degradation in performance of one of our cloud partners (Cloudflare) - their incident is tracked here https://www.cloudflarestatus.com/incidents/msv92vykgtvp. We will continue to do everything to maintain access",
+     "Brief service interruption due to network availability | A subset of Optimizely customers experienced a short service interruption due to a network availability issue reported by our third-party provider, Cloudflare. The issue has cleared, and we are not currently observing any site out"
+    ],
+    "url": [
+     "https://status.mews.com/incidents/71rdyrnm0yv1",
+     "https://status.optimizely.com/incidents/l6s0pd7j1zsc"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-01-22T20:26",
+    "who": [
+     "barracuda-networks",
+     "actionstep"
+    ],
+    "checked": null,
+    "said": [
+     "Microsoft 365 mail delivery delays | We're seeing deferred email deliveries to Microsoft 365 (Exchange Online). Microsoft is returning a temporary error on inbound connections. Messages are queued by the sender's mail servers and will be retried automatically. Once M",
+     "Third-Party Service Outage – Microsoft 365 / Microsoft Authenticator - 22 January 2026 | We are aware of a widespread outage affecting Microsoft 365 services that is currently impacting users who rely on Microsoft Authenticator for multi-factor authentication (MFA) when signing in to Actionstep Practice Management and"
+    ],
+    "url": [
+     "https://status.barracuda.com/incidents/61q0p9y3k8p5",
+     "https://pm.actionstep-status.com/incidents/cw5fmmrmkhcg"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2026-01-26T23:03",
+    "who": [
+     "serpapi",
+     "slido"
+    ],
+    "checked": null,
+    "said": [
+     "[Google Immersive Product API] Performance Degradation | We’re currently seeing elevated response times and a decrease in success rates for Google Immersive Product API. Our engineering team is investigating and working to restore normal performance.",
+     "Issue with Google Slides Chrome Extension | We’re aware of an issue with presenting when using Slido's Google Slide integration. When using our Chrome Extension, you are unable to launch Slido interactions. The rest of the service remains unaffected and is operating smoothl"
+    ],
+    "url": [
+     "https://status.serpapi.com/incidents/wq8b2dss3rg3",
+     "https://status.slido.com/incidents/zdr5msfszrjr"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-01-27T11:37",
+    "who": [
+     "contentstack",
+     "sprinklr"
+    ],
+    "checked": null,
+    "said": [
+     "Contentstack - Azure EU - Webhook Signature Validation Issue | A standard security upgrade to Node.js 24 with OpenSSL 3 was deployed as part of our security hardening efforts. The upgrade introduced stricter RSA-PSS signature validation per RFC 8017 standards, changing the default salt length",
+     "Azure OpenAI Service Availability | Hi Team, We would like to inform you that Azure has reported an issue impacting the Azure OpenAI Service in the Sweden Central region. Impact: Starting at 09:00 UTC on 27 January 2026, customers may experience intermittent availab"
+    ],
+    "url": [
+     "https://status.contentstack.com/incidents/nd13n6lnbh98",
+     "https://status.sprinklr.com/incidents/cjvpm4tnvpdn"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-01-28T16:59",
+    "who": [
+     "bitbucket",
+     "ardoq"
+    ],
+    "checked": null,
+    "said": [
+     "Disrupted Bitbucket availability in eu-west-1 | We received reports of a partial service disruption affecting Bitbucket in eu-west-1 for some customers. We have identified the cause of the issue and our teams have applied mitigations and we are seeing signs of recovery. We'll c",
+     "EU Region - Degraded Graph Performance Due to Networking Issues | We are currently experiencing networking issues in the EU region that are impacting graph functionality for some customers. This is related to an upstream AWS issue. Our team is actively investigating and working to restore full s"
+    ],
+    "url": [
+     "https://bitbucket.status.atlassian.com/incidents/c3yknqk2vt11",
+     "https://status.ardoq.com/incidents/y1nj25wy2k6g"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2026-02-03T12:13",
+    "who": [
+     "serpapi",
+     "databox"
+    ],
+    "checked": null,
+    "said": [
+     "[Google Search API] Organic results full with video or image content | We received a couple of reports from our users that Google Search API results are often populated with only YouTube videos. We're investigating the issue. https://github.com/serpapi/public-roadmap/issues/3500",
+     "Syncing issues with Google Analytics 4 | We are currently experiencing issues with Google Analytics 4 rate limits. As a result, the most recent data might be missing for these metrics, changing date ranges might not load the values, and issues can be present when editing"
+    ],
+    "url": [
+     "https://status.serpapi.com/incidents/wzl92cmcr5k2",
+     "https://status.databox.com/incidents/rqpf6zb8kqk8"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-02-09T15:20",
+    "who": [
+     "wiz-io",
+     "baseten"
+    ],
+    "checked": null,
+    "said": [
+     "Investigating a gap in cloud storage log events (AWS S3, Azure Storage, GCP Cloud Storage) from Feb 4–Feb 9 | We are currently investigating this issue.",
+     "Elevated inference latencies in AWS us-west-2 | We are currently investigating this issue."
+    ],
+    "url": [
+     "https://status.wiz.io/incidents/8p2p4j771rf8",
+     "https://status.baseten.co/incidents/n2kgjd0911bn"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-02-12T11:26",
+    "who": [
+     "contentstack",
+     "influxdata"
+    ],
+    "checked": null,
+    "said": [
+     "Contentstack Launch - Azure NA - Timeout Errors Impacting Deployments | Customers in the Azure NA region may experience timeouts when accessing applications deployed on Launch, which may impact existing deployments. Our team is actively investigating the issue and working toward a resolution. We are c",
+     "Query errors in Azure West Europe | We are aware of the query errors in Azure West Europe and we are currently investigating it."
+    ],
+    "url": [
+     "https://status.contentstack.com/incidents/jcdgg0sqlwtp",
+     "https://status.influxdata.com/incidents/k24km2t0hh42"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-02-12T22:10",
+    "who": [
+     "zip",
+     "mongodb"
+    ],
+    "checked": null,
+    "said": [
+     "Zip Platform instability caused by AWS EC2 errors | Zip is experiencing an issue which is preventing access to the platform. The team is currently investigating for a root cause.",
+     "Elevated errors for cluster creation on AWS | We are currently investigating elevated errors for customers attempting to create a cluster on AWS"
+    ],
+    "url": [
+     "https://status.zip.com/incidents/llsjr92sk6x0",
+     "https://status.mongodb.com/incidents/tlf395rtc6q1"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-02-25T10:19",
+    "who": [
+     "scaleway",
+     "teamwork-com"
+    ],
+    "checked": null,
+    "said": [
+     "[E-mail Gateway] - emails to Microsoft domains temporarily blocked | Users are unable to receive authentication codes or transactional emails when using Microsoft email domains (outlook.fr, hotmail, live, etc.).",
+     "Investigating: Email Delivery Delays to Microsoft Email Addresses | We are currently investigating an issue affecting the delivery of Teamwork Desk messages and Projects notifications to free Microsoft email addresses, including @live, @hotmail, and @outlook domains. Emails to these addresses may "
+    ],
+    "url": [
+     "https://status.scaleway.com/incidents/8sbwrs4m34d1",
+     "https://status.teamwork.com/incidents/1vbqck6j7m2m"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-03-04T14:24",
+    "who": [
+     "titan-email",
+     "opengov"
+    ],
+    "checked": null,
+    "said": [
+     "Delayed deliveries to Microsoft free domains | A widespread deliverability issue was reported with Outlook free domains (outlook.com / msn.com / hotmail.com) between 24 Feb 2026 and 25 Feb 2026. Please note that Microsoft 365 mailboxes were not impacted. During this time, emai",
+     "Security warning in Microsoft Edge for Attachments | Some users on Microsoft Edge are seeing attachments flagged as security risks. This is a false positive from Microsoft. Our Engineering team has contacted Microsoft and is working with them to remove the false positive. In the mea"
+    ],
+    "url": [
+     "https://status.titan.email/incidents/r6wtbgbczqmc",
+     "https://www.opengovstatus.com/incidents/2mszjbk1vk0q"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-03-05T23:00",
+    "who": [
+     "wiz-io",
+     "pinecone"
+    ],
+    "checked": null,
+    "said": [
+     "AWS me-central-1 Service Disruption | We are monitoring the ongoing AWS service disruption in the me-central-1 region. Recovery of affected Wiz services is dependent on AWS resource availability in the region, followed by validation and restoration activities on our s",
+     "[AWS][us-east-1] Prometheus metrics are unavailable through the Pinecone console or the metric proxy | We are currently investigating this issue."
+    ],
+    "url": [
+     "https://status.wiz.io/incidents/p0jqkl8xmt3k",
+     "https://status.pinecone.io/incidents/1xm1cbph5vlg"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2026-03-06T05:28",
+    "who": [
+     "sinch",
+     "twilio"
+    ],
+    "checked": null,
+    "said": [
+     "Delivery Issue United States - Google Voice | We are currently observing delivery issues in United States - Google Voice. Incident Start Time: 2026-03-06 02:00 UTC Impact: Delayed MT's/Delayed MO's/Missing delivery receipts/Late delivery receipts We will update as soon as we ",
+     "SMS Delivery Delays from a Subset of Twilio Short Codes to Google Voice United States | Twilio customers may be experiencing SMS delivery delays from a subset of Twilio Short Codes to Google Voice network subscribers in the United States. Our team is actively investigating this issue. We will provide another update i"
+    ],
+    "url": [
+     "https://status.sinch.com/incidents/14kpdhdctxzl",
+     "https://status.twilio.com/incidents/lfdw0m09gzf7"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-03-07T20:07",
+    "who": [
+     "snowflake",
+     "grafana"
+    ],
+    "checked": null,
+    "said": [
+     "AWS - Europe (Zürich): INC0153183 | Current status: We're investigating an issue with Snowflake Data Cloud. We'll provide an update within 60 minutes. Customer experience: Customers hosted in the specified regions may be unable to access or use multiple core Snowfla",
+     "Outage for prod-eu-central-0 due to AWS S3 outage. | We are seeing elevated errors rate and outages across many of our services in prod-eu-central-0, due to an on-going AWS S3 outage in that region."
+    ],
+    "url": [
+     "https://status.snowflake.com/incidents/6ghqh8nfw4wc",
+     "https://status.grafana.com/incidents/jpt7lz833ccw"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2026-03-09T11:46",
+    "who": [
+     "harness-io",
+     "elasticsearch"
+    ],
+    "checked": null,
+    "said": [
+     "GCP Billing Delay - Google Cloud billing export delays since March 8 may cause incomplete cost data for GCP resources. Resolution by GCP is expected soon | We are experiencing delays in GCP billing data due to an issue with the GCP Billing Export.",
+     "GCP us-central1 hosting problems | Further investigations has indentified additional impact across services hosted in the GCP us-central1 region. We are working internally, and with our hosting providers to determine the root cause."
+    ],
+    "url": [
+     "https://status.harness.io/incidents/9htysqbtmdtz",
+     "https://status.elastic.co/incidents/0dh42yyc0mng"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-03-20T15:52",
+    "who": [
+     "powerschool",
+     "new-relic"
+    ],
+    "checked": null,
+    "said": [
+     "PowerSchool SIS - Users hosted in Azure East region are unable to access PS SIS | We are investigating reports of multiple PowerSchool SIS users hosted in Azure east region are unable to access SIS application. We are working diligently to mitigate the issue being reported and will continue to provide regular u",
+     "Data Irregularities - US Region | We are investigating a service interruption where some customers in the US region with Azure integrations may experience 5xx errors when sending data to New Relic, issues in viewing data in real time, and delayed or missing alert "
+    ],
+    "url": [
+     "https://status.powerschool.com/incidents/04b842pxmp1r",
+     "https://status.newrelic.com/incidents/5cfsmy4fwlcv"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-03-24T17:09",
+    "who": [
+     "expel",
+     "github"
+    ],
+    "checked": null,
+    "said": [
+     "Workbench Unable To Deliver Microsoft Teams Notifications | Notifications are currently not being delivered to Microsoft Teams since 4pm UTC. We are actively investigating to determine and address the root cause. We advise you login to Workbench for timely updates and/or to engage with Exp",
+     "Teams Github Notifications App is down | We found an issue impacting notifications from GitHub to Microsoft Teams. We are working on mitigation and will keep users updated on progress towards mitigation."
+    ],
+    "url": [
+     "https://status.expel.io/incidents/hfch1zkxlvg9",
+     "https://www.githubstatus.com/incidents/z7gsp4wd05c5"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-04-02T15:13",
+    "who": [
+     "leadsquared",
+     "harness-io"
+    ],
+    "checked": null,
+    "said": [
+     "Degraded performance is observed in the US region for certain features due to an ongoing AWS OpenSearch Service issue in the us-east-1 region. | We are observing degraded performance in some functionalities of the LeadSquared application in the US region due to an ongoing AWS OpenSearch Service issue in the us-east-1 region. We are actively working with AWS to restore perf",
+     "CI degradation with CI steps using AWS connector with inherited authentication | We are investigating a degradation in CI steps when using AWS connectors and inherited authentication."
+    ],
+    "url": [
+     "https://status.leadsquared.com/incidents/mpbw3cm77sn8",
+     "https://status.harness.io/incidents/29plj5q1zql3"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-04-08T16:40",
+    "who": [
+     "mxhero",
+     "serpapi"
+    ],
+    "checked": null,
+    "said": [
+     "Connectivity issue from Google Workspace and Amazon Web Services | We are currently investigating a connectivity issue affecting email delivery for Google Workspace users only. Some outbound emails from Google Workspace accounts may be delayed or temporarily undeliverable. Our mxHERO servers are ",
+     "[Amazon Product API] Decreased Success Rate | We're currently observing a low success rate for Amazon Product API. We’re very sorry for the inconvenience and will share another update once we have more information or performance has fully stabilized. Public Roadmap issue: htt"
+    ],
+    "url": [
+     "https://status.mxhero.com/incidents/yfkqyg6yyxlg",
+     "https://status.serpapi.com/incidents/ydfxmjd2gpjm"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2026-04-16T15:02",
+    "who": [
+     "snowflake",
+     "zoominfo"
+    ],
+    "checked": null,
+    "said": [
+     "GCP - US Central 1 (Iowa): INC0155608 | Current status: We've implemented the fix for this issue, and we'll continue to monitor the environment until we're confident all services are functioning properly. Customer experience: Customers hosted in the specified regions ma",
+     "ZoomInfo - Chrome Extension | Chrome has released a fix in their latest available version of 147.0.7727.101, which resolves the ZoomInfo Chrome extension appearing blank for users. All users will need to update their Chrome to version 147.0.7727.101 or later i"
+    ],
+    "url": [
+     "https://status.snowflake.com/incidents/0lj68wp0lphb",
+     "https://status.zoominfo.com/incidents/5jzgbp60m2mr"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-04-28T15:09",
+    "who": [
+     "ngrok",
+     "tackle-io"
+    ],
+    "checked": null,
+    "said": [
+     "Users who install ngrok via the Microsoft Store encounter a fatal panic immediately on starting an endpoint. | Users who have installed the ngrok agent via the Microsoft Store on Windows are seeing fatal panics on endpoint startup on the most recent agent version. Non Windows users and Windows users installing via other channels should not",
+     "Microsoft Connection | We are currently investigating an issue connecting to Microsoft affecting private offer creation."
+    ],
+    "url": [
+     "https://status.ngrok.com/incidents/jkt78k7ht1bl",
+     "https://status.tackle.io/incidents/vwn479bm3snv"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2026-05-04T20:40",
+    "who": [
+     "serpapi",
+     "twilio"
+    ],
+    "checked": null,
+    "said": [
+     "[Google Maps Photos API] Searches timing out | We are currently investigating an issue causing increased response times and timeouts for the Google Maps Photos API. We apologize for the disruption and will provide an update as soon as we have more information or once performan",
+     "SMS Delivery Failures from a Subset of Twilio Short Codes to Google Voice United States | Twilio customers may be experiencing SMS delivery failures from a subset of Twilio Short Codes to Google Voice network subscribers in the United States. Our team is actively investigating this issue. We will provide another update"
+    ],
+    "url": [
+     "https://status.serpapi.com/incidents/jv2xhzk15nmk",
+     "https://status.twilio.com/incidents/hyrk16m3l999"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-05-08T00:16",
+    "who": [
+     "pagely",
+     "acquia"
+    ],
+    "checked": null,
+    "said": [
+     "Subset of EC2 instances in AWS Virginia Experiencing Issues | We are investigating an issue affecting a subset of EC2 instances in AWS US East (Virginia). Those instances are temporarily unreachable while we determine root cause.",
+     "Acquia has detected a service interruption affecting multiple servers and balancers in us-east-1b | Acquia has detected a service interruption affecting multiple servers and balancers in AWS Availability Zone us-east-1b. Acquia is investigating the cause and working to restore full services as soon as possible."
+    ],
+    "url": [
+     "https://status.pagely.com/incidents/1mf3yhx5wby1",
+     "https://status.acquia.com/incidents/3w3ttwy3nbg6"
+    ]
+   },
+   {
+    "provider": "cloudflare",
+    "at": "2026-06-22T15:57",
+    "who": [
+     "acquia",
+     "replicated"
+    ],
+    "checked": null,
+    "said": [
+     "Acquia has detected a temporary service interruption affecting Acquia Edge powered by Cloudflare services | Acquia Edge powered by Cloudflare services for some applications are currently interrupted. Customers connecting through North America or accessing services in Europe may see increased latencies and timeouts for applications utili",
+     "Increased error rates through upstream provider | At this time we are no longer observing meaningful impact from the upstream incident with Cloudflare."
+    ],
+    "url": [
+     "https://status.acquia.com/incidents/3pc7qgc3tbbt",
+     "https://status.replicated.com/incidents/f7rjp9lnzrmk"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2026-07-13T09:50",
+    "who": [
+     "optimizely",
+     "contentstack"
+    ],
+    "checked": null,
+    "said": [
+     "CMP: DAM assets are not generating thumbnails or processing downloads (GCP stack) | We're currently investigating an issue involving DAM assets returning 404s for thumbnails while not generating downloads as well for a subset of customers. Our engineering teams are actively working on a solution, and this inciden",
+     "Contentstack – GCP NA – Publishing Failures | We are currently investigating an issue affecting content publishing in the GCP NA region. During this time, users may experience failures when attempting to publish content. All other services remains unaffected. Our engineering "
+    ],
+    "url": [
+     "https://status.optimizely.com/incidents/djg3tztyhpx4",
+     "https://status.contentstack.com/incidents/tf10kryw5yfz"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-07-16T08:32",
+    "who": [
+     "databox",
+     "upwind-security"
+    ],
+    "checked": null,
+    "said": [
+     "Issue with loading the Databox App | We've identified an issue where the Databox app (app.databox.com) is unaccessible due to a partial Amazon Web Services outage. We're going to share an update as soon as the issue is resolved on their end.",
+     "Console UI Issue | We are investigating an issue affecting access to the Upwind Console UI only. The issue appears to be related to an AWS CloudFront service disruption. Runtime protection is not affected. Our team is actively working to verify the "
+    ],
+    "url": [
+     "https://status.databox.com/incidents/ct7vtm0656yz",
+     "https://status.upwind.io/incidents/348d9bk13lzy"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-07-16T22:10",
+    "who": [
+     "box",
+     "hirevue"
+    ],
+    "checked": null,
+    "said": [
+     "[Medium] Issues with Box Edit and Microsoft Office Online | Box is investigating reports of a momentary issue with Box Edit / Microsoft Office Online. Affected services are subject to change as the investigation continues.",
+     "Microsoft Teams-integrated customers scheduling errors | We are investigating an issue that is causing Microsoft Teams-integrated customers to be unable to schedule Live Video interviews, with \"unexpected error\" or \"invited invalid date.\""
+    ],
+    "url": [
+     "https://status.box.com/incidents/tq711b9h023x",
+     "https://status.hirevue.com/incidents/14nrwzx6grgl"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2026-07-21T17:00",
+    "who": [
+     "deepgram",
+     "tackle-io"
+    ],
+    "checked": null,
+    "said": [
+     "Voice Agent API: Google/Gemini LLM errors | Starting at 13:45 PM UTC, some Voice Agent sessions using Google/Gemini without a pinned model version received failed responses due to a routing issue introduced in this morning's deploy. Two Gemini models were unaffected; all ot",
+     "GCP Private Offers | We are currently investing an issue affecting GCP offers."
+    ],
+    "url": [
+     "https://status.deepgram.com/incidents/06lvtdsmk1fw",
+     "https://status.tackle.io/incidents/db71ryqg3ykw"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-08-14T14:15",
+    "who": [
+     "apptio",
+     "nylas"
+    ],
+    "checked": null,
+    "said": [
+     "Azure updates to CT is delayed | We are currently investigating this issue.",
+     "[US/EU] Elevated Errors for Attachments API Requests on Microsoft Exchange (EWS) Grants | We are experiencing elevated error rates for the /attachment API endpoint affecting EWS grants for on-premises and hosted Microsoft Exchange providers in both the US and EU regions. Other grant types, including Microsoft Graph, Go"
+    ],
+    "url": [
+     "https://status.apptio.com/incidents/0ywzx3x4cjfc",
+     "https://status-v3.nylas.com/incidents/8h8d82pdnfpv"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-08-31T16:58",
+    "who": [
+     "phenom",
+     "godaddy"
+    ],
+    "checked": null,
+    "said": [
+     "Proactive Notification - Potential performance degradation with Phenom Scheduling Services due to Microsoft Exchange Incident | Due to the ongoing Microsoft Exchange service degradation, Phenom users who utilize Microsoft Exchange may experience service disruptions or degraded performance while using Phenom Scheduling. The team will continue to actively mo",
+     "Microsoft Office 365 Email Degraded Accessibility | We are currently investigating an issue affecting the ability to log in to Microsoft Office 365 webmail and email applications."
+    ],
+    "url": [
+     "https://status.phenom.com/incidents/sc3m604fkcjs",
+     "https://status.godaddy.com/incidents/565g571rsdn0"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-09-03T22:31",
+    "who": [
+     "aerospike",
+     "wiz-io"
+    ],
+    "checked": null,
+    "said": [
+     "Credential issues in us-west-2 | A vendor service disruption caused degraded Aerospike Cloud service from 21:38 to 22:21 UTC, 3 Sept 2026. The following operations were unable to be performed: - Provisioning new clusters - Creating new XDR credentials - Certifica",
+     "We are investigating an issue affecting some Wiz services for tenants hosted in the AWS us-west-2 region, related to an ongoing AWS service disruption | We are investigating an issue affecting some Wiz services for tenants hosted in AWS us-west-2. This appears related to an ongoing AWS service disruption https://health.aws.amazon.com/health/status"
+    ],
+    "url": [
+     "https://status.aerospike.com/incidents/qc16ml0lm76f",
+     "https://status.wiz.io/incidents/dybv913rkgmk"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-09-04T09:49",
+    "who": [
+     "smtp2go",
+     "momice"
+    ],
+    "checked": null,
+    "said": [
+     "Delivery Delays – Emails to Microsoft Hosted Domains And Others Held as “Processed” | Our team is currently investigating an issue causing some emails to remain in the “Processed” state to Microsoft email addresses, resulting in delivery delays and greylisting. We are working to resolve the issue. We recommend safe",
+     "Microsoft 365 outage affecting verification codes | Investigating Reported: September 4, 2026 – 11:32 CEST We are currently experiencing an issue related to a Microsoft 365 outage that is affecting the delivery of verification codes. As a result, customers using Microsoft 365 email"
+    ],
+    "url": [
+     "https://smtp2gostatus.com/incidents/bzlnn1g25np2",
+     "https://status.momice.com/incidents/6dl2jjqhwqvz"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-09-16T10:08",
+    "who": [
+     "contentstack",
+     "influxdata"
+    ],
+    "checked": null,
+    "said": [
+     "Contentstack AWS, Azure and GCP All Regions - Contentstack Support Live Chat And Support Portal Issue | We are currently experiencing an issue with our Support Live Chat functionality, and the Support Portal is also impacted due to an outage with an upstream service provider, Salesforce. Support Portal and Email may also be intermit",
+     "Query performance degradation in Azure Westeurope. | We are currently investigating this issue."
+    ],
+    "url": [
+     "https://status.contentstack.com/incidents/3n0pnfpcjqf9",
+     "https://status.influxdata.com/incidents/6q8vcr976d2k"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2026-09-16T16:06",
+    "who": [
+     "revenuecat",
+     "marqeta"
+    ],
+    "checked": null,
+    "said": [
+     "Drop in Google Play Store pub-sub notifications | We’re observing a drop of the rate in Google Play pub-sub notifications. You may notice delay in the delivery of events. We are investigating.",
+     "Google Pay Outage | On Wednesday, September 16, 2026, at approximately 08:55 PT (15:55 UTC), Marqeta engineers detected an issue affecting Google Pay token provisioning for Mastercard and Visa cards. Our team is actively investigating the root cause "
+    ],
+    "url": [
+     "https://status.revenuecat.com/incidents/4sjpxh35lqfr",
+     "https://status.marqeta.com/incidents/2jfgkpqp6cn9"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-09-21T23:59",
+    "who": [
+     "buildkite",
+     "hevo-data"
+    ],
+    "checked": null,
+    "said": [
+     "AWS us-east-1 outage | We're aware of a major AWS outage in us-east-1, we are taking action to prevent impact and monitoring the situation.",
+     "Edge Pipeline Ingestion Delay- Due to AWS Outage | Due to an AWS outage that started on Sep 21 at 3:50 PM PDT, some Edge pipelines have been affected, resulting in delayed ingestion. You can refer to the AWS Health status page for the latest updates: https://health.aws.amazon.com/"
+    ],
+    "url": [
+     "https://www.buildkitestatus.com/incidents/vr7dsq0p8pq0",
+     "https://status.hevodata.com/incidents/v1lhj9x90jyz"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-09-27T01:49",
+    "who": [
+     "render",
+     "front"
+    ],
+    "checked": null,
+    "said": [
+     "Observing service instability from our upstream provider AWS in Oregon region | We are currently investigating this issue.",
+     "[us-west-2] Elevated API error rates may cause delays | Our team is currently investigating elevated API error rates that may cause degraded performance or delays. We will provide updates shortly."
+    ],
+    "url": [
+     "https://status.render.com/incidents/km2970vv6n18",
+     "https://www.frontstatus.com/incidents/0n4l958p5lzg"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2026-09-29T08:50",
+    "who": [
+     "jfrog",
+     "ping-identity"
+    ],
+    "checked": null,
+    "said": [
+     "JFrog Cloud Platform degraded performance for GCP regions | We identified an issue affecting Artifactory upload and download functionality for some customers hosted in the Google Cloud Platform (GCP) US Central, US West, and Europe West regions The investigation indicates the issue origina",
+     "PingID iOS app crashes affecting authentications | Ping Identity has identified an issue in Google Firebase, a third-party service used by the PingID iOS app. Some users might experienced an unexpected app closure when opened the app or attempted authentication. The issue was not "
+    ],
+    "url": [
+     "https://status.jfrog.io/incidents/c1nlknthdbz7",
+     "https://status.pingidentity.com/incidents/yfb51yzyqxkt"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-10-02T11:03",
+    "who": [
+     "imagicle-spa",
+     "grafana"
+    ],
+    "checked": null,
+    "said": [
+     "Delayed propagation of Azure Entra ID changes to Imagicle UC Suite | We have identified a performance issue causing delays in the synchronization of changes made in customers’ Azure Entra ID environments with Imagicle UC Suite services. The issue is limited to newly introduced changes in Azure Entr",
+     "Elevated Write Latency and Errors for Grafana Cloud Logs in Azure Netherlands | We are investigating elevated write latency and intermittent errors affecting Grafana Cloud Logs in Azure Netherlands. Customers may see delayed log ingestion and some failed write requests. Next update by 11:30 UTC."
+    ],
+    "url": [
+     "https://status.imagicle.cloud/incidents/v3gtkc3dyypn",
+     "https://status.grafana.com/incidents/9kg64q3pygpx"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-10-09T23:16",
+    "who": [
+     "jfrog",
+     "marqeta"
+    ],
+    "checked": null,
+    "said": [
+     "JFrog Cloud Platform outage affecting subset of customers in AWS US East region | We are currently investigating an issue impacting JFrog Platform Our team is actively working to identify the root cause and implement a resolution. We will provide an update in 30 minutes. Thank you for your patience.",
+     "STIPs On All Card Networks | On Friday, October 9, 2026, at approximately 15:22 PT (22:22 UTC), Marqeta engineers detected an issue causing some transactions approved or declined by network stand-in, and impact to tokenization and digital wallet tokens, in us"
+    ],
+    "url": [
+     "https://status.jfrog.io/incidents/ly2v5wwdvy3z",
+     "https://status.marqeta.com/incidents/3hc0xk2zpfsd"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2026-11-02T01:26",
+    "who": [
+     "twilio",
+     "sinch"
+    ],
+    "checked": null,
+    "said": [
+     "SMS Delivery Delays from a Subset of Twilio Short Codes to Google Voice United States | Twilio customers may be experiencing SMS delivery delays from a subset of Twilio Short Codes to Google Voice network subscribers in the United States. Our team is actively investigating this issue. We will provide another update i",
+     "Delivery Issue United States - Google Voice | We are currently observing delivery issues in United States - Google Voice Incident Start Time: 2026-11-01 23:57 UTC Impact: Delayed MT's/Delayed MO's/Missing delivery receipts/Late delivery receipts We will update as soon as we h"
+    ],
+    "url": [
+     "https://status.twilio.com/incidents/sh0zmvq1plq6",
+     "https://status.sinch.com/incidents/smln4ygtqxzk"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2026-11-12T14:58",
+    "who": [
+     "opentag",
+     "serpapi"
+    ],
+    "checked": null,
+    "said": [
+     "Google Sheets: Rate limiting issues | Some Google Sheets requests in OpenTag failed (rate limiting issues). Recovery is not yet confirmed.",
+     "[Google Search API] /goto links returned in the output | We're seeing /goto URLs appear intermittently again on the Google Search API - /goto links are returned for organic results instead of direct links. We'll provide an update as soon as we have implemented a fix. https://github.com/"
+    ],
+    "url": [
+     "https://status.tryopentag.com/incidents/bb9pwpg3vkg0",
+     "https://status.serpapi.com/incidents/z7vnjwlhj6jt"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-11-12T18:17",
+    "who": [
+     "anthropic",
+     "godaddy"
+    ],
+    "checked": null,
+    "said": [
+     "Elevated errors affecting the Microsoft 365 connector | We are investigating elevated errors and slow responses affecting the Microsoft 365 connector. Requests to mail, SharePoint, Teams chat and calendar through the connector may fail, and new connections to the connector may not comp",
+     "Microsoft Office 365 Email Degraded | We are currently investigating an issue affecting the ability to setup new accounts or log in to Microsoft Office 365 webmail and email applications in all regions."
+    ],
+    "url": [
+     "https://status.claude.com/incidents/sqn3fg1l96dl",
+     "https://status.godaddy.com/incidents/lksz0v51w47r"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2026-11-18T01:32",
+    "who": [
+     "anthropic",
+     "serpapi"
+    ],
+    "checked": null,
+    "said": [
+     "Elevated errors affecting the Google Docs connector | We are investigating elevated errors when editing documents with the Google Docs connector on claude.ai, Claude Code, and Claude Cowork. Reading documents is not affected. We will provide an update as soon as possible.",
+     "[Google APIs] /goto links returned in the output | We're seeing /goto URLs appear intermittently again on some Google APIs including Google Search API and Google Lens Exact Matches API. We've reopened and prioritized this related issue on our Public Roadmap: https://github.com/ser"
+    ],
+    "url": [
+     "https://status.claude.com/incidents/6prv10gjdpz1",
+     "https://status.serpapi.com/incidents/zchzddvx94ls"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-12-09T19:48",
+    "who": [
+     "sumo-logic",
+     "opengov"
+    ],
+    "checked": null,
+    "said": [
+     "Problem with Azure Event Hub Logs Collection in North America 1 (US1), North America 2 (US2), Europe 1 (EU), Europe 2 (DE), Australia (AU), Japan (JP), Canada (CA), Korea (KR), America Federal (FED) | We are currently investigating reports of problems with Azure Event Hub Logs Collection. We will provide more information soon.",
+     "Enterprise Asset Management - Microsoft Vulnerability | Microsoft has recommended an immediate update to Windows servers. We are applying that now. This is impacting access to Enterprise Asset Management for some customers. Service will be restored as soon as possible. We will post our"
+    ],
+    "url": [
+     "https://status.sumologic.com/incidents/nfg0dn6y9tbj",
+     "https://www.opengovstatus.com/incidents/n4jc0gjmx89r"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-12-16T19:03",
+    "who": [
+     "box",
+     "egnyte"
+    ],
+    "checked": null,
+    "said": [
+     "[Critical] Issue with Microsoft Online Powerpoint | Our team is investigating an issue with Microsoft Powerpoint Online. Users may encounter errors while opening Powerpoint files via Microsoft Online. We will provide additional information as it becomes available.",
+     "Intermittent issues with Microsoft PowerPoint Integration (All regions) | We are aware of an issue affecting the Microsoft PowerPoint integration. Microsoft is actively working on a resolution, and we are in close contact with their team. We will provide an update within the next 60 minutes."
+    ],
+    "url": [
+     "https://status.box.com/incidents/lj0jgbgc18tp",
+     "https://status.egnyte.com/incidents/wkqcsll1qhs3"
+    ]
+   }
+  ]
+ },
+ "3": {
+  "inside": {
+   "aws-2025-10-20": {
+    "minutes": 31,
+    "at": "2025-10-20T07:19",
+    "who": [
+     "monday-com",
+     "goldcast",
+     "wiz-io"
+    ]
+   },
+   "aws-2026-03-01": {
+    "minutes": 57,
+    "at": "2026-03-01T13:48",
+    "who": [
+     "wiz-io",
+     "sprinklr",
+     "mongodb"
+    ],
+    "before_provider": -57
+   },
+   "aws-2026-05-08": {
+    "minutes": 2,
+    "at": "2026-05-08T00:27",
+    "who": [
+     "pagely",
+     "acquia",
+     "chalk"
+    ],
+    "before_provider": -2
+   },
+   "cloudflare-2025-11-18": {
+    "minutes": 31,
+    "at": "2025-11-18T11:51",
+    "who": [
+     "officernd",
+     "zerobounce",
+     "skedda"
+    ],
+    "before_provider": -3
+   },
+   "gcp-2025-06-12": {
+    "minutes": 26,
+    "at": "2025-06-12T18:15",
+    "who": [
+     "chalk",
+     "callrail",
+     "pinecone"
+    ],
+    "before_provider": 31
+   },
+   "gcp-2026-09-01": {
+    "minutes": 53,
+    "at": "2026-09-01T15:34",
+    "who": [
+     "elasticsearch",
+     "fullstory",
+     "sigma"
+    ],
+    "before_provider": 29
+   },
+   "gcp-2026-10-20": {
+    "minutes": 88,
+    "at": "2026-10-20T07:28",
+    "who": [
+     "elasticsearch",
+     "jfrog",
+     "tulip"
+    ],
+    "before_provider": 67
+   },
+   "azure-2025-09-26": {
+    "minutes": 86,
+    "at": "2025-09-27T01:20",
+    "who": [
+     "sprinklr",
+     "confluent",
+     "yugabyte"
+    ]
+   },
+   "azure-2025-10-09": {
+    "minutes": 120,
+    "at": "2025-10-09T09:50",
+    "who": [
+     "sprinklr",
+     "skedda",
+     "awork"
+    ]
+   },
+   "azure-2025-10-29": {
+    "minutes": 27,
+    "at": "2025-10-29T16:08",
+    "who": [
+     "sprinklr",
+     "skedda",
+     "goformz"
+    ]
+   },
+   "azure-2026-05-29": {
+    "minutes": 143,
+    "at": "2026-05-29T06:47",
+    "who": [
+     "confluent",
+     "elasticsearch",
+     "snowflake"
+    ]
+   },
+   "azure-2026-07-23": {
+    "minutes": 124,
+    "at": "2026-07-23T16:48",
+    "who": [
+     "jfrog",
+     "mongodb",
+     "conga"
+    ]
+   }
+  },
+  "other": [
+   {
+    "provider": "cloudflare",
+    "at": "2025-06-12T18:38",
+    "who": [
+     "kinsta",
+     "tuple",
+     "contentstack"
+    ],
+    "checked": "real, a Cloudflare outage that followed the Google outage",
+    "said": [
+     "Sites displaying \"Domain configuration pending\" page | Cloudflare is currently experiencing an issue that is impacting our integration. Cloudflare has their own status page open here: https://www.cloudflarestatus.com/incidents/25r9t0vz99rp We will continue to provide updates as they b",
+     "Interimittent TURN errors | TURN connections are currently impacted by Cloudflare's outage: https://www.cloudflarestatus.com/incidents/25r9t0vz99rp We are investigating temporary mitigations and monitoring the Cloudflare incident status.",
+     "Contentstack Launch - Service Disruption - Cloudflare Incident | Please be informed that sites hosted on Contentstack Launch are currently experiencing 500 errors due to an ongoing Cloudflare outage. Our CDN provider is currently experiencing an issue that may be impacting site performance or a"
+    ],
+    "url": [
+     "https://status.kinsta.com/incidents/xxy7fv9qk77f",
+     "https://status.tuple.app/incidents/9d0q0dycgcqb",
+     "https://status.contentstack.com/incidents/g2xtxf7jw92b"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2025-07-18T15:37",
+    "who": [
+     "coveo",
+     "ashby",
+     "revenuecat"
+    ],
+    "checked": "real, sign-in and programming interfaces, confirmed by Google",
+    "said": [
+     "[All Regions] Login with Google Issues | We have identified an ongoing issue with the Login with Google feature. Users attempting to login with this third party identity provider are currently seeing abnormally elevated error rates and/or slowness. If you need help or to",
+     "All-in-One & Analytics: Intermittent Downgraded Performance Due To Google APIs | We have identified an issue where Google APIs are slow to respond. This may cause intermittent slowness in Ashby pages as well as affect authentication, scheduling, and integrations admin performance.",
+     "Elevated Google Play API Error Rate | We are observing elevated error rates with the Google Play API. We have enabled granting temporary entitlements for impacted customers to mitigate any purchasing issues so customers can keep purchasing."
+    ],
+    "url": [
+     "https://status.cloud.coveo.com/incidents/crvnbd0tjbcq",
+     "https://status.ashbyhq.com/incidents/cx584rzd0dv0",
+     "https://status.revenuecat.com/incidents/5psrgx9mhdwh"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2025-08-06T03:53",
+    "who": [
+     "confluent",
+     "aftership",
+     "jfrog"
+    ],
+    "checked": "real, network in Iowa, confirmed to Confluent and JFrog",
+    "said": [
+     "Performance degradation for resources in GCP us-central1-a | Affected resources are limited to a single zone in GCP, us-central1-a. We are continuing to investigate.",
+     "Google Cloud Platform (GCP) outage. | We are currently experiencing network anomalies in Google Cloud Platform (GCP) since 2025/08/06 2:43 AM UTC, which are resulting in widespread service disruptions. Our team is actively investigating the issue. We have contacted GC",
+     "JFrog Cloud Platform Service Disruption in GCP Central Region | We are investigating a brief service disruption in the GCP Central region caused by a cloud provider network issue All services are up & running stable now & we are continuing to monitor the service health"
+    ],
+    "url": [
+     "https://status.confluent.cloud/incidents/zkd516j6ntdl",
+     "https://www.aftershipstatus.com/incidents/30pf955ndwbq",
+     "https://status.jfrog.io/incidents/2322m5r8tvdm"
+    ]
+   },
+   {
+    "provider": "cloudflare",
+    "at": "2025-08-21T19:04",
+    "who": [
+     "fountain",
+     "sisense",
+     "opengov"
+    ],
+    "checked": "real, links between Cloudflare and one AWS region, left out of the 22 outages",
+    "said": [
+     "Service Disruption Due to Vendor Outage | AWS and Cloudflare are currently experiencing an outage or partial outage, and it is impacting all our systems. We are monitoring the situation, and will update when we are fully operational.",
+     "Degraded Availability of AI Features in us-east-1 Due to Cloudflare Network Performance | We are currently experiencing degraded availability of certain AI-powered features, including Natural Language Queries (NLQ), in the us-east-1 region. This is related to ongoing network performance issues reported by our security ",
+     "Cloudflare Causing Failures Across Opengov Suites | Cloudflare implemented some changes, and we're seeing some improvement."
+    ],
+    "url": [
+     "https://status.fountain.com/incidents/g5sfh5tb2t6j",
+     "https://status.sisense.com/incidents/16ghrm0ftsfv",
+     "https://www.opengovstatus.com/incidents/07nc1bddm4wb"
+    ]
+   },
+   {
+    "provider": "cloudflare",
+    "at": "2025-12-05T08:59",
+    "who": [
+     "mews",
+     "smartrecruiters",
+     "upsales"
+    ],
+    "checked": "real, 25 minutes, left out of the 22 outages",
+    "said": [
+     "Unplanned Outage - Cloudflare issues | We are currently experiencing an unplanned outage, one of our major cloud provision services (Cloudflare) is having a major incident, and it is preventing traffic reaching our Mews applications. We are working with them to remedia",
+     "Global Cloudflare Issues impacting Smartrecruiters | There is currently a global outage on Cloudflare which is impacting our services. We are working on a resolution and will provide updates as soon as possible. We apologise for the inconvenience being caused.",
+     "Service Disruption – Cloudflare Outage | We are currently experiencing service disruptions due to an ongoing incident at Cloudflare. This may affect access to our support portal. To access Upsales CRM, please go directly to power.upsales.com and log in there. We’re monit"
+    ],
+    "url": [
+     "https://status.mews.com/incidents/hd85j348htjm",
+     "https://status.smartrecruiters.com/incidents/wrzk65rsq0lx",
+     "https://status.upsales.com/incidents/84g4nd6n9kqs"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-01-22T20:41",
+    "who": [
+     "barracuda-networks",
+     "actionstep",
+     "powerschool"
+    ],
+    "checked": "real, Microsoft 365",
+    "said": [
+     "Microsoft 365 mail delivery delays | We're seeing deferred email deliveries to Microsoft 365 (Exchange Online). Microsoft is returning a temporary error on inbound connections. Messages are queued by the sender's mail servers and will be retried automatically. Once M",
+     "Third-Party Service Outage – Microsoft 365 / Microsoft Authenticator - 22 January 2026 | We are aware of a widespread outage affecting Microsoft 365 services that is currently impacting users who rely on Microsoft Authenticator for multi-factor authentication (MFA) when signing in to Actionstep Practice Management and",
+     "Multiple PS products - Users are unable to log into application via MFA due to ongoing Microsoft 365 outage | We are investigating the report for multiple PowerSchool products currently experiencing issues with users being unable to log in using MFA and delay in mail delivery. We are actively investigating the issue and coordinating with "
+    ],
+    "url": [
+     "https://status.barracuda.com/incidents/61q0p9y3k8p5",
+     "https://pm.actionstep-status.com/incidents/cw5fmmrmkhcg",
+     "https://status.powerschool.com/incidents/c16gf2rjn737"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-01-28T17:12",
+    "who": [
+     "bitbucket",
+     "ardoq",
+     "strongdm"
+    ],
+    "checked": "real, one of the 22 outages, two minutes before the first notice of AWS",
+    "said": [
+     "Disrupted Bitbucket availability in eu-west-1 | We received reports of a partial service disruption affecting Bitbucket in eu-west-1 for some customers. We have identified the cause of the issue and our teams have applied mitigations and we are seeing signs of recovery. We'll c",
+     "EU Region - Degraded Graph Performance Due to Networking Issues | We are currently experiencing networking issues in the EU region that are impacting graph functionality for some customers. This is related to an upstream AWS issue. Our team is actively investigating and working to restore full s",
+     "Investigating – AWS Connection Issues with AWS Secret Stores | StrongDM is currently investigating an issue that may impact connectivity to AWS services, specifically AWS Secret Stores, for some customers. Our team has confirmed a regression and is actively working on a fix. We will be rollin"
+    ],
+    "url": [
+     "https://bitbucket.status.atlassian.com/incidents/c3yknqk2vt11",
+     "https://status.ardoq.com/incidents/y1nj25wy2k6g",
+     "https://status.strongdm.com/incidents/ct3yjzs9h6gy"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-02-10T21:47",
+    "who": [
+     "clever",
+     "phenom",
+     "slido"
+    ],
+    "checked": "real, CloudFront, left out of the 22 outages",
+    "said": [
+     "Users unable to login to Clever due to Amazon AWS issue | Amazon AWS, a service that works with Clever, is experiencing a issue that is preventing users from being able to log in to Clever. We are monitoring the issue and will provide status updates as they become available.",
+     "Proactive Notification - Issues with Career sites due to an AWS CloudFront outage. | Phenom has identified an issue with Career Sites due to a AWS CloudFront outage. Some of the clients may experience intermittent issues accessing Career Sites. We will keep you updated as we receive additional information from AWS",
+     "Degraded performance | We have identified the cause of the issue as a disruption originating from AWS. Our team is actively monitoring the situation. For more details, please see the AWS update here: https://health.aws.amazon.com/health/status We’ll con"
+    ],
+    "url": [
+     "https://status.clever.com/incidents/3sbhrg3033ry",
+     "https://status.phenom.com/incidents/6v8t80zv6557",
+     "https://status.slido.com/incidents/4lwtyc7fvj6s"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-02-25T10:48",
+    "who": [
+     "scaleway",
+     "teamwork-com",
+     "skedda"
+    ],
+    "checked": "real, mail to private Microsoft addresses was refused",
+    "said": [
+     "[E-mail Gateway] - emails to Microsoft domains temporarily blocked | Users are unable to receive authentication codes or transactional emails when using Microsoft email domains (outlook.fr, hotmail, live, etc.).",
+     "Investigating: Email Delivery Delays to Microsoft Email Addresses | We are currently investigating an issue affecting the delivery of Teamwork Desk messages and Projects notifications to free Microsoft email addresses, including @live, @hotmail, and @outlook domains. Emails to these addresses may ",
+     "Problems with transactional email delivery to Microsoft consumer inboxes (e.g. hotmail, outlook, live). | We are currently investigating delivery problems for Skedda transactional email messages sent to Microsoft consumer inboxes (e.g. recipient addresses on hotmail, outlook, live and similar Microsoft consumer domains). Email recipie"
+    ],
+    "url": [
+     "https://status.scaleway.com/incidents/8sbwrs4m34d1",
+     "https://status.teamwork.com/incidents/1vbqck6j7m2m",
+     "https://status.skedda.com/incidents/82rcyb9n2b13"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-07-16T08:35",
+    "who": [
+     "databox",
+     "upwind-security",
+     "upstash"
+    ],
+    "checked": "real, CloudFront, first notice of AWS at 08:44. One of the three notices was about something else",
+    "said": [
+     "Issue with loading the Databox App | We've identified an issue where the Databox app (app.databox.com) is unaccessible due to a partial Amazon Web Services outage. We're going to share an update as soon as the issue is resolved on their end.",
+     "Console UI Issue | We are investigating an issue affecting access to the Upwind Console UI only. The issue appears to be related to an AWS CloudFront service disruption. Runtime protection is not affected. Our team is actively working to verify the ",
+     "QStash us-east-1 - URL Publish Errors | Partial outage due to http parsing errors. Problem was resolved couple minutes later. If problem continues, refreshing the DNS cache is recommended."
+    ],
+    "url": [
+     "https://status.databox.com/incidents/ct7vtm0656yz",
+     "https://status.upwind.io/incidents/348d9bk13lzy",
+     "https://status.upstash.com/incidents/d9xmrx1kx7wp"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-09-03T22:33",
+    "who": [
+     "aerospike",
+     "wiz-io",
+     "branch"
+    ],
+    "checked": "real, Oregon, first notice of AWS at 21:49",
+    "said": [
+     "Credential issues in us-west-2 | A vendor service disruption caused degraded Aerospike Cloud service from 21:38 to 22:21 UTC, 3 Sept 2026. The following operations were unable to be performed: - Provisioning new clusters - Creating new XDR credentials - Certifica",
+     "We are investigating an issue affecting some Wiz services for tenants hosted in the AWS us-west-2 region, related to an ongoing AWS service disruption | We are investigating an issue affecting some Wiz services for tenants hosted in AWS us-west-2. This appears related to an ongoing AWS service disruption https://health.aws.amazon.com/health/status",
+     "Service Performance Issue | We're investigating a service disruption to attribution processing caused by an AWS service outage, resulting in a brief but significant drop in availability. Impact: Primarily impacting v1/v2 events, starting approximately 2:45–3"
+    ],
+    "url": [
+     "https://status.aerospike.com/incidents/qc16ml0lm76f",
+     "https://status.wiz.io/incidents/dybv913rkgmk",
+     "https://status.branch.io/incidents/l52cbsgw0hrq"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-09-04T11:10",
+    "who": [
+     "superoffice",
+     "itslearning",
+     "spendesk"
+    ],
+    "checked": "real, Exchange Online",
+    "said": [
+     "Email delivery issues | We're aware of delays affecting emails sent from SuperOffice - including login confirmation codes, account activation links, password reset emails, and CRM mailings - to recipients whose email is hosted on Microsoft 365 or Outlook",
+     "Email Delivery issues to Microsoft recipients | We are aware that some customers may experience delays when sending and receiving emails to and from Microsoft recipients. This is due to a delivery issue on Microsoft's end, specifically Exchange Online Protection throttling and ",
+     "Third-Party Service Disruption : Email Notifications – Microsoft Service Disruption | We are aware of an issue affecting one of our third-party partners that may impact some Spendesk features, including the delivery of emails to customers using Microsoft-hosted mailboxes. The issue is outside Spendesk’s systems, an"
+    ],
+    "url": [
+     "https://status.superoffice.com/incidents/bx3jz26npwhb",
+     "https://status.itslearning.com/incidents/2fn3kq0q0g6s",
+     "https://status.spendesk.com/incidents/b2hlvjc2kzn5"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2026-09-16T16:14",
+    "who": [
+     "revenuecat",
+     "marqeta",
+     "airwallex-us"
+    ],
+    "checked": "real, Google Play and Google Pay, confirmed by Google",
+    "said": [
+     "Drop in Google Play Store pub-sub notifications | We’re observing a drop of the rate in Google Play pub-sub notifications. You may notice delay in the delivery of events. We are investigating.",
+     "Google Pay Outage | On Wednesday, September 16, 2026, at approximately 08:55 PT (15:55 UTC), Marqeta engineers detected an issue affecting Google Pay token provisioning for Mastercard and Visa cards. Our team is actively investigating the root cause ",
+     "Google Pay outage | Starting at 22:56 SGT, we observed an issue affecting Google Pay transactions. Initial investigation indicates the root cause is external to Airwallex. We are monitoring the situation closely and will provide an update as soon as "
+    ],
+    "url": [
+     "https://status.revenuecat.com/incidents/4sjpxh35lqfr",
+     "https://status.marqeta.com/incidents/2jfgkpqp6cn9",
+     "https://status.airwallex.com/incidents/4kbnm3g65j0m"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-10-09T23:27",
+    "who": [
+     "jfrog",
+     "marqeta",
+     "confluent"
+    ],
+    "checked": "unclear, three companies had trouble in N. Virginia, AWS lists nothing",
+    "said": [
+     "JFrog Cloud Platform outage affecting subset of customers in AWS US East region | We are currently investigating an issue impacting JFrog Platform Our team is actively working to identify the root cause and implement a resolution. We will provide an update in 30 minutes. Thank you for your patience.",
+     "STIPs On All Card Networks | On Friday, October 9, 2026, at approximately 15:22 PT (22:22 UTC), Marqeta engineers detected an issue causing some transactions approved or declined by network stand-in, and impact to tokenization and digital wallet tokens, in us",
+     "Possible outage in AWS us-east-1 | We are investigating an incident affecting services in the AWS us-east-1 region. Customers with Kafka clusters in this region may experience elevated latency, request timeouts, or increased error rates."
+    ],
+    "url": [
+     "https://status.jfrog.io/incidents/ly2v5wwdvy3z",
+     "https://status.marqeta.com/incidents/3hc0xk2zpfsd",
+     "https://status.confluent.cloud/incidents/qc9rmtmnnc8v"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-11-12T18:18",
+    "who": [
+     "anthropic",
+     "godaddy",
+     "teamdynamix"
+    ],
+    "checked": "real, Microsoft 365, left out of the 22 outages",
+    "said": [
+     "Elevated errors affecting the Microsoft 365 connector | We are investigating elevated errors and slow responses affecting the Microsoft 365 connector. Requests to mail, SharePoint, Teams chat and calendar through the connector may fail, and new connections to the connector may not comp",
+     "Microsoft Office 365 Email Degraded | We are currently investigating an issue affecting the ability to setup new accounts or log in to Microsoft Office 365 webmail and email applications in all regions.",
+     "Work Management Email Draining and Outbound Email Issue | The email drain process and outbound email process is having issues currently and this appears to be due to an Office 365 outage. This is backing up email draining and email sending for everyone, regardless of mail provider."
+    ],
+    "url": [
+     "https://status.claude.com/incidents/sqn3fg1l96dl",
+     "https://status.godaddy.com/incidents/lksz0v51w47r",
+     "https://status.teamdynamix.com/incidents/v80b3scv92pk"
+    ]
+   }
+  ]
+ },
+ "5": {
+  "inside": {
+   "aws-2025-10-20": {
+    "minutes": 37,
+    "at": "2025-10-20T07:25",
+    "who": [
+     "monday-com",
+     "goldcast",
+     "wiz-io",
+     "socure",
+     "ashby"
+    ]
+   },
+   "aws-2026-05-08": {
+    "minutes": 40,
+    "at": "2026-05-08T01:05",
+    "who": [
+     "pagely",
+     "acquia",
+     "chalk",
+     "marqeta",
+     "aptible"
+    ],
+    "before_provider": -40
+   },
+   "cloudflare-2025-11-18": {
+    "minutes": 33,
+    "at": "2025-11-18T11:53",
+    "who": [
+     "officernd",
+     "zerobounce",
+     "skedda",
+     "fireblocks",
+     "cm-com"
+    ],
+    "before_provider": -5
+   },
+   "gcp-2025-06-12": {
+    "minutes": 28,
+    "at": "2025-06-12T18:17",
+    "who": [
+     "chalk",
+     "callrail",
+     "pinecone",
+     "streamyard",
+     "baseten"
+    ],
+    "before_provider": 29
+   },
+   "gcp-2026-09-01": {
+    "minutes": 94,
+    "at": "2026-09-01T16:15",
+    "who": [
+     "elasticsearch",
+     "fullstory",
+     "sigma",
+     "doit",
+     "snapengage"
+    ],
+    "before_provider": -12
+   },
+   "azure-2025-10-29": {
+    "minutes": 40,
+    "at": "2025-10-29T16:21",
+    "who": [
+     "sprinklr",
+     "skedda",
+     "goformz",
+     "glasshive",
+     "tackle-io"
+    ]
+   }
+  },
+  "other": [
+   {
+    "provider": "cloudflare",
+    "at": "2025-06-12T18:45",
+    "who": [
+     "kinsta",
+     "tuple",
+     "contentstack",
+     "anaconda",
+     "fountain"
+    ],
+    "checked": null,
+    "said": [
+     "Sites displaying \"Domain configuration pending\" page | Cloudflare is currently experiencing an issue that is impacting our integration. Cloudflare has their own status page open here: https://www.cloudflarestatus.com/incidents/25r9t0vz99rp We will continue to provide updates as they b",
+     "Interimittent TURN errors | TURN connections are currently impacted by Cloudflare's outage: https://www.cloudflarestatus.com/incidents/25r9t0vz99rp We are investigating temporary mitigations and monitoring the Cloudflare incident status.",
+     "Contentstack Launch - Service Disruption - Cloudflare Incident | Please be informed that sites hosted on Contentstack Launch are currently experiencing 500 errors due to an ongoing Cloudflare outage. Our CDN provider is currently experiencing an issue that may be impacting site performance or a",
+     "Cloudflare outage affecting Anaconda services | A Cloudflare outage is causing increased error rates for some Anaconda services. We're monitoring for updates. https://www.cloudflarestatus.com/incidents/25r9t0vz99rp",
+     "Intermittent Availability Issues | Fountain is currently investigating intermittent availability issues. Google Cloud and Cloudflare are both currently experiencing issues right now that are impacting some of our features including Analytics and i9."
+    ],
+    "url": [
+     "https://status.kinsta.com/incidents/xxy7fv9qk77f",
+     "https://status.tuple.app/incidents/9d0q0dycgcqb",
+     "https://status.contentstack.com/incidents/g2xtxf7jw92b",
+     "https://anaconda.statuspage.io/incidents/j6f67yd3ml3m",
+     "https://status.fountain.com/incidents/jl05pq4x58yy"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2025-07-18T15:48",
+    "who": [
+     "coveo",
+     "ashby",
+     "revenuecat",
+     "geckoboard",
+     "make"
+    ],
+    "checked": null,
+    "said": [
+     "[All Regions] Login with Google Issues | We have identified an ongoing issue with the Login with Google feature. Users attempting to login with this third party identity provider are currently seeing abnormally elevated error rates and/or slowness. If you need help or to",
+     "All-in-One & Analytics: Intermittent Downgraded Performance Due To Google APIs | We have identified an issue where Google APIs are slow to respond. This may cause intermittent slowness in Ashby pages as well as affect authentication, scheduling, and integrations admin performance.",
+     "Elevated Google Play API Error Rate | We are observing elevated error rates with the Google Play API. We have enabled granting temporary entitlements for impacted customers to mitigate any purchasing issues so customers can keep purchasing.",
+     "Partial outage to Google Authentication services | We have identified that there is a partial outage affecting Google Authentication and services powered by Google Cloud. Some Google connections may be impacted while Google works to restore service. We will provide further updates",
+     "Google Auth is facing issues in US | Google Auth is facing issues at the moment preventing users relying on this authentication method to log in. We advise users not to logout or you may not be able to log in again while the incident is active. This is causing scenar"
+    ],
+    "url": [
+     "https://status.cloud.coveo.com/incidents/crvnbd0tjbcq",
+     "https://status.ashbyhq.com/incidents/cx584rzd0dv0",
+     "https://status.revenuecat.com/incidents/5psrgx9mhdwh",
+     "https://geckoboard.statuspage.io/incidents/j0w2l7zfk2dp",
+     "https://status.make.com/incidents/n6j6t8ttl70f"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2025-08-06T04:22",
+    "who": [
+     "confluent",
+     "aftership",
+     "jfrog",
+     "baseten",
+     "grafana"
+    ],
+    "checked": null,
+    "said": [
+     "Performance degradation for resources in GCP us-central1-a | Affected resources are limited to a single zone in GCP, us-central1-a. We are continuing to investigate.",
+     "Google Cloud Platform (GCP) outage. | We are currently experiencing network anomalies in Google Cloud Platform (GCP) since 2025/08/06 2:43 AM UTC, which are resulting in widespread service disruptions. Our team is actively investigating the issue. We have contacted GC",
+     "JFrog Cloud Platform Service Disruption in GCP Central Region | We are investigating a brief service disruption in the GCP Central region caused by a cloud provider network issue All services are up & running stable now & we are continuing to monitor the service health",
+     "GCP is reporting elevated packet loss in us-central1 | It affects p90 latencies for some models in us-central1, or if the caller is in us-central1. GCP is aware of the issue and investigating.",
+     "Issues affecting prod-us-central-0 | Affected by a GCP outage and expect more information from Google at 0500 UTC."
+    ],
+    "url": [
+     "https://status.confluent.cloud/incidents/zkd516j6ntdl",
+     "https://www.aftershipstatus.com/incidents/30pf955ndwbq",
+     "https://status.jfrog.io/incidents/2322m5r8tvdm",
+     "https://status.baseten.co/incidents/xpvch69rhydw",
+     "https://status.grafana.com/incidents/kg2p1j6fnjvl"
+    ]
+   },
+   {
+    "provider": "cloudflare",
+    "at": "2025-12-05T09:00",
+    "who": [
+     "mews",
+     "smartrecruiters",
+     "upsales",
+     "skedda",
+     "zerobounce"
+    ],
+    "checked": null,
+    "said": [
+     "Unplanned Outage - Cloudflare issues | We are currently experiencing an unplanned outage, one of our major cloud provision services (Cloudflare) is having a major incident, and it is preventing traffic reaching our Mews applications. We are working with them to remedia",
+     "Global Cloudflare Issues impacting Smartrecruiters | There is currently a global outage on Cloudflare which is impacting our services. We are working on a resolution and will provide updates as soon as possible. We apologise for the inconvenience being caused.",
+     "Service Disruption – Cloudflare Outage | We are currently experiencing service disruptions due to an ongoing incident at Cloudflare. This may affect access to our support portal. To access Upsales CRM, please go directly to power.upsales.com and log in there. We’re monit",
+     "Elevated errors on Skedda's marketing pages (www.skedda.com) | This incident affects Skedda's marketing pages at www.skedda.com only (not the Skedda application). Users attempting to access Skedda's marketing pages at www.skedda.com may see errors at this time, due to an ongoing incident at t",
+     "Cloudflare issues - different regions | We are currently investigating an issue where Cloudflare network has issues in different regions."
+    ],
+    "url": [
+     "https://status.mews.com/incidents/hd85j348htjm",
+     "https://status.smartrecruiters.com/incidents/wrzk65rsq0lx",
+     "https://status.upsales.com/incidents/84g4nd6n9kqs",
+     "https://status.skedda.com/incidents/53ncg40njvd7",
+     "https://status.zerobounce.net/incidents/wdh6l4jn0q1y"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-01-22T20:49",
+    "who": [
+     "barracuda-networks",
+     "actionstep",
+     "powerschool",
+     "help-scout",
+     "front"
+    ],
+    "checked": null,
+    "said": [
+     "Microsoft 365 mail delivery delays | We're seeing deferred email deliveries to Microsoft 365 (Exchange Online). Microsoft is returning a temporary error on inbound connections. Messages are queued by the sender's mail servers and will be retried automatically. Once M",
+     "Third-Party Service Outage – Microsoft 365 / Microsoft Authenticator - 22 January 2026 | We are aware of a widespread outage affecting Microsoft 365 services that is currently impacting users who rely on Microsoft Authenticator for multi-factor authentication (MFA) when signing in to Actionstep Practice Management and",
+     "Multiple PS products - Users are unable to log into application via MFA due to ongoing Microsoft 365 outage | We are investigating the report for multiple PowerSchool products currently experiencing issues with users being unable to log in using MFA and delay in mail delivery. We are actively investigating the issue and coordinating with ",
+     "Outlook Outage | It looks like Outlook is down right now, so you may see issues with emails from Outlook being forwarded into Help Scout, and if using Microsoft's servers for outgoing mail (using custom SMTP) you may encounter issues with delivery",
+     "Microsoft Office365 Incident | Microsoft Office365 is experiencing an outage affecting some Front channels: \"Users may be seeing degraded service functionality or be unable to access multiple Microsoft 365 services.\" Front is unable to send or receive messages "
+    ],
+    "url": [
+     "https://status.barracuda.com/incidents/61q0p9y3k8p5",
+     "https://pm.actionstep-status.com/incidents/cw5fmmrmkhcg",
+     "https://status.powerschool.com/incidents/c16gf2rjn737",
+     "https://status.helpscout.com/incidents/62c50q37wvxj",
+     "https://www.frontstatus.com/incidents/w4jy8tlhw45h"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-07-16T09:00",
+    "who": [
+     "databox",
+     "upwind-security",
+     "upstash",
+     "grammarly",
+     "omnea"
+    ],
+    "checked": null,
+    "said": [
+     "Issue with loading the Databox App | We've identified an issue where the Databox app (app.databox.com) is unaccessible due to a partial Amazon Web Services outage. We're going to share an update as soon as the issue is resolved on their end.",
+     "Console UI Issue | We are investigating an issue affecting access to the Upwind Console UI only. The issue appears to be related to an AWS CloudFront service disruption. Runtime protection is not affected. Our team is actively working to verify the ",
+     "QStash us-east-1 - URL Publish Errors | Partial outage due to http parsing errors. Problem was resolved couple minutes later. If problem continues, refreshing the DNS cache is recommended.",
+     "Login to Grammarly via superhuman.com may be temporarily unavailable | We have identified an issue affecting access to Grammarly services via superhuman.com. This may be related to a temporary Amazon CloudFront outage. We apologize for any inconvenience, and updates will be provided as they become av",
+     "Downstream SSO provider issue may cause certain users to have issues logging in | The downstream provider issue is being caused by a further downstream AWS Cloudfront outage causing widespread internet outages across the globe. Our team is monitoring those incidents to minimise effect on Omnea services."
+    ],
+    "url": [
+     "https://status.databox.com/incidents/ct7vtm0656yz",
+     "https://status.upwind.io/incidents/348d9bk13lzy",
+     "https://status.upstash.com/incidents/d9xmrx1kx7wp",
+     "https://status.grammarly.com/incidents/hmfl2n6wh4s8",
+     "https://status.omnea.co/incidents/dm8yx2bt7ytx"
+    ]
+   },
+   {
+    "provider": "aws",
+    "at": "2026-09-03T22:37",
+    "who": [
+     "aerospike",
+     "wiz-io",
+     "branch",
+     "chalk",
+     "surveymonkey"
+    ],
+    "checked": null,
+    "said": [
+     "Credential issues in us-west-2 | A vendor service disruption caused degraded Aerospike Cloud service from 21:38 to 22:21 UTC, 3 Sept 2026. The following operations were unable to be performed: - Provisioning new clusters - Creating new XDR credentials - Certifica",
+     "We are investigating an issue affecting some Wiz services for tenants hosted in the AWS us-west-2 region, related to an ongoing AWS service disruption | We are investigating an issue affecting some Wiz services for tenants hosted in AWS us-west-2. This appears related to an ongoing AWS service disruption https://health.aws.amazon.com/health/status",
+     "Service Performance Issue | We're investigating a service disruption to attribution processing caused by an AWS service outage, resulting in a brief but significant drop in availability. Impact: Primarily impacting v1/v2 events, starting approximately 2:45–3",
+     "AWS us-west-2 STS Outage | An outage for AWS STS in the AWS region us-west-2 is causing authentication failures for Chalk workloads running on AWS.",
+     "Possible service degradation due to AWS outage | A fix has been implemented and we are monitoring the results."
+    ],
+    "url": [
+     "https://status.aerospike.com/incidents/qc16ml0lm76f",
+     "https://status.wiz.io/incidents/dybv913rkgmk",
+     "https://status.branch.io/incidents/l52cbsgw0hrq",
+     "https://chalk.statuspage.io/incidents/t2pgysln5qf4",
+     "https://status.surveymonkey.com/incidents/t7y3hgg54qr5"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-09-04T12:20",
+    "who": [
+     "workable",
+     "lyyti",
+     "customer-io",
+     "envoy",
+     "mailgun"
+    ],
+    "checked": null,
+    "said": [
+     "Email delivery issues for Microsoft users | We've identified that customers using Microsoft 365/Outlook may experience delays in receiving notifications, password reset emails, one-time login passcode emails from Workable, and other emails. This is caused by delivery delays",
+     "Email deliverability issues to Microsoft 365 addresses | Due to a global issue in Microsoft 365 environment, we are currently experiencing email deliverability issues towards Microsoft hosted email addresses. We are monitoring the situation.",
+     "Reduced Deliverability to Microsoft-Hosted Email Addresses | We are currently investigating reports of reduced deliverability affecting messages sent to Microsoft-hosted email addresses. Our team is actively looking into this and we will provide an update as soon as we have more information",
+     "Email notifications delayed for Microsoft-hosted recipients | We have identified the cause as an issue with our third-party email delivery provider, whose messages to Microsoft-hosted mail services are currently being throttled. This affects Envoy emails sent to recipients on Microsoft servi",
+     "Microsoft Incident Resulting in Delivery Issues to M365 | Starting around 08:00 UTC, Microsoft began experiencing an incident causing an increased volume of deferred emails across all M365 regions. The affected responses are returning \"451 4.7.500 Server busy\". Our teams are actively mon"
+    ],
+    "url": [
+     "https://workable.statuspage.io/incidents/11p61xx410w7",
+     "https://status.lyyti.com/incidents/0652dcp7rjr8",
+     "https://status.customerio.com/incidents/7zy2yljd0z5r",
+     "https://status.envoy.com/incidents/pxmqy092jgsh",
+     "https://status.mailgun.com/incidents/cmp9x9s5n00g"
+    ]
+   },
+   {
+    "provider": "google",
+    "at": "2026-09-16T16:20",
+    "who": [
+     "revenuecat",
+     "marqeta",
+     "airwallex-us",
+     "anthropic",
+     "fastspring"
+    ],
+    "checked": null,
+    "said": [
+     "Drop in Google Play Store pub-sub notifications | We’re observing a drop of the rate in Google Play pub-sub notifications. You may notice delay in the delivery of events. We are investigating.",
+     "Google Pay Outage | On Wednesday, September 16, 2026, at approximately 08:55 PT (15:55 UTC), Marqeta engineers detected an issue affecting Google Pay token provisioning for Mastercard and Visa cards. Our team is actively investigating the root cause ",
+     "Google Pay outage | Starting at 22:56 SGT, we observed an issue affecting Google Pay transactions. Initial investigation indicates the root cause is external to Airwallex. We are monitoring the situation closely and will provide an update as soon as ",
+     "Issues with Google Play subscriptions | We are aware of an issue affecting users interacting with subscriptions via Google Play, such as when creating a new subscription on Android devices. Google has confirmed an issue with Google Play, and we are awaiting their furthe",
+     "Google Pay Disruption | Notification from Google: We're aware of a problem with Android CreateButton API, Android IsReadyToPay API, Android LoadPaymentData API, Secure Payment Authentication (SPA), Web CreateButton API, Web IsReadyToPay API, and Web Load"
+    ],
+    "url": [
+     "https://status.revenuecat.com/incidents/4sjpxh35lqfr",
+     "https://status.marqeta.com/incidents/2jfgkpqp6cn9",
+     "https://status.airwallex.com/incidents/4kbnm3g65j0m",
+     "https://status.claude.com/incidents/t8fpw9vcshl9",
+     "https://status.fastspring.com/incidents/v78n5htm81dj"
+    ]
+   },
+   {
+    "provider": "microsoft",
+    "at": "2026-11-12T18:29",
+    "who": [
+     "anthropic",
+     "godaddy",
+     "teamdynamix",
+     "welocalize",
+     "ashby"
+    ],
+    "checked": null,
+    "said": [
+     "Elevated errors affecting the Microsoft 365 connector | We are investigating elevated errors and slow responses affecting the Microsoft 365 connector. Requests to mail, SharePoint, Teams chat and calendar through the connector may fail, and new connections to the connector may not comp",
+     "Microsoft Office 365 Email Degraded | We are currently investigating an issue affecting the ability to setup new accounts or log in to Microsoft Office 365 webmail and email applications in all regions.",
+     "Work Management Email Draining and Outbound Email Issue | The email drain process and outbound email process is having issues currently and this appears to be due to an Office 365 outage. This is backing up email draining and email sending for everyone, regardless of mail provider.",
+     "Microsoft outage email | Microsoft is reporting outages with Outlook, and other MS 365 apps right now. No ETA for a fix",
+     "Microsoft outage delaying M365 calendar and email sync | A Microsoft outage is causing delayed calendar and email sync for customers using Microsoft 365. Changes made in Outlook may take longer than usual to appear in Ashby, and availability shown during scheduling may be out of date."
+    ],
+    "url": [
+     "https://status.claude.com/incidents/sqn3fg1l96dl",
+     "https://status.godaddy.com/incidents/lksz0v51w47r",
+     "https://status.teamdynamix.com/incidents/v80b3scv92pk",
+     "https://status.welocalize.com/incidents/0xybdgxr3r1g",
+     "https://status.ashbyhq.com/incidents/w2qkm5h93gxs"
+    ]
+   }
+  ]
+ }
+}

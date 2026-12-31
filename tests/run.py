@@ -1,7 +1,7 @@
 """Runs all Python tests without a test library."""
 import json, sys, unittest
 sys.path.insert(0, 'scripts'); n = 0
-for f in ('test_order',):
+for f in ('test_order', 'test_alarm'):
     ns = {}; exec(open(f'tests/{f}.py').read(), ns)
     for k, v in list(ns.items()):
         if k.startswith('test_'): v(); n += 1

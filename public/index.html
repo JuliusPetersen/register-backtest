@@ -19,6 +19,7 @@
 <header>
   <h1>A cloud provider fails. Whom do you call first?</h1>
   <p class="lede">Banks in the EU keep a register of their IT providers. When one fails, a supervisor can look up who uses it, and that is often far too many. These registers are not public, so I tested the idea on the provider lists that <span data-n="suppliers">763</span> software companies publish. In <span data-n="outages">18</span> real outages, <span data-n="silent_pct">97</span>% of the entries on such a list never blamed the provider for a problem. From A to Z, 50 calls per outage find <span data-n="az50">27</span> of <span data-n="hit">222</span> hits. Sorted by past incidents and activity, they find <span data-n="order50">82</span>.</p>
+  <p class="more">I repeated it on <a href="#finance">61 licensed financial companies</a>, found <a href="#london">an alarm that was faster than the authorities</a> in London, and built <a href="own.html">a page that reads real DORA registers</a>.</p>
 </header>
 
 <section class="desk" aria-label="Try it on a real outage">
@@ -74,6 +75,42 @@
   <div class="plot" id="talk"></div>
 </section>
 
+<section class="part" id="finance">
+  <h2>The same order on 61 licensed financial companies</h2>
+  <div class="say">
+    <p>I chose the final order after I had seen results, and the first test holds software companies. So I ran a second test. Companies, order and pass mark were <a href="https://github.com/JuliusPetersen/register-backtest/blob/main/docs/PLAN_FINANCE.md">fixed in writing</a> before I read a single incident. The sample holds <span data-n="fin_firms">61</span> licensed companies in Europe that run a public status page. At least eleven are banks. Most others deal in crypto-assets or payments.</p>
+    <p>There were <span data-n="fin_hits_low">nine</span> hits. <span data-n="fin_first_word">Six</span> of them sit in the first quarter of the order, where chance would put about two. The 95% interval for that share runs from <span data-n="fin_lo">33</span>% to <span data-n="fin_hi">100</span>%, so the order passed the mark I had set.</p>
+  </div>
+  <div class="strip" role="img" aria-label="Places of the nine hits in the call order. Six are in the first quarter. The table below holds the places."><div class="line"><b></b><i style="left:63.6%"></i><i style="left:92.4%"></i><i style="left:0.8%"></i><i style="left:2.5%"></i><i style="left:15.8%"></i><i style="left:19.2%"></i><i style="left:13.9%"></i><i style="left:17.2%"></i><i style="left:33.6%"></i></div><p><span>called first</span><span>first quarter ends here</span><span>called last</span></p></div>
+  <details class="wide"><summary>Show the nine hits as a table</summary><div class="scroll"><table class="data"><thead><tr><th scope="col">Company</th><th scope="col">Outage</th><th scope="col">Place in the order</th><th scope="col">Past incidents with this provider</th><th scope="col">Notices before</th></tr></thead><tbody><tr><th scope="row"><a href="https://status.tangany.com/incidents/gl1rbqq4s8jx">Tangany</a></th><td>Azure, 9 October 2025</td><td>38 of 59</td><td>0</td><td>2</td></tr><tr><th scope="row"><a href="https://status.snappibank.com/incidents/m6bnh0zlwf1q">Snappi</a></th><td>Azure, 29 October 2025</td><td>55 of 59</td><td>0</td><td>0</td></tr><tr><th scope="row"><a href="https://status.tangany.com/incidents/vlwd244djzld">Tangany</a></th><td>Azure, 29 October 2025</td><td>1 of 59</td><td>1</td><td>3</td></tr><tr><th scope="row"><a href="https://status.circle.com/incidents/xy5s2sl4n4y6">Circle</a></th><td>AWS, 8 May 2026</td><td>2 of 60</td><td>1</td><td>134</td></tr><tr><th scope="row"><a href="https://status.klarna.com/incidents/h09ycglvjbjs">Klarna</a></th><td>AWS, 8 May 2026</td><td>10 of 60</td><td>0</td><td>77</td></tr><tr><th scope="row"><a href="https://status.moonpay.com/incidents/f8h9mfhhg6ph">MoonPay</a></th><td>AWS, 8 May 2026</td><td>12 of 60</td><td>0</td><td>70</td></tr><tr><th scope="row"><a href="https://status.moonpay.com/incidents/6hqw6cybd76l">MoonPay</a></th><td>Google Cloud, 20 October 2026</td><td>9 of 61</td><td>0</td><td>91</td></tr><tr><th scope="row"><a href="https://status.solidgate.com/incidents/s03qc0d2qzc6">Solidgate</a></th><td>Google Cloud, 20 October 2026</td><td>11 of 61</td><td>0</td><td>85</td></tr><tr><th scope="row"><a href="https://status.wirexapp.com/incidents/c7dkyq3h4dpb">Wirex</a></th><td>Azure, 13 December 2026</td><td>21 of 61</td><td>0</td><td>47</td></tr></tbody></table></div></details>
+  <div class="say">
+    <p>Nine hits are few. In <span data-n="fin_silent">13</span> of the <span data-n="fin_outages">18</span> outages none of these companies blamed the provider. The number of earlier notices does most of the work here. Sorted only by that, <span data-n="fin_notices_word">five</span> of the nine are in the first quarter. Only <span data-n="fin_past_word">two</span> had a past incident with the same provider. So for financial companies this supports the order as a whole, not the past incidents on their own.</p>
+  </div>
+</section>
+
+<section class="part" id="london">
+  <h2>In London, public status pages were faster than the authorities</h2>
+  <div class="say">
+    <p>On 20 October 2026 Google Cloud failed in London. The Bank of England and the FCA <a href="https://committees.parliament.uk/publications/55702/documents/309620/default">wrote to Parliament</a> that they became aware of it at 09:09, first through affected firms and not through Google. By then six software companies had named Google on their public status pages.</p>
+    <ol class="times">
+      <li><b>07:00</b><span>The outage begins, as Google <a href="https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj">wrote later</a>.</span></li>
+      <li class="on"><b>07:51</b><span>Elastic <a href="https://status.elastic.co/incidents/fqp6s6mdd9pt">names Google’s London region</a>.</span></li>
+      <li class="on"><b>08:07</b><span>JFrog <a href="https://status.jfrog.io/incidents/wkc0h1mbqtld">follows</a>.</span></li>
+      <li class="on"><b>08:28</b><span>Tulip is <a href="https://status.tulip.com/incidents/2p0s8lvvnt69">the third to name Google</a>.</span></li>
+      <li><b>09:09</b><span>The authorities become aware.</span></li>
+      <li><b>09:35</b><span>Google posts its first public notice.</span></li>
+    </ol>
+    <p class="quiet">British time. The status page systems stored these times when each notice was posted.</p>
+    <p>That is one case, and I found it by looking. So I <a href="https://github.com/JuliusPetersen/register-backtest/blob/main/docs/PLAN_ALARM.md">wrote down a rule</a> and then applied it to 19 months. An alarm rings when three of the <span data-n="suppliers">763</span> companies name the same provider within an hour.</p>
+    <ul class="plain">
+      <li>It rang in <span data-n="alarm_rang">12</span> of the <span data-n="outages_all">22</span> outages and missed the other ten.</li>
+      <li>In <span data-n="alarm_google_word">three</span> of the four Google outages, London included, it rang <span data-n="alarm_lo">29</span> to <span data-n="alarm_hi">67</span> minutes before Google’s own first public notice. In three others, two of AWS and one of Cloudflare, the provider was faster, by <span data-n="alarm_late_lo">2</span> to <span data-n="alarm_late_hi">57</span> minutes. For the rest I have no stored time.</li>
+      <li>It rang <span data-n="alarm_other">15</span> more times. <span data-n="alarm_real">14</span> of these were real trouble at the provider, some of it with other products, such as mail in Microsoft 365. One is unclear.</li>
+    </ul>
+    <p>Such an alarm is not a new idea. <a href="https://shadowalpha.online/signals">ShadowGraph</a> runs one on status pages and publishes its hit rate. What I add is the comparison with the time at which supervisors knew.</p>
+  </div>
+</section>
+
 <section class="part">
   <h2>What these lists cannot tell you</h2>
   <div class="say">
@@ -87,14 +124,15 @@
 <section class="part">
   <h2>How a supervisor could test this on banks</h2>
   <div class="say">
-    <p>BaFin expects register data to help <a href="https://www.bafin.de/SharedDocs/Veroeffentlichungen/DE/Fachartikel/2025/fa_250115_DORA_Informationsregister_und_Anzeigepflichten.html" hreflang="de">identify and warn potentially affected companies early</a> (in German). The European supervisory authorities want to <a href="https://www.eba.europa.eu/sites/default/files/2026-06/29b60c21-4ff3-4e1e-9308-7c8225d5cc01/ESAs%202025%20report%20on%20major%20ICT-related%20incidents.pdf">analyse the register together with incident reports</a>. Both sources exist under the EU rules on digital resilience (DORA), and both identify providers by a code.</p>
+    <p>I built <a href="own.html">a page that runs the same test on real registers</a>. It reads the two files that supervisors already receive under the EU rules on digital resilience (DORA), the register of information and the major incident report. Everything stays on the computer. You can try it with 60 invented banks.</p>
     <ol class="steps">
-      <li>Take past major incident reports. <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/302/oj/eng">Field 2.8</a> holds the name and identification code of the provider that caused the incident.</li>
-      <li>Match that code with the supply chain table B_05.02 in the <a href="https://eur-lex.europa.eu/eli/reg_impl/2024/2956/oj/eng">register of information</a>. Group the codes by parent company first (B_05.01.0110), because the two sources can name different companies of one cloud group. Expect gaps. Subcontractors are mostly listed only where they support a critical or important function.</li>
-      <li>For each past provider outage, sort the banks as they would have been sorted on that day. Count how many of the banks that later reported an incident are among the first 20.</li>
-      <li>Compare that with the register alone, and with banks that report equally often. Keep the order only if it beats both.</li>
+      <li>It takes the provider that caused each past incident from <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/302/oj/eng">field 2.8</a> of the report.</li>
+      <li>It finds that provider in the <a href="https://eur-lex.europa.eu/eli/reg_impl/2024/2956/oj/eng">register</a>, also as a subcontractor (B_05.02) and under its parent company (B_05.01).</li>
+      <li>For each past outage, it sorts the banks as they would have been sorted on that day. It counts how many of those that later reported were among the first calls.</li>
+      <li>It compares this with no order and with calling the banks that report most. If the order does not beat both, the page says so.</li>
     </ol>
-    <p>How likely a bank is hit is only half of the question. A supervisor would also weigh how critical the function is and how hard the provider is to replace. The register has fields for both, in B_06.01 and B_07.01.</p>
+    <p>The data will have gaps. The Dutch central bank <a href="https://www.dnb.nl/nieuws-voor-de-sector/toezicht-2026/q4/dnb-ziet-ruimte-voor-verdere-verbetering-van-dora-informatieregisters" hreflang="nl">wrote in November</a> (in Dutch) that the registers help it see which institutions an incident may affect, and that names, codes and parent companies of providers still contain errors. The page therefore suggests providers with similar names, and the user decides.</p>
+    <p>How likely a bank is hit is only half of the question. The list also shows which function depends on the provider and how hard the provider is to replace, as the register says it.</p>
     <p>The effect may be too small to be useful for banks. They only report major incidents, <a href="https://www.eba.europa.eu/sites/default/files/2026-06/29b60c21-4ff3-4e1e-9308-7c8225d5cc01/ESAs%202025%20report%20on%20major%20ICT-related%20incidents.pdf">3,383 across all financial companies in 2025</a>, and 29% of those came from a third party. I also do not know whether supervisors already do this internally.</p>
   </div>
 </section>
@@ -103,15 +141,16 @@
   <h2>What this can and cannot show</h2>
   <div class="say">
     <ul class="plain">
-      <li>The sample is <span data-n="suppliers">763</span> companies with a public status page and a public list of subcontractors, almost all of them software companies. No bank is examined.</li>
+      <li>The sample is <span data-n="suppliers">763</span> companies with a public status page and a public list of subcontractors, almost all of them software companies. The second test has only <span data-n="fin_firms">61</span> financial companies, and large banks are missing, because they rarely run such a page.</li>
       <li>A status page that stays silent, or blames nobody, does not prove that the company was fine. The real number of hits is higher.</li>
       <li>The index I used has kept its lists since September 2026. For older outages I had to use a list that was read later.</li>
-      <li>The final order was chosen after the first results, including those of the last six outages. A real test needs outages after 30 December 2026.</li>
+      <li>The final order was chosen after the results of the first test. The second test kept it unchanged. I knew from the news that some British banks had trouble in the London outage.</li>
+      <li>I have no confidential data. The page for real registers was only tested with invented files in the official formats.</li>
       <li>Nobody who works in supervision has tried this yet.</li>
     </ul>
     <details><summary>How it was built</summary><p>I built this with Claude Code, which wrote the code. The data covers <span data-n="outages_all">22</span> outages of AWS, Microsoft, Google Cloud and Cloudflare from June 2025 to December 2026, each at least two hours long and dated by the provider itself. An incident counts if it opened between one hour before an outage and two hours after it. The first outage of each provider is left out of the results, because there is no past to sort by. Claude Code also read the notice behind every hit in the 18 outages. <span data-n="read">73</span> notices were taken out, because they blamed something else, such as an SMS provider, gave no cause or reported no problem of their own. Another <span data-n="added">8</span> were added that blamed a supplier in words the search did not know. Each one is <a href="https://github.com/JuliusPetersen/register-backtest/blob/main/data/corrections.json">listed with its reason</a>. In the first outage of each provider, notices that name the provider were only sampled. <a href="https://github.com/JuliusPetersen/register-backtest/blob/main/docs/METHOD.md">The method</a> was written down before the first result, and every later change is dated in the same file.</p></details>
-    <details><summary>What exists already</summary><p><a href="https://thirdpartyindex.com/">Third Party Index</a> collects the subcontractor lists and shows which companies report trouble while a provider is down. <a href="https://github.com/dharmeshdev1/mercalli">Mercalli</a> estimates who is hit from technical traces such as DNS. I found no published test of how well a declared list itself predicts who is hit, or of sorting it by past incidents.</p></details>
-    <details><summary>Sources and data</summary><p>The subcontractor lists come from <a href="https://thirdpartyindex.com/">Third Party Index</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with my own selection and matching. Incidents come from the public status page of each company. Outage times come from the providers. The link sits under the squares for each outage. AWS shows its events for twelve months. You can <a href="data.json" download>download the data of this page</a>.</p></details>
+    <details><summary>What exists already</summary><p><a href="https://thirdpartyindex.com/">Third Party Index</a> collects the subcontractor lists and shows which companies report trouble while a provider is down. <a href="https://github.com/dharmeshdev1/mercalli">Mercalli</a> estimates who is hit from technical traces such as DNS. I found no published test of how well a declared list itself predicts who is hit, or of sorting it by past incidents. <a href="https://shadowalpha.online/signals">ShadowGraph</a> raises an alarm when several customers of one provider report trouble at once. <a href="https://www.line4.ai/suptech/operational-resilience-supervision">Line4</a> sells supervisors software that reads the registers. I found no test of a call order there either.</p></details>
+    <details><summary>Sources and data</summary><p>The subcontractor lists come from <a href="https://thirdpartyindex.com/">Third Party Index</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with my own selection and matching. The financial companies come from the registers of <a href="https://www.esma.europa.eu/">ESMA</a> and from <a href="https://www.openbankingtracker.com/">Open Banking Tracker</a> (CC BY-NC-SA 4.0), which I used only to find addresses. Incidents come from the public status page of each company. Outage times come from the providers. The link sits under the squares for each outage. AWS shows its events for twelve months. You can <a href="data.json" download>download the data of this page</a>.</p></details>
   </div>
 </section>
 </main>
