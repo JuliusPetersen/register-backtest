@@ -55,6 +55,7 @@ export async function read(name, bytes) {
   return out;
 }
 
+export const DAY = 864e5;
 const YES = 'eba_BT:x28', HARD = { 'eba_ZZ:x959': 3, 'eba_ZZ:x960': 2, 'eba_ZZ:x961': 1, 'eba_ZZ:x962': 0 };
 // One register. t holds the parsed tables by name, for example t['b_05.02'].
 export function register(t) {
@@ -145,11 +146,12 @@ export function incidents(reports, banks = []) {
   }).filter(r => { if (!r.joint) return true; const k = r.bank + '|' + r.joint; return !joint.has(k) && joint.add(k); }).sort((a, b) => a.at - b.at);   // one report for two companies of a group is one incident
 }
 
-// The call order on a given day: past incidents on this provider, then all earlier incidents, then the name.
+// The call order on a given day: past outages with this provider, then all earlier incidents, then the name.
+// Incidents that start within 24 hours are one outage. Otherwise a group whose subsidiaries all report it would move up.
 // With strict, an incident counts only once its report was due, and the provider only as the reports due by then name it.
 export function callOrder(banks, inc, g, at, onlyCritical = false, strict = false) {
-  const past = new Map(), all = new Map();
-  for (const r of inc) if ((strict ? r.known : r.at) < at) { all.set(r.bank, (all.get(r.bank) ?? 0) + 1); if (points(r, g, strict ? at : Infinity)) past.set(r.bank, (past.get(r.bank) ?? 0) + 1); }
+  const past = new Map(), all = new Map(), last = new Map();
+  for (const r of inc) if ((strict ? r.known : r.at) < at) { all.set(r.bank, (all.get(r.bank) ?? 0) + 1); if (points(r, g, strict ? at : Infinity) && !(r.at - last.get(r.bank) <= DAY)) { past.set(r.bank, (past.get(r.bank) ?? 0) + 1); last.set(r.bank, r.at); } }
   return banks.flatMap(b => {
     const u = [...b.uses].filter(([c]) => g.codes.has(c)).map(x => x[1]); if (!u.length) return [];
     const functions = new Set(u.flatMap(x => [...x.functions])); if (onlyCritical && !functions.size) return [];
@@ -172,7 +174,6 @@ export function recovery(list, inc, g, at) {
 
 // Past outages: days on which several banks blamed the provider. The day with the most banks is taken first, so a single incident shortly before cannot split it.
 // Each is replayed with the reports that were due before it began, and with the registers that are loaded now.
-export const DAY = 864e5;
 export function outages(inc, g, least = 3) {
   let L = inc.filter(r => points(r, g)).sort((a, b) => a.at - b.at); const out = [];
   while (L.length) {

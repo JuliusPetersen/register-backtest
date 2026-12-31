@@ -23,7 +23,7 @@ for b in banks:
     uses += [p for p, s in (('south', .5), ('desk', .9), ('pay', .6)) if R.random() < s]; b['uses'] = uses; b['critical'] = {}
     rto = {'F1': Q.choice([1, 2, 2, 4, 4, 8, 0]), 'F2': Q.choice([2, 4, 4, 8, 12, 0]), 'F3': Q.choice([24, 48]), 'F4': 0}      # hours, 0 means that no target is set
     F = [('F1', 'Payments', True), ('F2', 'Online banking', True), ('F3', 'Reporting', False), ('F4', 'Office work', False)]
-    c22, c52, c71 = [], [], []; no = int(b['name'][5:7]); b['sub'] = (lei('SUB', no), 'Bank %02d Leasing (invented)' % no) if no % 10 == 5 else None      # six groups with one subsidiary
+    c22, c52, c71 = [], [], []; no = int(b['name'][5:7]); b['sub'] = (lei('SUB', no), 'Bank %02d Direct (invented)' % no) if no % 10 == 5 else None      # six groups with one subsidiary
     for k, p in enumerate(uses):
         con = 'C-%d' % (k + 1); f = R.choices(F[:3], [2, 2, 1])[0] if p != 'desk' else F[3]; b['critical'][p] = f[2]; code = PROV[p][0]; sub = p.startswith('north') and R.random() < .35; direct = PROV['pay'][0] if sub else code
         c22.append((con, b['id'], direct, 'eba_qCO:qx2000', f[0], 'eba_TA:S17')); c52.append((con, 'eba_TA:S17', direct, 'eba_qCO:qx2000', 1, '', ''))
@@ -31,13 +31,13 @@ for b in banks:
         if b['sub']: c22.append(('S-%d' % (k + 1), b['sub'][0], code, 'eba_qCO:qx2000', 'F1', 'eba_TA:S17')); c52.append(('S-%d' % (k + 1), 'eba_TA:S17', code, 'eba_qCO:qx2000', 1, '', ''))
         if f[2]: c71.append((con, code, 'eba_qCO:qx2000', 'eba_TA:S17', R.choice(HARD)))
     codes = sorted({r[2] for r in c52}); pr = [v for v in PROV.values() if v[0] in codes]
-    root = '%s.%s_DE_DORA010100_DORA_2025-12-31_20260315120000000' % (b['id'], 'CON' if b['sub'] else 'IND'); rs = Q.choice([12, 24, 48])
+    root = '%s.%s_DE_DORA010100_DORA_2025-12-31_20260315120000000' % (b['id'], 'CON' if b['sub'] else 'IND'); rs = Q.choice([1, 2, 4])
     tab = {'b_01.01': (('c0010', 'c0020', 'c0030', 'c0040'), [(b['id'], b['name'], 'eba_GA:DE', 'eba_CT:x12')]),
            'b_01.02': (('c0010', 'c0020'), [(b['id'], b['name'])] + ([b['sub']] if b['sub'] else [])),
            'b_02.02': (('c0010', 'c0020', 'c0030', 'c0040', 'c0050', 'c0060'), c22),
            'b_05.01': (('c0010', 'c0020', 'c0050', 'c0110', 'c0120'), [(c, 'eba_qCO:qx2000', n, par, 'eba_qCO:qx2000' if par else '') for c, n, par in pr]),
            'b_05.02': (('c0010', 'c0020', 'c0030', 'c0040', 'c0050', 'c0060', 'c0070'), c52),
-           'b_06.01': (('c0010', 'c0030', 'c0040', 'c0050', 'c0080'), [(a, n, b['id'], 'eba_BT:x28' if y else 'eba_BT:x29', rto[a]) for a, n, y in F] + ([('F1', 'Leasing contracts', b['sub'][0], 'eba_BT:x28', rs)] if b['sub'] else [])),
+           'b_06.01': (('c0010', 'c0030', 'c0040', 'c0050', 'c0080'), [(a, n, b['id'], 'eba_BT:x28' if y else 'eba_BT:x29', rto[a]) for a, n, y in F] + ([('F1', 'Savings accounts', b['sub'][0], 'eba_BT:x28', rs)] if b['sub'] else [])),
            'b_07.01': (('c0010', 'c0020', 'c0030', 'c0040', 'c0050'), c71)}
     files.append(('registers/%s.zip' % root, pack([('%s/reports/%s.csv' % (root, k), table(*v)) for k, v in tab.items()])))
 def report(b, at, prov, n, stage='final_report', who=None):

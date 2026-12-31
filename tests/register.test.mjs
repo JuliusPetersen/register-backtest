@@ -69,6 +69,10 @@ test('in a group, a downtime is compared only with a target of the company that 
   const f = (of, h) => ({ c0010: 'F1', c0030: 'Pay ' + of, c0040: of, c0050: 'eba_BT:x28', c0080: h }), G = R.register({ 'b_01.01': [{ c0010: 'G', c0020: 'Group' }], 'b_01.02': [{ c0010: 'S1', c0020: 'One' }, { c0010: 'S2', c0020: 'Two' }, { c0010: 'S3' }], 'b_02.02': ['S1', 'S2', 'S3'].map(s => ({ c0010: 'C' + s, c0020: s, c0030: 'X1', c0050: 'F1' })), 'b_06.01': [f('S1', '1'), f('S2', '48'), f('S3', '0')] });
   const g = R.groups([G])[0], run = L => { const I = R.incidents(L.map(([bank, down], i) => say({ bank, ref: String(i), code: 'X1', down })), [G]); return R.recovery(R.callOrder([G], I, g, 9), I, g, 9).map(x => [x.entity, x.target.hours, x.down, x.over, x.cases]); };
   assert.deepEqual(run([['S2', 6]]), [['Two', 48, 6, 0, 1]]); assert.deepEqual(run([['S2', 6], ['S1', 3], ['S3', 90]]), [['One', 1, 3, 1, 2]]); });
+test('three subsidiaries that report one outage count as one past outage of the group', () => {
+  const uses = id => ({ 'b_02.02': [{ c0010: 'C', c0020: id, c0030: 'X1' }] }), G = R.register({ 'b_01.01': [{ c0010: 'G' }], 'b_01.02': ['S1', 'S2', 'S3'].map(c0010 => ({ c0010 })), ...uses('G') }), B = R.register({ 'b_01.01': [{ c0010: 'B' }], ...uses('B') }), h = 36e5;
+  const d = (bank, at) => say({ bank, ref: String(at), at, known: at, code: 'X1' }), I = R.incidents([d('S1', h), d('S2', 2 * h), d('S3', 20 * h), d('B', h), d('B', 40 * h)], [G, B]);
+  assert.deepEqual(R.callOrder([G, B], I, R.groups([G, B])[0], 99 * h).map(x => [x.id, x.past, x.all]), [['B', 2, 2], ['G', 1, 3]]); });
 test('a report for several banks gives no downtime for a single one and counts once for a group', () => {
   const d = { submittingEntity: { code: 'P' }, affectedEntity: [{ LEI: 'S1' }, { LEI: 'S2' }, { LEI: 'B' }], incident: { financialEntityCode: '7', detectionDateTime: '2026-01-01T00:00:00Z' }, impactAssessment: { serviceImpact: { serviceDowntime: '00:09:00' } } };
   const L = R.report(d); assert.deepEqual(L.map(r => r.down), [null, null, null]); assert.equal(R.report({ ...d, affectedEntity: [{ LEI: 'B' }] })[0].down, 9);

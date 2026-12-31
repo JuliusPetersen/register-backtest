@@ -45,8 +45,8 @@
     <button type="button" id="save">Save the whole list as CSV</button>
   </div>
 </section>
-<section class="part">
-  <h2>Who was down longer than its own target?</h2>
+<section class="part" id="targets">
+  <h2>Who reported a longer downtime than its own target?</h2>
   <div class="say">
     <p id="slow"></p>
     <p id="open" hidden></p>
@@ -74,7 +74,7 @@
   <div class="say">
     <p><b>Registers.</b> The provider codes come from the supply chain in B_05.02 and the contracts in B_02.02. Codes are grouped by the ultimate parent in B_05.01. If banks file different parents for one code, the most frequent one is used. Banks under direct ECB supervision <a href="https://www.dnb.nl/en/sector-news/supervision-2026/dora-reporting-dora-registers-of-information-in-march-2026">file one register for the whole group</a>. There, the subsidiaries’ incidents count for the group, and each downtime is compared with the target of the subsidiary that reported it. DNB reported in November 2026 that <a href="https://www.dnb.nl/nieuws-voor-de-sector/toezicht-2026/q4/dnb-ziet-ruimte-voor-verdere-verbetering-van-dora-informatieregisters" hreflang="nl">providers appear under different names and codes</a> (in Dutch), so the page also shows providers with a similar name and lets you add them. Critical functions and their recovery targets come from B_06.01, where 0 means that no target is set, and how hard a provider is to replace from B_07.01.</p>
     <p><b>Incident reports.</b> The provider comes from field 2.8. Since September 2026 the European authorities <a href="https://www.eba.europa.eu/sites/default/files/2026-09/3039fc09-0b6e-4468-99bb-e27ae88bcf85/DORA%20IR%20-%20Operational%20Instructions_for%20publication%20%281%29.pdf">recommend a fixed format</a> with name and code. Older reports with free text are matched by name. Legal form, accents and brackets do not matter, and an abbreviation such as ABC fits a provider with three words. Everything else has to be the same, and the page lists the names that fit nothing. Initial, intermediate and final report of one incident count once, and the latest stage decides which provider is named. Incidents that a bank took back as not major are left out. The downtime comes from field 3.16 of the latest report that has one. A report filed for several banks at once gives only the longest downtime of all, so it is not compared.</p>
-    <p><b>Order.</b> First the number of earlier incidents a bank blamed on this provider, then the number of all its earlier reports, then the name. How critical the function is does not change the order, and neither does a missed target, because I could not test that. You can filter by critical functions.</p>
+    <p><b>Order.</b> First the number of earlier outages that a bank blamed on this provider, then the number of all its earlier reports, then the name. Incidents that start within 24 hours count as one outage, also when several companies of a group report it. How critical the function is does not change the order, and neither does a missed target, because I could not test that. You can filter by critical functions.</p>
     <p><b>Checked with.</b> The <a href="https://www.eba.europa.eu/activities/direct-supervision-and-oversight/digital-operational-resilience-act/preparation-dora-application">sample register of the EBA</a>, the <a href="https://www.bafin.de/DE/unternehmen-maerkte/mvp-portal/MVP_Fachverfahren_Digital_Operational_Resilience_Act_DORA/MVP_Fachverfahren_Digital_Operational_Resilience_Act_DORA.html" hreflang="de">sample report of BaFin</a> and invented files. No real register has been tested, because they are not public.</p>
   </div>
 </section>

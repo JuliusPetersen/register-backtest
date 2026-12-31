@@ -11,7 +11,7 @@ async function add(files, example = false) {
   all = R.groups([...banks.values()]); inc = R.incidents(reports, [...banks.values()]);
   $('read').textContent = `${many(banks.size, 'register')} and ${many(inc.length, 'incident')} read.${invented ? ' All of it is invented, so the results mean nothing.' : ''}`;
   $('bad').hidden = !bad.length; $('bad-title').textContent = `${many(bad.length, 'file')} could not be read`; $('bad-list').replaceChildren(...bad.map(([n, why]) => el('li', `${n}. ${why}`)));
-  $('work').hidden = !all.length; if (!all.length) return;
+  $('work').hidden = !all.length; if (!all.length) return; if (location.hash === '#targets') requestAnimationFrame(() => $('targets').scrollIntoView());
   $('provider').replaceChildren(...all.map((g, i) => { const o = el('option', `${g.name}, ${many(g.banks.size, 'bank')}`); o.value = i; return o; }));
   const last = Math.max(0, ...inc.map(r => r.at)); $('at').value = new Date(invented ? Date.UTC(2026, 11, 31, 9) : Math.max(Date.now(), last + 6e4)).toISOString().slice(0, 16);
   if (invented) $('provider').value = Math.max(0, all.findIndex(g => g.name.startsWith('Northcloud Holding'))); provider();
@@ -28,9 +28,9 @@ function show() {
   list = R.callOrder(B, inc, g, at, critical); const known = list.filter(b => b.past).length, sub = list.filter(b => b.rank > 1).length;
   $('answer').textContent = `${many(list.length, 'bank depends', 'banks depend')} on ${g.name}${sub ? `, ${sub} of them only through a subcontractor` : ''}. ${known || 'None'} had an incident with it before.`;
   $('list-title').textContent = list.length > n ? `The first ${n} calls` : 'All calls';
-  $('rows').replaceChildren(...list.slice(0, n).map((b, i) => { const tr = el('tr'); tr.append(el('td', i + 1), el('td', b.name), el('td', `${b.past ? many(b.past, 'past incident') : 'No past incident'} with this provider, ${many(b.all, 'report')} in all`), el('td', depends(b))); return tr; }));
+  $('rows').replaceChildren(...list.slice(0, n).map((b, i) => { const tr = el('tr'); tr.append(el('td', i + 1), el('td', b.name), el('td', `${b.past ? many(b.past, 'past outage') : 'No past outage'} with this provider, ${many(b.all, 'report')} in all`), el('td', depends(b))); return tr; }));
   slow = R.recovery(list, inc, g, at); const over = slow.filter(x => x.over);
-  $('slow').textContent = slow.length ? `${over.length || 'None'} of ${many(slow.length, 'bank')} reported a longer downtime than ${over.length === 1 ? 'its' : 'their'} own target at least once when this provider failed. The others on the list have no target or no downtime to compare.` : 'No bank on this list has both a recovery target in its register and a downtime in a past report.';
+  $('slow').textContent = slow.length ? `${over.length || 'None'} of ${many(slow.length, 'bank')} reported a longer downtime than ${over.length === 1 ? 'its' : 'their'} own target at least once when ${g.name} failed. For the others on the list there is nothing to compare. They have no target or no downtime in a report, or the target belongs to another company of the group.` : 'No bank on this list has both a recovery target in its register and a downtime in a past report.';
   $('slow-title').textContent = over.length > 10 ? `The first 10 of ${over.length}` : 'Longer than the target'; $('slow-sheet').hidden = !over.length;
   $('slow-rows').replaceChildren(...over.slice(0, 10).map(x => { const tr = el('tr'); tr.append(el('td', x.name + (x.entity ? `, through ${x.entity}` : '')), el('td', `${x.target.name}, ${span(x.target.hours)}`), el('td', `${span(x.down)}${x.estimate ? ` (${x.estimate})` : ''}, ${date(x.when)}`), el('td', `${x.over} of ${x.cases}`)); return tr; }));
   const open = list.filter(b => b.none.length); $('open').hidden = !open.length;
@@ -50,7 +50,7 @@ function show() {
 }
 function save() {
   const q = v => { v = String(v).replace(/[\r\n\t]+/g, ' ').trim(); return `"${(/^[=+\-@]/.test(v) ? "'" : '') + v.replace(/"/g, '""')}"`; };   // no formulas and no new rows from file contents
-  const rows = [['call', 'lei', 'bank', 'past_incidents_with_provider', 'earlier_reports', 'critical_functions', 'rank_in_supply_chain', 'substitutability', 'shortest_recovery_target_hours', 'critical_functions_without_target', 'incidents_compared', 'incidents_over_target', 'furthest_over_downtime_hours', 'furthest_over_target_hours', 'furthest_over_company'], ...list.map((b, i) => { const s = slow.find(x => x.id === b.id); return [i + 1, b.id, b.name, b.past, b.all, b.functions.join('; '), b.rank, b.hard == null ? '' : HARD[b.hard], b.target?.hours ?? '', b.none.join('; '), s?.cases ?? '', s?.over ?? '', s ? Math.round(s.down * 100) / 100 : '', s?.target.hours ?? '', s ? s.entity || b.name : '']; })];
+  const rows = [['call', 'lei', 'bank', 'past_outages_with_provider', 'earlier_reports', 'critical_functions', 'rank_in_supply_chain', 'substitutability', 'shortest_recovery_target_hours', 'critical_functions_without_target', 'incidents_compared', 'incidents_over_target', 'furthest_over_downtime_hours', 'furthest_over_target_hours', 'furthest_over_company'], ...list.map((b, i) => { const s = slow.find(x => x.id === b.id); return [i + 1, b.id, b.name, b.past, b.all, b.functions.join('; '), b.rank, b.hard == null ? '' : HARD[b.hard], b.target?.hours ?? '', b.none.join('; '), s?.cases ?? '', s?.over ?? '', s ? Math.round(s.down * 100) / 100 : '', s?.target.hours ?? '', s ? s.entity || b.name : '']; })];
   const a = el('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = 'call-list.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 const bytes = async f => [f.name, new Uint8Array(await f.arrayBuffer())];
@@ -59,4 +59,4 @@ $('drop').addEventListener('dragover', e => { e.preventDefault(); $('drop').clas
 $('drop').addEventListener('drop', async e => { e.preventDefault(); $('drop').classList.remove('over'); add(await Promise.all([...e.dataTransfer.files].filter(f => /\.(zip|json)$/i.test(f.name)).map(bytes))); });
 $('example').addEventListener('click', async () => { const inline = document.getElementById('example-data'); add([['example.zip', inline ? Uint8Array.from(atob(inline.textContent), c => c.charCodeAt(0)) : new Uint8Array(await (await fetch('example.zip')).arrayBuffer())]], true); });
 $('provider').addEventListener('change', provider); for (const id of ['at', 'n', 'critical']) $(id).addEventListener('change', show); $('save').addEventListener('click', save);
-if (location.hash === '#example') $('example').click();
+if (['#example', '#targets'].includes(location.hash)) $('example').click();
