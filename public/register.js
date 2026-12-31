@@ -61,20 +61,21 @@ export function register(t) {
   const who = t['b_01.01']?.[0]; if (!who?.c0010) throw new Error('b_01.01 does not say whose register this is.');
   if (!t['b_05.02'] && !t['b_02.02']) throw new Error('b_05.02 and b_02.02 are missing.');
   // In a register for a group, every company numbers its own functions. So a function belongs to a company, and the bare number is only the fallback.
-  const critical = new Map((t['b_06.01'] ?? []).flatMap(r => { const f = { name: r.c0030, yes: r.c0050 === YES, target: Number(r.c0080) || null }; return [[r.c0010, f], [r.c0010 + '|' + r.c0040, f]]; })), of = new Map(), uses = new Map();
+  const critical = new Map((t['b_06.01'] ?? []).flatMap(r => { const f = { name: r.c0030, yes: r.c0050 === YES, target: Number(r.c0080) || null, none: r.c0080 === '0', of: r.c0040 || who.c0010 }; return [[r.c0010, f], [r.c0010 + '|' + r.c0040, f]]; })), of = new Map(), uses = new Map();
   for (const r of t['b_02.02'] ?? []) { if (!of.has(r.c0010)) of.set(r.c0010, new Set()); if (r.c0050) of.get(r.c0010).add(critical.has(r.c0050 + '|' + r.c0020) ? r.c0050 + '|' + r.c0020 : r.c0050); }
   const use = (code, contract, rank) => {
-    if (!code) return; const u = uses.get(code) ?? { rank: Infinity, functions: new Set(), hard: null, target: null }; uses.set(code, u); u.rank = Math.min(u.rank, rank);
+    if (!code) return; const u = uses.get(code) ?? { rank: Infinity, functions: new Set(), hard: null, targets: new Map(), none: new Set() }; uses.set(code, u); u.rank = Math.min(u.rank, rank);
     for (const f of of.get(contract) ?? []) {
       const x = critical.get(f); if (!x?.yes) continue; u.functions.add(x.name || f.split('|')[0]);
-      if (x.target && (!u.target || x.target < u.target.hours)) u.target = { hours: x.target, name: x.name || f.split('|')[0] };
+      if (x.none) u.none.add(x.name || f.split('|')[0]);
+      if (x.target && !(u.targets.get(x.of)?.hours <= x.target)) u.targets.set(x.of, { hours: x.target, name: x.name || f.split('|')[0] });
     }
   };
   for (const r of t['b_05.02'] ?? []) use(r.c0030, r.c0010, Number(r.c0050) || 1);
   for (const r of t['b_02.02'] ?? []) use(r.c0030, r.c0010, 1);
   for (const r of t['b_07.01'] ?? []) if (uses.has(r.c0020) && r.c0050 in HARD) uses.get(r.c0020).hard = Math.max(uses.get(r.c0020).hard ?? 0, HARD[r.c0050]);
   const members = new Set([...(t['b_02.02'] ?? []).map(r => r.c0020), ...(t['b_01.02'] ?? []).map(r => r.c0010)].filter(x => x && x !== who.c0010));
-  return { id: who.c0010, name: who.c0020 || who.c0010, members, uses, providers: (t['b_05.01'] ?? []).filter(r => r.c0010).map(r => ({ code: r.c0010, name: r.c0050 || r.c0060, parent: r.c0110 })) };
+  return { id: who.c0010, name: who.c0020 || who.c0010, members, names: new Map((t['b_01.02'] ?? []).map(r => [r.c0010, r.c0020])), uses, providers: (t['b_05.01'] ?? []).filter(r => r.c0010).map(r => ({ code: r.c0010, name: r.c0050 || r.c0060, parent: r.c0110 })) };
 }
 
 // Latest hour at which a report must be with the supervisor, counted from the classification. Regulation (EU) 2025/301, Article 5: 4 hours, then 72 hours, then one month.
@@ -88,7 +89,9 @@ export function report(d) {
   if (!e.length) throw new Error('No code of the bank that was affected.');
   const from = [i.classificationDateTime, i.detectionDateTime].map(x => Date.parse(x ?? '')).find(Number.isFinite) ?? at, [stage, due] = STAGE[d.incidentSubmission] ?? STAGE.final_report;
   const [name = '', code = ''] = String(i.originatesFromThirdPartyProvider ?? '').split(';').map(s => s.trim().replace(/^["”“]|["”“]$/g, ''));
-  return e.map(bank => ({ bank, ref: i.financialEntityCode ?? '', at, stage, known: Math.max(at, from) + due, name, code, down: hours(d.impactAssessment?.serviceImpact?.serviceDowntime), estimate: d.informationDurationServiceDowntimeActualOrEstimate === 'estimates', minor: /reclassif/i.test(d.incidentSubmission ?? '') }));
+  // A report for several banks gives only the longest downtime of all of them, so it says nothing about a single one.
+  const several = e.length > 1, says = d.informationDurationServiceDowntimeActualOrEstimate;
+  return e.map(bank => ({ bank, ref: i.financialEntityCode ?? '', joint: several ? `${d.submittingEntity?.code ?? d.submittingEntity?.LEI ?? ''}|${i.financialEntityCode ?? ''}|${at}` : '', at, stage, known: Math.max(at, from) + due, name, code, down: several ? null : hours(d.impactAssessment?.serviceImpact?.serviceDowntime), estimate: says === 'estimates' ? 'estimate' : says === 'actual_figures_and_estimates' ? 'partly an estimate' : '', minor: /reclassif/i.test(d.incidentSubmission ?? '') }));
 }
 
 const LEGAL = /\b(incorporated|inc|corporation|corp|limited|ltd|llc|plc|gmbh|ag|se|sa|sarl|srl|rl|spa|bv|nv|co|company|emea|europe|ireland|international|holding|holdings|group)\b/g;
@@ -135,10 +138,11 @@ export function unmatched(inc, all) { const fits = new Set(all.flatMap(g => [...
 export function incidents(reports, banks = []) {
   const seen = new Map(), own = new Set(banks.map(b => b.id)), group = new Map(banks.flatMap(b => [...b.members].filter(m => !own.has(m)).map(m => [m, b.id])));
   reports.forEach((r, i) => { const k = r.bank + '|' + (r.ref || 'row ' + i); if (!seen.has(k)) seen.set(k, []); seen.get(k).push(r); });
+  const joint = new Set();
   return [...seen.values()].filter(L => !L.some(r => r.minor)).map(L => {
     L.sort((a, b) => a.stage - b.stage); const says = L.filter(r => r.name || r.code).map(r => ({ known: r.known, name: r.name, code: r.code, fit: plain(r.name) })), last = L.filter(r => r.down != null).at(-1);
-    return { bank: group.get(L[0].bank) ?? L[0].bank, at: Math.min(...L.map(r => r.at)), known: Math.min(...L.map(r => r.known)), says, down: last?.down ?? null, estimate: !!last?.estimate };
-  }).sort((a, b) => a.at - b.at);
+    return { bank: group.get(L[0].bank) ?? L[0].bank, entity: L[0].bank, joint: L[0].joint, at: Math.min(...L.map(r => r.at)), known: Math.min(...L.map(r => r.known)), says, down: last?.down ?? null, estimate: last?.estimate ?? '' };
+  }).filter(r => { if (!r.joint) return true; const k = r.bank + '|' + r.joint; return !joint.has(k) && joint.add(k); }).sort((a, b) => a.at - b.at);   // one report for two companies of a group is one incident
 }
 
 // The call order on a given day: past incidents on this provider, then all earlier incidents, then the name.
@@ -149,19 +153,21 @@ export function callOrder(banks, inc, g, at, onlyCritical = false, strict = fals
   return banks.flatMap(b => {
     const u = [...b.uses].filter(([c]) => g.codes.has(c)).map(x => x[1]); if (!u.length) return [];
     const functions = new Set(u.flatMap(x => [...x.functions])); if (onlyCritical && !functions.size) return [];
-    const hard = u.map(x => x.hard).filter(x => x != null), target = u.map(x => x.target).filter(Boolean).sort((a, b) => a.hours - b.hours)[0] ?? null;
-    return [{ id: b.id, name: b.name, target, past: past.get(b.id) ?? 0, all: all.get(b.id) ?? 0, rank: Math.min(...u.map(x => x.rank)), functions: [...functions].sort(), hard: hard.length ? Math.max(...hard) : null }];
+    const hard = u.map(x => x.hard).filter(x => x != null), targets = u.map(x => x.targets), target = targets.flatMap(m => [...m.values()]).sort((a, b) => a.hours - b.hours)[0] ?? null;
+    return [{ id: b.id, name: b.name, names: b.names, target, targets, none: [...new Set(u.flatMap(x => [...x.none]))].sort(), past: past.get(b.id) ?? 0, all: all.get(b.id) ?? 0, rank: Math.min(...u.map(x => x.rank)), functions: [...functions].sort(), hard: hard.length ? Math.max(...hard) : null }];
   }).sort((a, b) => b.past - a.past || b.all - a.all || (a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1));
 }
 
 // The register says how fast a critical function should be back (B_06.01), the incident report how long the service was down (field 3.16).
-// For each bank on the list: past incidents blamed on this provider with a downtime, and how many lasted longer than the shortest target of a critical function that depends on it.
+// A register for a group holds targets of several companies. A downtime is only compared with a target of the company that reported it.
+// Which function was down is only text in the report, so the shortest target of a critical function on this provider is used. The case furthest over its target is shown.
 export function recovery(list, inc, g, at) {
-  return list.filter(b => b.target).flatMap(b => {
-    const L = inc.filter(r => r.bank === b.id && r.at < at && r.down != null && points(r, g)); if (!L.length) return [];
-    const worst = L.reduce((a, r) => r.down > a.down ? r : a);
-    return [{ id: b.id, name: b.name, target: b.target, cases: L.length, over: L.filter(r => r.down > b.target.hours).length, longest: worst.down, estimate: worst.estimate, when: worst.at }];
-  }).sort((a, b) => b.over - a.over || b.longest / b.target.hours - a.longest / a.target.hours || (a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1));
+  return list.flatMap(b => {
+    const own = r => b.targets.map(m => m.get(r.entity)).filter(Boolean).sort((x, y) => x.hours - y.hours)[0];
+    const L = inc.filter(r => r.bank === b.id && r.at < at && r.down != null && points(r, g)).map(r => ({ r, t: own(r) })).filter(x => x.t); if (!L.length) return [];
+    const { r, t } = L.reduce((a, x) => x.r.down / x.t.hours > a.r.down / a.t.hours ? x : a);
+    return [{ id: b.id, name: b.name, entity: r.entity === b.id ? '' : b.names?.get(r.entity) || r.entity, target: t, cases: L.length, over: L.filter(x => x.r.down > x.t.hours).length, down: r.down, estimate: r.estimate, when: r.at }];
+  }).sort((a, b) => b.over - a.over || b.down / b.target.hours - a.down / a.target.hours || (a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1));
 }
 
 // Past outages: days on which several banks blamed the provider. The day with the most banks is taken first, so a single incident shortly before cannot split it.
