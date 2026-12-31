@@ -55,9 +55,20 @@ test('a report counts in the replay only once it was due, and its provider only 
   const t0 = Date.parse('2026-01-01T00:00:00Z'), i = R.incidents([d('final_report', 'Cloud X;X1'), d('initial_notification', '')])[0]; assert.equal(i.known, t0 + 6 * H); assert.equal(i.says[0].known, t0 + 2 * H + (76 + 31 * 24) * H);
   const B = [bank('A', 'X1'), bank('B', 'X1')], g = R.groups(B)[0], at = day => R.callOrder(B, [i], g, t0 + day * 24 * H, false, true).find(x => x.id === 'B');
   assert.deepEqual([at(.1).all, at(1).all, at(1).past, at(40).past], [0, 1, 0, 1]); assert.equal(R.callOrder(B, [i], g, t0 + 1, false).find(x => x.id === 'B').past, 1); });
+test('downtime is read as days, hours and minutes', () => { assert.deepEqual(['00:04:30', '01:00:00', '100:23:54', '', undefined, '4 hours'].map(R.hours), [4.5, 24, 2423.9, null, null, null]); });
+test('a bank is listed when a past downtime was longer than its own shortest target', () => {
+  const reg = (id, f) => R.register({ 'b_01.01': [{ c0010: id }], 'b_02.02': f.map(([n], i) => ({ c0010: 'C' + i, c0020: id, c0030: 'X1', c0050: n })), 'b_06.01': f.map(([n, yes, h]) => ({ c0010: n, c0030: n, c0040: id, c0050: yes ? 'eba_BT:x28' : 'eba_BT:x29', c0080: String(h) })) });
+  const B = [reg('A', [['Pay', 1, 4], ['Web', 1, 8], ['Mail', 0, 1]]), reg('B', [['Pay', 1, 4]]), reg('C', [['Pay', 1, 0]]), reg('D', [['Pay', 1, 2]])], g = R.groups(B)[0], d = (bank, ref, at, down, o = {}) => say({ bank, ref, at, known: at, stage: 2, code: 'X1', down, ...o });
+  const I = R.incidents([d('A', '1', 1, 6), d('A', '2', 2, 3), d('A', '3', 90, 50), d('B', '1', 1, 4), d('C', '1', 1, 99), d('D', '1', 1, 9, { code: 'Z' }), d('A', '1', 1, 1, { stage: 1 })]), L = R.callOrder(B, I, g, 10), s = R.recovery(L, I, g, 10);
+  assert.deepEqual(L.map(x => [x.id, x.target?.hours ?? null]).sort(), [['A', 4], ['B', 4], ['C', null], ['D', 2]]);
+  assert.deepEqual(s.map(x => [x.id, x.over, x.cases, x.longest, x.target.name]), [['A', 1, 2, 6, 'Pay'], ['B', 0, 1, 4, 'Pay']]); });
+test('two companies of a group may use the same number for different functions', () => {
+  const r = R.register({ 'b_01.01': [{ c0010: 'G' }], 'b_02.02': [{ c0010: 'C', c0020: 'S1', c0030: 'X1', c0050: 'F1' }], 'b_06.01': [{ c0010: 'F1', c0030: 'Payments', c0040: 'S1', c0050: 'eba_BT:x28', c0080: '2' }, { c0010: 'F1', c0030: 'Canteen', c0040: 'S2', c0050: 'eba_BT:x29', c0080: '72' }] });
+  assert.deepEqual([[...r.uses.get('X1').functions], r.uses.get('X1').target], [['Payments'], { hours: 2, name: 'Payments' }]); });
 test('the invented example loads completely', async () => {
   const x = await load('public/example.zip'); assert.deepEqual(x.bad, []); assert.equal(x.banks.length, 60); assert.ok(x.reports.length > x.inc.length);
   const G = R.groups(x.banks), g = G.find(y => y.name.startsWith('Northcloud Holding')); assert.ok(g.banks.size > 30); const a = R.alike(g, G); assert.equal(a.length, 1); const j = R.join([g, ...a]); assert.ok(j.banks.size > g.banks.size);
+  const at = Date.parse('2026-12-31T09:00:00Z'), s = R.recovery(R.callOrder(x.banks, x.inc, j, at), x.inc, j, at); console.log('example', s.length, 'compared', s.filter(y => y.over).length, 'over target');
   const r = R.replay(x.banks, x.inc, j, 10); console.log('example', r.rows.length, 'outages', r.hit, r.order, r.most, r.chance.toFixed(1), R.verdict(r)); });
 test('the verdict needs a clear lead, not one lucky call', () => {
   const r = o => ({ rows: [1], hit: 40, chance: 10, spread: 6, order: 22, only: 12, missed: 2, ...o }); assert.equal(R.verdict(r({})), 'both'); assert.equal(R.verdict(r({ only: 6, missed: 5 })), 'chance'); assert.equal(R.verdict(r({ order: 14 })), 'no'); assert.equal(R.verdict(r({ hit: 19 })), 'thin'); assert.equal(R.verdict({ rows: [] }), 'none'); assert.equal(R.verdict(r({ rows: [{ everyone: true }] })), 'everyone'); assert.equal(R.verdict(r({ order: 10, spread: 0 })), 'no');

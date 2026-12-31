@@ -2,7 +2,7 @@
 registers as plain-csv packages of the EBA, incident reports as JSON of the ESAs' schema. Nothing in them is real, and no result can be drawn from them."""
 import io, json, random, zipfile
 from datetime import datetime, timedelta
-R = random.Random(7); N = 60; T0 = (2026, 12, 31, 0, 0, 0)
+R = random.Random(7); Q = random.Random(11); N = 60; T0 = (2026, 12, 31, 0, 0, 0)
 lei = lambda kind, i: ('INVENTED' + kind)[:13].ljust(13, 'X') + '%05d' % i + '00'
 PROV = {'north': (lei('NORTH', 1), 'Northcloud Holding (invented)', lei('NORTH', 1)), 'north_eu': (lei('NORTH', 2), 'Northcloud Europe Ltd (invented)', lei('NORTH', 1)),
         'north_old': (lei('NORTH', 9), 'Northcloud Services SA (invented)', ''),              # the same group, but filed without its parent
@@ -21,6 +21,7 @@ files = []
 for b in banks:
     uses = [R.choices(['north', 'north_eu', 'north_old'], [2, 6, 1])[0]] if R.random() < .85 else []
     uses += [p for p, s in (('south', .5), ('desk', .9), ('pay', .6)) if R.random() < s]; b['uses'] = uses; b['critical'] = {}
+    rto = {'F1': Q.choice([1, 2, 2, 4, 4, 8, 0]), 'F2': Q.choice([2, 4, 4, 8, 12, 0]), 'F3': Q.choice([24, 48]), 'F4': 0}      # hours, 0 means that no target is set
     F = [('F1', 'Payments', True), ('F2', 'Online banking', True), ('F3', 'Reporting', False), ('F4', 'Office work', False)]
     c22, c52, c71 = [], [], []
     for k, p in enumerate(uses):
@@ -34,7 +35,7 @@ for b in banks:
            'b_02.02': (('c0010', 'c0020', 'c0030', 'c0040', 'c0050', 'c0060'), c22),
            'b_05.01': (('c0010', 'c0020', 'c0050', 'c0110', 'c0120'), [(c, 'eba_qCO:qx2000', n, par, 'eba_qCO:qx2000' if par else '') for c, n, par in pr]),
            'b_05.02': (('c0010', 'c0020', 'c0030', 'c0040', 'c0050', 'c0060', 'c0070'), c52),
-           'b_06.01': (('c0010', 'c0030', 'c0040', 'c0050'), [(a, n, b['id'], 'eba_BT:x28' if y else 'eba_BT:x29') for a, n, y in F]),
+           'b_06.01': (('c0010', 'c0030', 'c0040', 'c0050', 'c0080'), [(a, n, b['id'], 'eba_BT:x28' if y else 'eba_BT:x29', rto[a]) for a, n, y in F]),
            'b_07.01': (('c0010', 'c0020', 'c0030', 'c0040', 'c0050'), c71)}
     files.append(('registers/%s.zip' % root, pack([('%s/reports/%s.csv' % (root, k), table(*v)) for k, v in tab.items()])))
 def report(b, at, prov, n, stage='final_report'):
@@ -42,7 +43,9 @@ def report(b, at, prov, n, stage='final_report'):
     new = '%s;%s;LEI;invented' % (name, PROV[prov][0]) if prov and at >= datetime(2026, 9, 16) else (R.choice([name, name.split(' (')[0]]) if prov else '')
     d = dict(incidentSubmission=stage, reportCurrency='EUR', submittingEntity=dict(entityType='SUBMITTING_ENTITY', name=b['name'], code=b['id']), affectedEntity=[dict(entityType='AFFECTED_ENTITY', name=b['name'], affectedEntityType=['credit_institution'], LEI=b['id'])],
              incident=dict(financialEntityCode='INC-%03d' % n, detectionDateTime=t(at + timedelta(minutes=20)), classificationDateTime=t(at + timedelta(hours=3)), incidentDescription='Invented incident', originatesFromThirdPartyProvider=new))
-    if stage != 'initial_notification': d['incident']['incidentOccurrenceDateTime'] = t(at)
+    if stage != 'initial_notification':
+        d['incident']['incidentOccurrenceDateTime'] = t(at); m = round(60 * min(90, Q.lognormvariate(.6 + 1.3 * b['weak'], .8)))
+        d['impactAssessment'] = dict(serviceImpact=dict(serviceDowntime='%02d:%02d:%02d' % (m // 1440, m % 1440 // 60, m % 60))); d['informationDurationServiceDowntimeActualOrEstimate'] = Q.choice(['actual_figures', 'actual_figures', 'estimates'])
     return ('reports/%s_%03d_%s.json' % (b['id'], n, stage[:3]), json.dumps(d, indent=1))
 seq = {b['id']: 0 for b in banks}
 def add(b, at, prov):

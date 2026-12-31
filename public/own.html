@@ -16,7 +16,7 @@
 <header>
   <p class="back"><a href="./">The test on public data</a></p>
   <h1>Use it on your own registers</h1>
-  <p class="lede">Add the registers of information of your banks and their major incident reports, in the files you receive under DORA. You get a call list for an outage. You also see whether this order would have helped in past outages.</p>
+  <p class="lede">Add the registers of information of your banks and their major incident reports, in the files you receive under DORA. You get a call list for an outage. You also see which banks took longer than their own recovery target in past incidents, and whether the order would have helped.</p>
 </header>
 <section class="desk" aria-label="Your files">
   <div class="drop" id="drop">
@@ -46,6 +46,14 @@
   </div>
 </section>
 <section class="part">
+  <h2>Who took longer than its own target?</h2>
+  <div class="say">
+    <p id="slow"></p>
+    <p>The register says how many hours a critical function may be down. The incident report says how long the service was down. This list compares the downtime with the shortest target of a critical function that depends on the provider. The report names the affected service only in words, and downtime also counts a service that was partly available. So a bank on this list is a question and not a finding.</p>
+  </div>
+  <div class="scroll" id="slow-sheet"><table class="data words" aria-labelledby="slow-title"><caption id="slow-title"></caption><thead><tr><th scope="col">Bank</th><th scope="col">Own target</th><th scope="col">Longest downtime</th><th scope="col">Incidents over target</th></tr></thead><tbody id="slow-rows"></tbody></table></div>
+</section>
+<section class="part">
   <h2>Would this order have helped before?</h2>
   <div class="say">
     <p id="verdict"></p>
@@ -58,9 +66,9 @@
 <section class="part">
   <h2>What the page reads</h2>
   <div class="say">
-    <p><b>Registers.</b> The provider codes come from the supply chain in B_05.02 and the contracts in B_02.02. Codes are grouped by the ultimate parent in B_05.01. If banks file different parents for one code, the most frequent one is used. In a register for a whole group, the subsidiaries’ incidents count for the group. DNB reported in November 2026 that <a href="https://www.dnb.nl/nieuws-voor-de-sector/toezicht-2026/q4/dnb-ziet-ruimte-voor-verdere-verbetering-van-dora-informatieregisters" hreflang="nl">providers appear under different names and codes</a> (in Dutch), so the page also shows providers with a similar name and lets you add them. Critical functions come from B_06.01, and how hard a provider is to replace from B_07.01.</p>
-    <p><b>Incident reports.</b> The provider comes from field 2.8. Since September 2026 the European authorities <a href="https://www.eba.europa.eu/sites/default/files/2026-09/3039fc09-0b6e-4468-99bb-e27ae88bcf85/DORA%20IR%20-%20Operational%20Instructions_for%20publication%20%281%29.pdf">recommend a fixed format</a> with name and code. Older reports with free text are matched by name. Legal form, accents and brackets do not matter, and an abbreviation such as ABC fits a provider with three words. Everything else has to be the same, and the page lists the names that fit nothing. Initial, intermediate and final report of one incident count once, and the latest stage decides which provider is named. Incidents that a bank took back as not major are left out.</p>
-    <p><b>Order.</b> First the number of earlier incidents a bank blamed on this provider, then the number of all its earlier reports, then the name. How critical the function is does not change the order, because I could not test that. You can filter by it.</p>
+    <p><b>Registers.</b> The provider codes come from the supply chain in B_05.02 and the contracts in B_02.02. Codes are grouped by the ultimate parent in B_05.01. If banks file different parents for one code, the most frequent one is used. In a register for a whole group, the subsidiaries’ incidents count for the group. DNB reported in November 2026 that <a href="https://www.dnb.nl/nieuws-voor-de-sector/toezicht-2026/q4/dnb-ziet-ruimte-voor-verdere-verbetering-van-dora-informatieregisters" hreflang="nl">providers appear under different names and codes</a> (in Dutch), so the page also shows providers with a similar name and lets you add them. Critical functions and their recovery targets come from B_06.01, where 0 means that no target is set, and how hard a provider is to replace from B_07.01.</p>
+    <p><b>Incident reports.</b> The provider comes from field 2.8. Since September 2026 the European authorities <a href="https://www.eba.europa.eu/sites/default/files/2026-09/3039fc09-0b6e-4468-99bb-e27ae88bcf85/DORA%20IR%20-%20Operational%20Instructions_for%20publication%20%281%29.pdf">recommend a fixed format</a> with name and code. Older reports with free text are matched by name. Legal form, accents and brackets do not matter, and an abbreviation such as ABC fits a provider with three words. Everything else has to be the same, and the page lists the names that fit nothing. Initial, intermediate and final report of one incident count once, and the latest stage decides which provider is named. Incidents that a bank took back as not major are left out. The downtime comes from field 3.16 of the latest report that has one.</p>
+    <p><b>Order.</b> First the number of earlier incidents a bank blamed on this provider, then the number of all its earlier reports, then the name. How critical the function is does not change the order, and neither does a missed target, because I could not test that. You can filter by critical functions.</p>
     <p><b>Checked with.</b> The <a href="https://www.eba.europa.eu/activities/direct-supervision-and-oversight/digital-operational-resilience-act/preparation-dora-application">sample register of the EBA</a>, the <a href="https://www.bafin.de/DE/unternehmen-maerkte/mvp-portal/MVP_Fachverfahren_Digital_Operational_Resilience_Act_DORA/MVP_Fachverfahren_Digital_Operational_Resilience_Act_DORA.html" hreflang="de">sample report of BaFin</a> and invented files. No real register has been tested, because they are not public.</p>
   </div>
 </section>

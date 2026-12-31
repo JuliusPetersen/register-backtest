@@ -112,7 +112,7 @@ The plan is in [PLAN_FINANCE.md](PLAN_FINANCE.md). It was committed before any i
 
 **Reading decisions.** All 138 notices that opened during an outage were listed and the unclear ones read in full. Ten decisions are in `data/finance_corrections.json`, each with its reason. They were committed before the count.
 
-**Weak hits, checked after the count.** Two of the six hits in the first quarter, MoonPay and Solidgate on 20 October 2026, say that Revolut was down because of Google Cloud. They pass on the trouble of another company. A third, MoonPay on 8 May 2026, blames an upstream service provider without a name for late deliveries of some crypto-assets. The rule in the plan counts all three, so the result stays. The same bootstrap without them gives this.
+**Weak hits, checked after the count.** Two of the six hits in the first quarter, MoonPay and Solidgate on 20 October 2026, say that Revolut was down because of Google Cloud. They report the trouble of another company. A third, MoonPay on 8 May 2026, blames an upstream service provider without a name for late deliveries of some crypto-assets. The rule in the plan counts all three, so the result stays. The same bootstrap without them gives this.
 
 | Hits counted | In the first quarter | 95% interval | Mark of 25% |
 |---|---|---|---|

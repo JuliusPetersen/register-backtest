@@ -2,7 +2,7 @@ import * as R from './register.js';
 const $ = id => document.getElementById(id), many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
 const el = (tag, t, cls) => { const e = document.createElement(tag); if (t != null) e.textContent = t; if (cls) e.className = cls; return e; };
 const date = at => new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }), HARD = ['easy to replace', 'can be replaced with some effort', 'very hard to replace', 'cannot be replaced'];
-let banks = new Map(), reports = [], bad = [], all = [], inc = [], list = [], invented = false;
+let banks = new Map(), reports = [], bad = [], all = [], inc = [], list = [], slow = [], invented = false;
 
 async function add(files, example = false) {
   if (!files.length) return;
@@ -20,7 +20,8 @@ function provider() {
   const near = R.alike(all[$('provider').value], all);
   $('alike').replaceChildren(...near.map(g => { const p = el('p', null, 'tick'), c = el('input'), l = el('label', `Also count ${g.name}. ${many(g.banks.size, 'bank files', 'banks file')} it under another parent.`); c.type = 'checkbox'; c.id = 'also-' + all.indexOf(g); c.value = all.indexOf(g); l.htmlFor = c.id; c.addEventListener('change', show); p.append(c, l); return p; })); show();
 }
-function depends(b) { return [b.functions.length ? b.functions.join(', ') : 'No critical function', b.rank > 1 && 'through a subcontractor', b.hard != null && HARD[b.hard]].filter(Boolean).join(', '); }
+const span = h => h < 1 ? many(Math.round(h * 60), 'minute') : h < 48 ? many(Math.round(h * 10) / 10, 'hour') : many(Math.round(h / 2.4) / 10, 'day');
+function depends(b) { return [b.functions.length ? b.functions.join(', ') : 'No critical function', b.target && `should be back within ${span(b.target.hours)}`, b.rank > 1 && 'through a subcontractor', b.hard != null && HARD[b.hard]].filter(Boolean).join(', '); }
 function show() {
   const g = R.join([all[$('provider').value], ...[...$('alike').querySelectorAll(':checked')].map(c => all[c.value])]), at = Date.parse($('at').value + 'Z'), n = Math.max(1, Math.min(500, Math.round(+$('n').value) || 20)), critical = $('critical').checked, B = [...banks.values()];
   if (!Number.isFinite(at)) { $('answer').textContent = 'Set the start of the outage.'; return; }
@@ -28,6 +29,10 @@ function show() {
   $('answer').textContent = `${many(list.length, 'bank depends', 'banks depend')} on ${g.name}${sub ? `, ${sub} of them only through a subcontractor` : ''}. ${known || 'None'} had an incident with it before.`;
   $('list-title').textContent = list.length > n ? `The first ${n} calls` : 'All calls';
   $('rows').replaceChildren(...list.slice(0, n).map((b, i) => { const tr = el('tr'); tr.append(el('td', i + 1), el('td', b.name), el('td', `${b.past ? many(b.past, 'past incident') : 'No past incident'} with this provider, ${many(b.all, 'report')} in all`), el('td', depends(b))); return tr; }));
+  slow = R.recovery(list, inc, g, at); const over = slow.filter(x => x.over);
+  $('slow').textContent = slow.length ? `${over.length || 'None'} of ${many(slow.length, 'bank')} ${over.length === 1 ? 'was' : 'were'} down longer than ${over.length === 1 ? 'its' : 'their'} own target at least once when this provider failed. Only banks with a target in the register and a downtime in a past report can be compared.` : 'No bank on this list has both a recovery target in its register and a downtime in a past report.';
+  $('slow-title').textContent = over.length > 10 ? `The first 10 of ${over.length}` : 'Longer than the target'; $('slow-sheet').hidden = !over.length;
+  $('slow-rows').replaceChildren(...over.slice(0, 10).map(x => { const tr = el('tr'); tr.append(el('td', x.name), el('td', `${x.target.name}, ${span(x.target.hours)}`), el('td', `${span(x.longest)}${x.estimate ? ' (estimate)' : ''}, ${date(x.when)}`), el('td', `${x.over} of ${x.cases}`)); return tr; }));
   const r = R.replay(B, inc, g, n, critical), v = R.verdict(r), lost = R.unmatched(inc, all), byName = inc.filter(x => R.points(x, g) === 'name').length;
   $('verdict').textContent = { none: 'These files cannot answer that. It takes at least two past outages in which three or more banks blamed this provider.', thin: `Too few cases to decide. Only ${r.hit} reports can be replayed, and it takes at least 20.`,
     everyone: `The order does not matter with ${n} calls, because that is enough to call every bank on the list. Set a smaller number to compare.`,
@@ -43,7 +48,7 @@ function show() {
 }
 function save() {
   const q = v => { v = String(v).replace(/[\r\n\t]+/g, ' ').trim(); return `"${(/^[=+\-@]/.test(v) ? "'" : '') + v.replace(/"/g, '""')}"`; };   // no formulas and no new rows from file contents
-  const rows = [['call', 'lei', 'bank', 'past_incidents_with_provider', 'earlier_reports', 'critical_functions', 'rank_in_supply_chain', 'substitutability'], ...list.map((b, i) => [i + 1, b.id, b.name, b.past, b.all, b.functions.join('; '), b.rank, b.hard == null ? '' : HARD[b.hard]])];
+  const rows = [['call', 'lei', 'bank', 'past_incidents_with_provider', 'earlier_reports', 'critical_functions', 'rank_in_supply_chain', 'substitutability', 'recovery_target_hours', 'longest_past_downtime_hours', 'incidents_with_downtime', 'incidents_over_target'], ...list.map((b, i) => { const s = slow.find(x => x.id === b.id); return [i + 1, b.id, b.name, b.past, b.all, b.functions.join('; '), b.rank, b.hard == null ? '' : HARD[b.hard], b.target?.hours ?? '', s ? Math.round(s.longest * 100) / 100 : '', s?.cases ?? '', s?.over ?? '']; })];
   const a = el('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = 'call-list.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 const bytes = async f => [f.name, new Uint8Array(await f.arrayBuffer())];
