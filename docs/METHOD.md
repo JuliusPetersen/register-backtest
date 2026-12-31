@@ -23,7 +23,7 @@
 ## Known limits, stated in advance
 - A silent status page does not mean nothing happened. Hit rates are a lower bound.
 - The lists were read in December 2026, most outages are older. A check with archived lists follows where copies exist.
-- The suppliers are companies with public pages, almost all software firms, not the suppliers of any bank. No bank is examined.
+- The suppliers are companies with public pages, almost all software firms, not the suppliers of any bank. No bank is examined in the first test. The second test, added on 31 December, has at least eleven.
 - Subcontractor lists cover personal data. A cloud that never touches personal data may be missing.
 
 ## Change made on 30 December 2026 after a first look at 127 suppliers
@@ -75,7 +75,7 @@ Reading the lists of the companies hit in London showed that rule 2 missed city 
 
 A reviewer who had not built this recomputed the numbers and read the rules. These points changed.
 
-- **A bank in the sample.** One company in the index, Banking Circle, has a bank licence. No bank should be part of this test, so it is left out.
+- **A bank in the sample.** One company in the index, Banking Circle, has a bank licence. No bank should be part of the first test, so it is left out.
 - **Forward test.** The text above says that the lists existed before the last six outages. That was wrong for some entries. The index notes when it first saw an entry, and up to 182 entries per outage were added later. The forward test now counts only entries that were on file on the day of the outage. The final order was chosen after these outages had been seen, so this is not an independent test.
 - **What silence means.** About 7% of the entries did open an incident during an outage but did not blame the provider. The text no longer says that they reported nothing.
 - **Hits, not companies.** A hit is one company in one outage. One company can be hit several times.

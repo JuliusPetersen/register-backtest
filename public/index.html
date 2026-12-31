@@ -19,7 +19,7 @@
 <header>
   <h1>A cloud provider fails. Whom do you call first?</h1>
   <p class="lede">Banks in the EU keep a register of their IT providers. When one fails, a supervisor can look up who uses it, and that is often far too many. These registers are not public, so I tested the idea on the provider lists that <span data-n="suppliers">763</span> software companies publish. In <span data-n="outages">18</span> real outages, <span data-n="silent_pct">97</span>% of the entries on such a list never blamed the provider for a problem. From A to Z, 50 calls per outage find <span data-n="az50">27</span> of <span data-n="hit">222</span> hits. Sorted by past incidents and activity, they find <span data-n="order50">82</span>.</p>
-  <p class="more">Banks have up to 24 hours to report a major incident, and longer if they only see later that it is one. The list is for the hours before that. I repeated the test on <a href="#finance">61 licensed financial companies</a>, looked at <a href="#london">the outage that stopped Revolut’s customers from paying</a>, and built <a href="own.html">a page that reads registers in the official DORA format</a>.</p>
+  <p class="more">Banks must report within four hours of classifying an incident as major, and normally within 24 hours of noticing it. The list is for the time before that. I also looked at <a href="#london">the outage in which many Revolut customers could not pay</a>, repeated the test on <a href="#finance">61 licensed financial companies</a>, where the order is not proven, and built <a href="own.html">a page that reads registers in the official DORA format</a>.</p>
 </header>
 
 <section class="desk" aria-label="Try it on a real outage">
@@ -51,10 +51,11 @@
 </section>
 
 <section class="part" id="london">
-  <h2>When Google failed in London, software companies named it before the authorities knew</h2>
+  <h2>The outage in London shows what a register leaves out</h2>
   <div class="say">
-    <p>On 20 October 2026 Google Cloud failed in London. The Bank of England and the FCA <a href="https://committees.parliament.uk/publications/55702/documents/309620/default">wrote to Parliament</a> that they became aware of it at 09:09, first through affected firms and not through Google. By then at least five software companies had named Google on their public status pages.</p>
+    <p>On 20 October 2026 Google Cloud failed in London. The Bank of England and the FCA later <a href="https://committees.parliament.uk/publications/55702/documents/309620/default">wrote to Parliament</a> that they became aware of it at 09:09, first through affected firms and not through Google. By then at least five software companies had named Google on their public status pages.</p>
     <p>It was not only a British matter. Revolut runs in that region, and <a href="https://www.revolut.com/blog/post/20octoutagetechnicaloverview">as it wrote later</a>, many of its customers could not pay, withdraw cash or open the app for hours. Customers <a href="https://www.irishtimes.com/business/2026/10/20/revolut-services-hit-by-outage-including-in-ireland/">in Ireland</a> had the same problems. The bank they use belongs to a group that the ECB <a href="https://www.bankingsupervision.europa.eu/framework/supervised-banks/html/index.en.html">supervises directly</a>.</p>
+    <p>Only one of three data centres had lost power. Revolut writes that its backup systems should have taken over and did not. A register shows who uses Google. It does not show whose backup works. An earlier incident with the same provider is one of the few signs of that which a supervisor already has on file.</p>
     <ol class="times">
       <li><b>07:00</b><span>The outage begins, as Google <a href="https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj">wrote later</a>.</span></li>
       <li class="on"><b>07:51</b><span>Elastic <a href="https://status.elastic.co/incidents/fqp6s6mdd9pt">names Google’s London region</a>.</span></li>
@@ -72,7 +73,7 @@
 <section class="part">
   <h2>How a supervisor could test this on banks</h2>
   <div class="say">
-    <p>In its priorities for 2027 to 2029, ECB Banking Supervision plans <a href="https://www.bankingsupervision.europa.eu/framework/supervisory-policy/html/ssm.supervisory_priorities202611.en.html">a targeted review</a> of how much banks depend on cloud providers. A large bank has its own supervision team, which can call it. A sorted list would help whoever looks across many banks, such as a team for IT risk or a national authority with hundreds of small ones. That they can only make a few dozen calls in the first hours is my assumption.</p>
+    <p>In its priorities for 2027 to 2029, ECB Banking Supervision plans <a href="https://www.bankingsupervision.europa.eu/framework/supervisory-policy/html/ssm.supervisory_priorities202611.en.html">a targeted review</a> of how banks depend on cloud providers and whether they can recover when one fails. A bank’s own supervision team can call it without a list. A sorted list would help whoever looks across many banks, such as a team for IT risk across the <a href="https://www.bankingsupervision.europa.eu/framework/supervised-banks/html/index.en.html">112 banks</a> that the ECB supervises directly, or a national authority with hundreds of small ones. That they can only make a few dozen calls in the first hours is my assumption.</p>
     <p>I built <a href="own.html">a page that runs the same test on real registers</a>. It reads the two files that supervisors already receive under the EU rules on digital resilience (DORA). Everything stays on the computer. You can try it with 60 invented banks.</p>
     <ol class="steps">
       <li>It takes the provider that caused each past incident from <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/302/oj/eng">field 2.8</a> of the report.</li>

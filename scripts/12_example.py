@@ -20,11 +20,11 @@ banks = [dict(id=lei('BANK', i + 1), name='Bank %02d (invented)' % (i + 1), weak
 files = []
 for b in banks:
     uses = [R.choices(['north', 'north_eu', 'north_old'], [2, 6, 1])[0]] if R.random() < .85 else []
-    uses += [p for p, s in (('south', .5), ('desk', .9), ('pay', .6)) if R.random() < s]; b['uses'] = uses
+    uses += [p for p, s in (('south', .5), ('desk', .9), ('pay', .6)) if R.random() < s]; b['uses'] = uses; b['critical'] = {}
     F = [('F1', 'Payments', True), ('F2', 'Online banking', True), ('F3', 'Reporting', False), ('F4', 'Office work', False)]
     c22, c52, c71 = [], [], []
     for k, p in enumerate(uses):
-        con = 'C-%d' % (k + 1); f = R.choice(F[:3]) if p != 'desk' else F[3]; code = PROV[p][0]; sub = p.startswith('north') and R.random() < .35; direct = PROV['pay'][0] if sub else code
+        con = 'C-%d' % (k + 1); f = R.choices(F[:3], [2, 2, 1])[0] if p != 'desk' else F[3]; b['critical'][p] = f[2]; code = PROV[p][0]; sub = p.startswith('north') and R.random() < .35; direct = PROV['pay'][0] if sub else code
         c22.append((con, b['id'], direct, 'eba_qCO:qx2000', f[0], 'eba_TA:S17')); c52.append((con, 'eba_TA:S17', direct, 'eba_qCO:qx2000', 1, '', ''))
         if sub: c52.append((con, 'eba_TA:S17', code, 'eba_qCO:qx2000', 2, direct, 'eba_qCO:qx2000'))
         if f[2]: c71.append((con, code, 'eba_qCO:qx2000', 'eba_TA:S17', R.choice(HARD)))
@@ -49,7 +49,7 @@ def add(b, at, prov):
     seq[b['id']] += 1; files.append(report(b, at, prov, seq[b['id']], 'initial_notification')); files.append(report(b, at, prov, seq[b['id']]))
 for start, p, share in ((datetime(2025, 3, 4, 7), 'north', .45), (datetime(2025, 6, 11, 13), 'south', .4), (datetime(2025, 8, 19, 9), 'north', .5), (datetime(2025, 11, 25, 6), 'north', .35), (datetime(2026, 2, 17, 15), 'south', .4), (datetime(2026, 4, 9, 10), 'north', .5), (datetime(2026, 7, 2, 8), 'north', .3), (datetime(2026, 10, 14, 11), 'north', .45)):
     for b in banks:
-        q = [u for u in b['uses'] if u.startswith(p)]
+        q = [u for u in b['uses'] if u.startswith(p) and b['critical'][u]]     # a major incident hits a critical or important function
         if q and R.random() < share * (.15 + 1.6 * b['weak']): add(b, start + timedelta(minutes=R.randint(5, 300)), q[0])
 for b in banks:                                      # incidents of their own
     for _ in range(int(b['talk'] * 4)): add(b, datetime(2025, 2, 1) + timedelta(hours=R.randint(0, 16000)), None)
