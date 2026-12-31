@@ -5,7 +5,7 @@
  "cloudflare@2025-08-21T19:04": "real, links between Cloudflare and one AWS region, left out of the 22 outages",
  "cloudflare@2025-12-05T08:59": "real, 25 minutes, left out of the 22 outages",
  "microsoft@2026-01-22T20:41": "real, Microsoft 365",
- "aws@2026-01-28T17:12": "real, one of the 22 outages, two minutes before the first notice of AWS",
+ "aws@2026-01-28T17:12": "real, one of the 22 outages, two minutes before the first notice of AWS. One of the three notices was about a fault of the company itself",
  "aws@2026-02-10T21:47": "real, CloudFront, left out of the 22 outages",
  "microsoft@2026-02-25T10:48": "real, mail to private Microsoft addresses was refused",
  "aws@2026-07-16T08:35": "real, CloudFront, first notice of AWS at 08:44. One of the three notices was about something else",

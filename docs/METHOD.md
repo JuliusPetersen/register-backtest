@@ -118,6 +118,7 @@ The plan is in [PLAN_FINANCE.md](PLAN_FINANCE.md). It was committed before any i
 |---|---|---|---|
 | All nine | 6 of 9 | 33% to 100% | met |
 | Without the two about Revolut | 4 of 7 | 20% to 100% | missed |
+| Without the one that names nobody | 5 of 8 | 29% to 100% | met |
 | Without all three | 3 of 6 | 0% to 100% | missed |
 
 **When it was done.** Plan, list of companies, corrections and count were all committed on 31 December 2026, within a short time and in this order. Claude Code read the notices.
@@ -136,8 +137,12 @@ The plan is in [PLAN_ALARM.md](PLAN_ALARM.md). It was committed before the count
 | 3 | 12 of 22 | 15, all read |
 | 5 | 6 of 22 | 10, not read separately |
 
-**Against the provider.** In three Google outages the alarm came 29, 31 and 67 minutes before Google's first public notice. For Cloudflare on 18 November 2025 it came 3 minutes after, for AWS on 1 March and 8 May 2026 57 and 2 minutes after. AWS outages are dated by the first notice of AWS, so an alarm before that notice counts as one of the 15 others. This happened once, on 28 January 2026, by two minutes.
+**Against the provider.** In three Google outages the alarm came 29, 31 and 67 minutes before Google's first public notice, and on 29 October 2025 10 minutes before the first notice of Microsoft. For Cloudflare on 18 November 2025 it came 3 minutes after, for AWS on 1 March and 8 May 2026 57 and 2 minutes after. AWS outages are dated by the first notice of AWS, so an alarm before that notice counts as one of the 15 others. This happened once, on 28 January 2026, by two minutes.
 
 **Added after the plan.** The search for a provider's name also finds other products of the same company, such as Microsoft 365, Google Play and Google Pay. These alarms are real, but they are not cloud outages. Pages that belong to a provider's own products were not removed. Reading "24 quiet hours" as 24 hours after the alarm gives the same 27 alarms.
 
-**London.** `scripts/14_london.py` reads when each notice was stored. Six companies had named Google before 09:09 British time, the time the authorities give. Google's own first notice was stored at 09:35.
+**Edited texts, checked after the count.** 246 of the 1,902 texts were edited more than five minutes after they were posted, and the first wording is not kept. Dated at the last edit instead, the alarm rings in 11 of the 22 outages. It still comes 67 minutes before Google in London, 31 minutes before Google in June 2025 and 10 minutes before Microsoft. In the Google outage of 1 September 2026 it then comes 4 minutes after Google.
+
+**What the count misses.** `scripts/02_status.py` keeps the first 400 characters of each message. A notice that names the provider only after that is not counted.
+
+**London.** `scripts/14_london.py` reads when each notice was stored. At least five companies had named Google before 09:09 British time, the time the authorities give. A sixth, StatusCake, posted at 09:08 but edited its text at 09:52, so the first wording is unknown. Google's own first notice was stored at 09:35.

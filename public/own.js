@@ -1,24 +1,14 @@
 import * as R from './register.js';
-const $ = id => document.getElementById(id), text = b => new TextDecoder().decode(b), many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const $ = id => document.getElementById(id), many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
 const el = (tag, t, cls) => { const e = document.createElement(tag); if (t != null) e.textContent = t; if (cls) e.className = cls; return e; };
 const date = at => new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }), HARD = ['easy to replace', 'can be replaced with some effort', 'very hard to replace', 'cannot be replaced'];
 let banks = new Map(), reports = [], bad = [], all = [], inc = [], list = [], invented = false;
 
-async function take(name, bytes) {
-  try {
-    if (/\.zip$/i.test(name)) {
-      const files = await R.unzip(bytes), tables = {};
-      for (const f of files) { const t = f.name.match(/b_\d\d\.\d\d(?=\.csv$)/i); if (t) tables[t[0].toLowerCase()] = R.csv(text(f.bytes)); }
-      if (Object.keys(tables).length) { const b = R.register(tables); banks.set(b.id, b); }
-      for (const f of files) if (/\.zip$/i.test(f.name) || (/\.json$/i.test(f.name) && !/(^|\/)report(Package)?\.json$/i.test(f.name))) await take(f.name, f.bytes);
-    } else reports.push(...R.report(JSON.parse(text(bytes))));
-  } catch (e) { bad.push([name.split('/').at(-1), e instanceof SyntaxError ? 'This is not valid JSON.' : e.message]); }
-}
 async function add(files, example = false) {
   if (!files.length) return;
   if (example || invented) { banks.clear(); reports = []; } bad = []; invented = example; $('read').textContent = 'Reading the files.';
-  for (const [name, bytes] of files) await take(name, bytes);
-  all = R.groups([...banks.values()]); inc = R.incidents(reports);
+  for (const [name, bytes] of files) { const x = await R.read(name, bytes); for (const b of x.banks) banks.set(b.id, b); reports.push(...x.reports); bad.push(...x.bad); }
+  all = R.groups([...banks.values()]); inc = R.incidents(reports, [...banks.values()]);
   $('read').textContent = `${many(banks.size, 'register')} and ${many(inc.length, 'incident')} read.${invented ? ' All of it is invented, so the results mean nothing.' : ''}`;
   $('bad').hidden = !bad.length; $('bad-title').textContent = `${many(bad.length, 'file')} could not be read`; $('bad-list').replaceChildren(...bad.map(([n, why]) => el('li', `${n}. ${why}`)));
   $('work').hidden = !all.length; if (!all.length) return;
@@ -38,18 +28,21 @@ function show() {
   $('answer').textContent = `${many(list.length, 'bank depends', 'banks depend')} on ${g.name}${sub ? `, ${sub} of them only through a subcontractor` : ''}. ${known || 'None'} had an incident with it before.`;
   $('list-title').textContent = list.length > n ? `The first ${n} calls` : 'All calls';
   $('rows').replaceChildren(...list.slice(0, n).map((b, i) => { const tr = el('tr'); tr.append(el('td', i + 1), el('td', b.name), el('td', `${b.past ? many(b.past, 'past incident') : 'No past incident'} with this provider, ${many(b.all, 'report')} in all`), el('td', depends(b))); return tr; }));
-  const r = R.replay(B, inc, g, n, critical), v = R.verdict(r), byName = inc.filter(x => R.points(x, g) === 'name').length;
+  const r = R.replay(B, inc, g, n, critical), v = R.verdict(r), lost = R.unmatched(inc, all), byName = inc.filter(x => R.points(x, g) === 'name').length;
   $('verdict').textContent = { none: 'These files cannot answer that. It takes at least two past outages in which three or more banks blamed this provider.', thin: `Too few cases to decide. Only ${r.hit} reports can be replayed, and it takes at least 20.`,
+    everyone: `The order does not matter with ${n} calls, because that is enough to call every bank on the list. Set a smaller number to compare.`,
     no: `No. With ${n} calls per outage, this order reaches ${r.order} of ${r.hit} banks that later reported. Without an order it would be about ${Math.round(r.chance)}. That can be luck.`,
     chance: `Partly. With ${n} calls per outage, this order reaches ${r.order} of ${r.hit} banks that later reported, against about ${Math.round(r.chance)} without an order. Calling the banks with the most reports first reaches ${r.most}, so the past incidents with this provider do not clearly add anything.`,
-    both: `Yes, on these files. With ${n} calls per outage, this order reaches ${r.order} of ${r.hit} banks that later reported, against about ${Math.round(r.chance)} without an order and ${r.most} when the banks with the most reports come first.` }[v];
-  $('how').textContent = r.rows.length ? `Each outage is sorted only with reports that were due before it began. The registers are the ones you loaded, not those of that day. An outage is a day on which three or more banks blamed this provider. The first one is left out, because nothing was known before it.${byName ? ` ${many(byName, 'incident names', 'incidents name')} the provider without a code and ${byName === 1 ? 'was' : 'were'} matched by name.` : ''}${r.outside ? ` ${many(r.outside, 'report')} came from banks without this provider on the list.` : ''}` : '';
+    both: `Yes, on these files. With ${n} calls per outage, this order reaches ${r.order} of ${r.hit} banks that later reported, against about ${Math.round(r.chance)} without an order and ${r.most} when the banks with the most reports come first. This check is rough, because the same banks can be hit again and again.` }[v];
+  $('how').textContent = r.rows.length ? `Each outage is sorted only with reports that were due before it began. The registers are the ones you loaded, not those of that day. An outage is a day in which three or more banks blamed this provider. The first one is left out, because nothing was known before it.${byName ? ` ${many(byName, 'incident names', 'incidents name')} the provider without a code and ${byName === 1 ? 'was' : 'were'} matched by name.` : ''}${r.outside ? ` ${many(r.outside, 'report')} came from banks without this provider on the list.` : ''}` : '';
+  const L = [...lost].sort((a, b) => b[1] - a[1]), sum = L.reduce((s, x) => s + x[1], 0); $('lost').hidden = !sum;
+  $('lost').textContent = `${many(sum, 'incident names', 'incidents name')} a provider that fits none in these registers, so ${sum === 1 ? 'it is' : 'they are'} not counted for any. ${L.length > 5 ? 'The most frequent are' : 'Named'} ${L.slice(0, 5).map(x => x[0]).join(', ')}.`;
   const cells = x => [x.list ?? '', x.hit, x.chance.toFixed(1), x.most, x.order];
   $('replay').closest('.scroll').hidden = !r.rows.length;
   $('replay').replaceChildren(...[...r.rows.map(x => [date(x.start), ...cells(x)]), ['All together', ...cells(r)]].map(c => { const tr = el('tr'), th = el('th', c[0]); th.scope = 'row'; tr.append(th, ...c.slice(1).map(v => el('td', v))); return tr; }));
 }
 function save() {
-  const q = v => { v = String(v); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };   // no formulas from file contents
+  const q = v => { v = String(v).replace(/[\r\n\t]+/g, ' ').trim(); return `"${(/^[=+\-@]/.test(v) ? "'" : '') + v.replace(/"/g, '""')}"`; };   // no formulas and no new rows from file contents
   const rows = [['call', 'lei', 'bank', 'past_incidents_with_provider', 'earlier_reports', 'critical_functions', 'rank_in_supply_chain', 'substitutability'], ...list.map((b, i) => [i + 1, b.id, b.name, b.past, b.all, b.functions.join('; '), b.rank, b.hard == null ? '' : HARD[b.hard]])];
   const a = el('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = 'call-list.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }

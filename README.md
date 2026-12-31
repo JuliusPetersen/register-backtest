@@ -6,7 +6,7 @@ A supplier register shows who uses which cloud. When that cloud fails, does the 
 
 **Second test.** I fixed the plan first, then sorted 61 licensed financial companies the same way. 6 of 9 hits sit in the first quarter of the order, where chance would put about two. It passed the mark only just. Two of the six pass on the trouble of Revolut, and without them the order misses the mark. It also cannot be told apart from sorting by the number of notices.
 
-**London.** The Bank of England and the FCA learned of the Google outage on 20 October 2026 at 09:09. By then six software companies had named Google on public status pages, the first at 07:51. Customers of Revolut could not pay for hours, also in Ireland, and the ECB supervises Revolut's European group directly. A simple alarm rule, fixed before it was applied to 19 months, rang in 12 of 22 outages and 15 more times, 14 of them for real trouble.
+**London.** The Bank of England and the FCA learned of the Google outage on 20 October 2026 at 09:09. By then at least five software companies had named Google on public status pages, the first at 07:51. Customers of Revolut could not pay for hours, also in Ireland, and the ECB supervises Revolut's European group directly. A simple alarm rule, fixed before it was applied to 19 months, rang in 12 of 22 outages and 15 more times, 14 of them for real trouble.
 
 **For real registers.** `public/own.html` reads registers of information and major incident reports in the official DORA formats, builds the call list and tests the order on past outages. Nothing leaves the computer.
 

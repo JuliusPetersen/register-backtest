@@ -26,7 +26,7 @@ def fetch():
         d = d.get('incident', d); U = sorted(d.get('incident_updates') or [], key=lambda u: u['created_at']); at = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00')).astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M')
         u = next((u for u in U if re.search(NAMES[x['provider']], u.get('body') or '', re.I)), None)
         if not u and re.search(NAMES[x['provider']], x['title'], re.I) and U: u = U[0]
-        if u: out.append(dict(x, at=at(u['created_at']), text=re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', u.get('body') or '')).strip()[:400]))
+        if u: out.append(dict(x, at=at(u['created_at']), edited=at(u.get('updated_at') or u['created_at']), text=re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', u.get('body') or '')).strip()[:400]))
     json.dump(out, open(FILE, 'w')); print(len(out), 'dated,', bad, 'pages not readable')
 def alarms(L, k, minutes=60, quiet=24):
     """L: notices of one provider. An alarm is the time at which the k-th different company names it within the given minutes."""
@@ -40,7 +40,7 @@ def alarms(L, k, minutes=60, quiet=24):
         if len(near) >= k: out.append(dict(at=x['at'], who=list(near.values()))); last = t
     return out
 # When the provider itself first posted. Google: list of updates on status.cloud.google.com. Cloudflare: its status page. AWS: first entry in its public event record, which is also the start in data/outages.json.
-POSTED = {'gcp-2025-06-12': '2025-06-12T18:46', 'gcp-2026-08-20': '2026-08-20T16:44', 'gcp-2026-09-01': '2026-09-01T16:03', 'gcp-2026-10-20': '2026-10-20T08:35', 'cloudflare-2025-11-18': '2025-11-18T11:48', 'aws-2026-03-01': '2026-03-01T12:51', 'aws-2026-05-08': '2026-05-08T00:25'}
+POSTED = {'gcp-2025-06-12': '2025-06-12T18:46', 'gcp-2026-08-20': '2026-08-20T16:44', 'gcp-2026-09-01': '2026-09-01T16:03', 'gcp-2026-10-20': '2026-10-20T08:35', 'cloudflare-2025-11-18': '2025-11-18T11:48', 'aws-2026-03-01': '2026-03-01T12:51', 'aws-2026-05-08': '2026-05-08T00:25', 'azure-2025-10-29': '2025-10-29T16:18'}
 def count():
     A = [x for x in json.load(open(FILE)) if T(x['at']) < END]; by = defaultdict(list)
     for x in A: by[x['provider']].append(x)
@@ -54,5 +54,12 @@ def count():
                 else: other.append(dict(provider=p, at=a['at'], who=[w['slug'] for w in a['who']], checked=read.get(p + '@' + a['at']), said=[w['title'] + ' | ' + w['text'][:230] for w in a['who']], url=[w['url'] for w in a['who']]))
         res[k] = dict(inside=inside, other=sorted(other, key=lambda x: x['at']))
         print(k, 'companies: rang in', len(inside), 'of', len(O), 'outages', {o: v['minutes'] for o, v in inside.items()}, '| other alarms', len(other))
-    json.dump(dict(notices=len(A), companies=len({x['slug'] for x in A}), **{str(k): v for k, v in res.items()}), open('data/alarm.json', 'w'), indent=1, ensure_ascii=False); return res
+    # A text can be edited later without a trace of the first wording. This dates every text that was edited more than five minutes later at its last edit.
+    late = [dict(x, at=x['edited']) if T(x['edited']) - T(x['at']) > timedelta(minutes=5) else x for x in A]; strict = {}
+    for p in by:
+        for a in alarms([x for x in late if x['provider'] == p], 3):
+            o = next((o for o in O if o['provider'] == p and T(o['start']) <= T(a['at']) <= window(o)[1]), None)
+            if o: strict.setdefault(o['id'], dict(minutes=round((T(a['at']) - T(o['start'])).total_seconds() / 60), at=a['at'], **({'before_provider': round((T(POSTED[o['id']]) - T(a['at'])).total_seconds() / 60)} if o['id'] in POSTED else {})))
+    print('dated at the last edit:', len(strict), {o: v.get('before_provider') for o, v in strict.items()}, '| edited texts', sum(T(x['edited']) - T(x['at']) > timedelta(minutes=5) for x in A))
+    json.dump(dict(notices=len(A), companies=len({x['slug'] for x in A}), edited=sum(T(x['edited']) - T(x['at']) > timedelta(minutes=5) for x in A), strict=strict, **{str(k): v for k, v in res.items()}), open('data/alarm.json', 'w'), indent=1, ensure_ascii=False); return res
 if __name__ == '__main__': dict(fetch=fetch, count=count)[sys.argv[1]]()

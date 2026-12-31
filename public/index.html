@@ -19,7 +19,7 @@
 <header>
   <h1>A cloud provider fails. Whom do you call first?</h1>
   <p class="lede">Banks in the EU keep a register of their IT providers. When one fails, a supervisor can look up who uses it, and that is often far too many. These registers are not public, so I tested the idea on the provider lists that <span data-n="suppliers">763</span> software companies publish. In <span data-n="outages">18</span> real outages, <span data-n="silent_pct">97</span>% of the entries on such a list never blamed the provider for a problem. From A to Z, 50 calls per outage find <span data-n="az50">27</span> of <span data-n="hit">222</span> hits. Sorted by past incidents and activity, they find <span data-n="order50">82</span>.</p>
-  <p class="more">Banks have up to 24 hours to report a major incident, and longer if they only see later that it is one. The list is for the hours before that. I repeated the test on <a href="#finance">61 licensed financial companies</a>, looked at <a href="#london">the outage that stopped Revolut’s customers from paying</a>, and built <a href="own.html">a page that reads real DORA registers</a>.</p>
+  <p class="more">Banks have up to 24 hours to report a major incident, and longer if they only see later that it is one. The list is for the hours before that. I repeated the test on <a href="#finance">61 licensed financial companies</a>, looked at <a href="#london">the outage that stopped Revolut’s customers from paying</a>, and built <a href="own.html">a page that reads registers in the official DORA format</a>.</p>
 </header>
 
 <section class="desk" aria-label="Try it on a real outage">
@@ -51,9 +51,9 @@
 </section>
 
 <section class="part" id="london">
-  <h2>When Google failed in London, public status pages were faster than the authorities</h2>
+  <h2>When Google failed in London, software companies named it before the authorities knew</h2>
   <div class="say">
-    <p>On 20 October 2026 Google Cloud failed in London. The Bank of England and the FCA <a href="https://committees.parliament.uk/publications/55702/documents/309620/default">wrote to Parliament</a> that they became aware of it at 09:09, first through affected firms and not through Google. By then six software companies had named Google on their public status pages.</p>
+    <p>On 20 October 2026 Google Cloud failed in London. The Bank of England and the FCA <a href="https://committees.parliament.uk/publications/55702/documents/309620/default">wrote to Parliament</a> that they became aware of it at 09:09, first through affected firms and not through Google. By then at least five software companies had named Google on their public status pages.</p>
     <p>It was not only a British matter. Revolut runs in that region, and <a href="https://www.revolut.com/blog/post/20octoutagetechnicaloverview">as it wrote later</a>, many of its customers could not pay, withdraw cash or open the app for hours. Customers <a href="https://www.irishtimes.com/business/2026/10/20/revolut-services-hit-by-outage-including-in-ireland/">in Ireland</a> had the same problems. The bank they use belongs to a group that the ECB <a href="https://www.bankingsupervision.europa.eu/framework/supervised-banks/html/index.en.html">supervises directly</a>.</p>
     <ol class="times">
       <li><b>07:00</b><span>The outage begins, as Google <a href="https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj">wrote later</a>.</span></li>
@@ -63,9 +63,9 @@
       <li><b>09:09</b><span>The authorities become aware.</span></li>
       <li><b>09:35</b><span>Google posts its first public notice.</span></li>
     </ol>
-    <p class="quiet">British time. The status page systems stored these times when each notice was posted.</p>
+    <p class="quiet">British time. The status page systems stored these times when each notice was posted. A text can be edited later. These three were last edited within two minutes.</p>
     <p>That is one case, and I found it by looking. So I <a href="https://github.com/JuliusPetersen/register-backtest/blob/main/docs/PLAN_ALARM.md">wrote down a rule</a> and applied it to 19 months. An alarm rings when three of the <span data-n="suppliers">763</span> companies name the same provider within an hour. It rang in <span data-n="alarm_rang">12</span> of <span data-n="outages_all">22</span> outages and <span data-n="alarm_other">15</span> more times. <span data-n="alarm_real">14</span> of those were real trouble at the provider and one is unclear. The idea is not new, <a href="https://shadowalpha.online/signals">ShadowGraph</a> runs such an alarm and publishes its hit rate. What I add is the comparison with the time at which authorities knew.</p>
-    <details><summary>Was the alarm faster than the provider?</summary><p>In <span data-n="alarm_google_word">three</span> of the four Google outages, London included, it rang <span data-n="alarm_lo">29</span> to <span data-n="alarm_hi">67</span> minutes before Google’s own first public notice. In three others, two of AWS and one of Cloudflare, the provider was faster, by <span data-n="alarm_late_lo">2</span> to <span data-n="alarm_late_hi">57</span> minutes. For the rest I have no stored time. In the AWS outage of 28 January 2026 it rang two minutes before the official start. I count that among the <span data-n="alarm_other">15</span>. Some of the real trouble was with other products, such as mail in Microsoft 365.</p></details>
+    <details><summary>Was the alarm faster than the provider?</summary><p>In <span data-n="alarm_google_word">three</span> of the four Google outages, London included, and in one of Microsoft it rang <span data-n="alarm_lo">10</span> to <span data-n="alarm_hi">67</span> minutes before the provider’s own first public notice. In three others, two of AWS and one of Cloudflare, the provider was faster, by <span data-n="alarm_late_lo">2</span> to <span data-n="alarm_late_hi">57</span> minutes. For the rest I have no stored time. <span data-n="alarm_edited">246</span> of the <span data-n="alarm_notices">1,902</span> notices were edited later, so they may not have named the provider at first. If I date those at their last edit, the alarm rings in <span data-n="alarm_strict">11</span> outages, and before the provider in <span data-n="alarm_strict_early_word">three</span>, London included. In the AWS outage of 28 January 2026 it rang two minutes before the official start. I count that among the <span data-n="alarm_other">15</span>. Some of the real trouble was with other products, such as mail in Microsoft 365.</p></details>
   </div>
 </section>
 
@@ -78,7 +78,7 @@
       <li>It takes the provider that caused each past incident from <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/302/oj/eng">field 2.8</a> of the report.</li>
       <li>It finds that provider in the <a href="https://eur-lex.europa.eu/eli/reg_impl/2024/2956/oj/eng">register</a>, also as a subcontractor (B_05.02) and under its parent company (B_05.01).</li>
       <li>For each past outage, it sorts the banks only with reports that were due before it began. It counts how many of those that later reported were among the first calls.</li>
-      <li>It compares this with no order and with calling the banks that report most. If the order does not beat both, the page says so.</li>
+      <li>It compares this with no order and with calling the banks that report most. If the order does not clearly beat both, the page says so.</li>
     </ol>
     <p>The biggest doubt is the data. Banks only report major incidents, <a href="https://www.eba.europa.eu/sites/default/files/2026-06/29b60c21-4ff3-4e1e-9308-7c8225d5cc01/ESAs%202025%20report%20on%20major%20ICT-related%20incidents.pdf">3,383 across all financial companies in 2025</a>, and 29% of those came from a third party. That report explains the peaks of the year with the payment system TARGET2, a blackout in Spain and Portugal and two events in May. It never mentions the cloud, although AWS failed in October and Cloudflare in November. Past reports may name cloud providers too rarely to sort by, so the first step would be to count them. I also do not know whether supervisors already do this.</p>
     <p>The registers have gaps too. The Dutch central bank <a href="https://www.dnb.nl/nieuws-voor-de-sector/toezicht-2026/q4/dnb-ziet-ruimte-voor-verdere-verbetering-van-dora-informatieregisters" hreflang="nl">wrote in November</a> (in Dutch) that the registers help it see which institutions an incident may affect, and that names, codes and parent companies of providers still contain errors. The page therefore suggests providers with similar names, and the user decides.</p>
@@ -139,7 +139,7 @@
   <div class="say">
     <ul class="plain">
       <li>The sample is <span data-n="suppliers">763</span> companies with a public status page and a public list of subcontractors, almost all of them software companies. The second test has only <span data-n="fin_firms">61</span> financial companies, and large banks are missing, because they rarely run such a page.</li>
-      <li>A status page that stays silent, or blames nobody, does not prove that the company was fine. The real number of hits is higher.</li>
+      <li>A status page that stays silent, or blames nobody, does not prove that the company was fine. The real number of hits is probably higher.</li>
       <li>The final order was chosen after the results of the first test. The second test kept it unchanged. I knew from the news that Revolut and some British banks had trouble in the London outage.</li>
       <li>I have no confidential data. The page for real registers was only tested with invented files in the official formats.</li>
       <li>Nobody who works in supervision has tried this yet.</li>
