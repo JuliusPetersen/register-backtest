@@ -1,0 +1,541 @@
+{
+ "companies": 61,
+ "on_a_list": 61,
+ "pairs": 1088,
+ "notices": 3163,
+ "outages": 18,
+ "hits": 9,
+ "hit_companies": 7,
+ "outages_with_hits": 5,
+ "share": 0.6667,
+ "ci": [
+  0.3333,
+  1.0
+ ],
+ "confirmed": true,
+ "by_notices": 0.5556,
+ "by_past": 0.2222,
+ "first_outages": {
+  "azure-2025-09-26": 0,
+  "gcp-2025-06-12": 2,
+  "aws-2025-10-20": 10,
+  "cloudflare-2025-11-18": 16
+ },
+ "rows": [
+  {
+   "outage": "azure-2025-10-09",
+   "name": "Tangany",
+   "hit": "named",
+   "link": "https://status.tangany.com/incidents/gl1rbqq4s8jx",
+   "past": 0,
+   "notices": 2,
+   "place": 38,
+   "of": 59
+  },
+  {
+   "outage": "azure-2025-10-29",
+   "name": "Snappi",
+   "hit": "named",
+   "link": "https://status.snappibank.com/incidents/m6bnh0zlwf1q",
+   "past": 0,
+   "notices": 0,
+   "place": 55,
+   "of": 59
+  },
+  {
+   "outage": "azure-2025-10-29",
+   "name": "Tangany",
+   "hit": "named",
+   "link": "https://status.tangany.com/incidents/vlwd244djzld",
+   "past": 1,
+   "notices": 3,
+   "place": 1,
+   "of": 59
+  },
+  {
+   "outage": "aws-2026-05-08",
+   "name": "Circle",
+   "hit": "named",
+   "link": "https://status.circle.com/incidents/xy5s2sl4n4y6",
+   "past": 1,
+   "notices": 134,
+   "place": 2,
+   "of": 60
+  },
+  {
+   "outage": "aws-2026-05-08",
+   "name": "Klarna",
+   "hit": "upstream",
+   "link": "https://status.klarna.com/incidents/h09ycglvjbjs",
+   "past": 0,
+   "notices": 77,
+   "place": 10,
+   "of": 60
+  },
+  {
+   "outage": "aws-2026-05-08",
+   "name": "MoonPay",
+   "hit": "upstream",
+   "link": "https://status.moonpay.com/incidents/f8h9mfhhg6ph",
+   "past": 0,
+   "notices": 70,
+   "place": 12,
+   "of": 60
+  },
+  {
+   "outage": "gcp-2026-10-20",
+   "name": "MoonPay",
+   "hit": "named",
+   "link": "https://status.moonpay.com/incidents/6hqw6cybd76l",
+   "past": 0,
+   "notices": 91,
+   "place": 9,
+   "of": 61
+  },
+  {
+   "outage": "gcp-2026-10-20",
+   "name": "Solidgate",
+   "hit": "named",
+   "link": "https://status.solidgate.com/incidents/s03qc0d2qzc6",
+   "past": 0,
+   "notices": 85,
+   "place": 11,
+   "of": 61
+  },
+  {
+   "outage": "azure-2026-12-13",
+   "name": "Wirex",
+   "hit": "upstream",
+   "link": "https://status.wirexapp.com/incidents/c7dkyq3h4dpb",
+   "past": 0,
+   "notices": 47,
+   "place": 21,
+   "of": 61
+  }
+ ],
+ "list": [
+  {
+   "name": "21bitcoin",
+   "domain": "21bitcoin.app",
+   "status": "https://21bitcoin.statuspage.io",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "AllUnity",
+   "domain": "allunity.com",
+   "status": "https://status.allunity.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Altery",
+   "domain": "altery.com",
+   "status": "https://status.altery.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "B2C2",
+   "domain": "b2c2.com",
+   "status": "https://status.b2c2.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Bank of London",
+   "domain": "bankoflondon.com",
+   "status": "https://status.bankoflondon.com",
+   "licence": [
+    "Bank, United Kingdom",
+    "https://register.fca.org.uk/s/firm?id=0014G00002WxZ4gQAF"
+   ]
+  },
+  {
+   "name": "BCGE",
+   "domain": "bcge.ch",
+   "status": "https://status.bcge.ch",
+   "licence": [
+    "Bank, Switzerland",
+    "https://www.finma.ch/en/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf"
+   ]
+  },
+  {
+   "name": "Bit2Me",
+   "domain": "bit2me.com",
+   "status": "https://status.bit2me.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Bitcoinmat",
+   "domain": "bitcoinmat.sk",
+   "status": "https://bitcoinmat.statuspage.io",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "bitFlyer",
+   "domain": "bitflyer.com",
+   "status": "https://status.bitflyer.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Bitonic",
+   "domain": "bitonic.nl",
+   "status": "https://bitonic.statuspage.io",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Bitpanda",
+   "domain": "bitpanda.com",
+   "status": "https://status.bitpanda.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Bitstamp",
+   "domain": "bitstamp.net",
+   "status": "https://status.bitstamp.net",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "BSDEX",
+   "domain": "bsdex.de",
+   "status": "https://status.bsdex.de",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "BSDigital",
+   "domain": "bsdigital.com",
+   "status": "https://status.bsdigital.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Bulder",
+   "domain": "bulder.no",
+   "status": "https://bulder.statuspage.io",
+   "licence": [
+    "Brand of Sparebanken Norge, bank",
+    "https://www.bulder.no/om-oss"
+   ]
+  },
+  {
+   "name": "Bullish",
+   "domain": "bullish.com",
+   "status": "https://bullish.statuspage.io",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Circle",
+   "domain": "circle.com",
+   "status": "https://status.circle.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Coinhouse",
+   "domain": "coinhouse.com",
+   "status": "https://coinhouse.statuspage.io",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Coinify",
+   "domain": "coinify.com",
+   "status": "https://coinify.statuspage.io",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "CoinJar",
+   "domain": "coinjar.com",
+   "status": "https://status.coinjar.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Coinmotion",
+   "domain": "coinmotion.com",
+   "status": "https://status.coinmotion.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "DriveWealth",
+   "domain": "drivewealth.com",
+   "status": "https://status.drivewealth.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "eToro",
+   "domain": "etoro.com",
+   "status": "https://status.etoro.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "FalconX",
+   "domain": "falconx.io",
+   "status": "https://status.falconx.io",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Fiat Republic",
+   "domain": "fiatrepublic.com",
+   "status": "https://status.fiatrepublic.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "GateHub",
+   "domain": "gatehub.net",
+   "status": "https://status.gatehub.net",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Gemini",
+   "domain": "gemini.com",
+   "status": "https://status.gemini.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Hercle",
+   "domain": "hercle.financial",
+   "status": "https://status.hercle.financial",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Holvi",
+   "domain": "holvi.com",
+   "status": "https://status.holvi.com",
+   "licence": [
+    "Payment institution, Finland",
+    "https://support.holvi.com/hc/en-gb/articles/115005012289-How-is-Holvi-regulated"
+   ]
+  },
+  {
+   "name": "IG",
+   "domain": "ig.com",
+   "status": "https://status.ig.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Klarna",
+   "domain": "klarna.com",
+   "status": "https://status.klarna.com",
+   "licence": [
+    "Bank, Sweden",
+    "https://www.fi.se/sv/vara-register/foretagsregistret/details?id=70699"
+   ]
+  },
+  {
+   "name": "Kraken",
+   "domain": "kraken.com",
+   "status": "https://status.kraken.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Kvarn X",
+   "domain": "kvarnx.com",
+   "status": "https://kvarnx.statuspage.io",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Lightyear",
+   "domain": "lightyear.com",
+   "status": "https://status.lightyear.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Monese",
+   "domain": "monese.com",
+   "status": "https://status.monese.com",
+   "licence": [
+    "E-money institution, United Kingdom",
+    "https://register.fca.org.uk/s/firm?id=0010X00004QChyhQAD"
+   ]
+  },
+  {
+   "name": "Monzo Bank",
+   "domain": "monzo.com",
+   "status": "https://status.monzo.com",
+   "licence": [
+    "Bank, United Kingdom",
+    "https://register.fca.org.uk/s/firm?id=001b000002syvKiAAI"
+   ]
+  },
+  {
+   "name": "MoonPay",
+   "domain": "moonpay.com",
+   "status": "https://status.moonpay.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Neonomics",
+   "domain": "neonomics.io",
+   "status": "https://status.neonomics.io",
+   "licence": [
+    "Payment institution, Norway",
+    "https://www.finanstilsynet.no/en/finanstilsynets-registry/details?id=199328"
+   ]
+  },
+  {
+   "name": "OSL",
+   "domain": "osl.com",
+   "status": "https://status.osl.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Partners Banka",
+   "domain": "partnersbanka.cz",
+   "status": "https://partnersbanka.statuspage.io",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Paxos",
+   "domain": "paxos.com",
+   "status": "https://status.paxos.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Paybis",
+   "domain": "paybis.com",
+   "status": "https://status.paybis.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Robinhood",
+   "domain": "robinhood.com",
+   "status": "https://robinhood.statuspage.io",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Scalable Capital",
+   "domain": "scalable.capital",
+   "status": "https://status.scalable.capital",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Snappi",
+   "domain": "snappibank.com",
+   "status": "https://status.snappibank.com",
+   "licence": [
+    "Bank, Greece",
+    "https://www.bankofgreece.gr/RelatedDocuments/1_CreditInstitutions.xlsx"
+   ]
+  },
+  {
+   "name": "Solaris",
+   "domain": "solarisgroup.com",
+   "status": "https://status.solarisgroup.com",
+   "licence": [
+    "Bank, Germany",
+    "https://www.solarisgroup.com/en/licenses"
+   ]
+  },
+  {
+   "name": "Soldo",
+   "domain": "soldo.com",
+   "status": "https://soldo.statuspage.io",
+   "licence": [
+    "E-money institution, Ireland",
+    "https://registers.centralbank.ie/prerenderedreports/63.pdf"
+   ]
+  },
+  {
+   "name": "Solidgate",
+   "domain": "solidgate.com",
+   "status": "https://status.solidgate.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Starling Bank",
+   "domain": "starlingbank.com",
+   "status": "https://starlingbank.statuspage.io",
+   "licence": [
+    "Bank, United Kingdom",
+    "https://register.fca.org.uk/s/firm?id=001b000002sy7IMAAY"
+   ]
+  },
+  {
+   "name": "SwissBorg",
+   "domain": "swissborg.com",
+   "status": "https://status.swissborg.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "SWK Bank",
+   "domain": "swkbank.de",
+   "status": "https://swkbank.statuspage.io",
+   "licence": [
+    "Bank, Germany",
+    "https://www.swkbank.de/impressum"
+   ]
+  },
+  {
+   "name": "Tangany",
+   "domain": "tangany.com",
+   "status": "https://status.tangany.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "thinkmoney",
+   "domain": "thinkmoney.co.uk",
+   "status": "https://status.thinkmoney.co.uk",
+   "licence": [
+    "E-money institution, United Kingdom",
+    "https://www.datocms-assets.com/22599/1772121407-thinkmoney-termsandconditions-final-feb26.pdf"
+   ]
+  },
+  {
+   "name": "Tide",
+   "domain": "tide.co",
+   "status": "https://status.tide.co",
+   "licence": [
+    "E-money institution, United Kingdom",
+    "https://register.fca.org.uk/s/firm?id=001b00000410w6rAAA"
+   ]
+  },
+  {
+   "name": "Uphold",
+   "domain": "uphold.com",
+   "status": "https://status.uphold.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Viva Wallet",
+   "domain": "vivawallet.com",
+   "status": "https://vivawallet.statuspage.io",
+   "licence": [
+    "Bank, Greece",
+    "https://www.bankofgreece.gr/RelatedDocuments/1_CreditInstitutions.xlsx"
+   ]
+  },
+  {
+   "name": "Wirex",
+   "domain": "wirexapp.com",
+   "status": "https://status.wirexapp.com",
+   "licence": [
+    "E-money institution, United Kingdom",
+    "https://register.fca.org.uk/s/firm?id=0010X000047SC0tQAG"
+   ]
+  },
+  {
+   "name": "Wise",
+   "domain": "wise.com",
+   "status": "https://status.wise.com",
+   "licence": [
+    "E-money institution, United Kingdom",
+    "https://register.fca.org.uk/s/firm?id=001b000001EjC6SAAV"
+   ]
+  },
+  {
+   "name": "Young Platform",
+   "domain": "youngplatform.com",
+   "status": "https://status.youngplatform.com",
+   "licence": "ESMA register"
+  },
+  {
+   "name": "Zempler Bank",
+   "domain": "zemplerbank.com",
+   "status": "https://status.zemplerbank.com",
+   "licence": [
+    "Bank, United Kingdom",
+    "https://www.bankofengland.co.uk/prudential-regulation/new-bank-start-up-unit/new-banks-authorised-since-2013"
+   ]
+  },
+  {
+   "name": "zerohash",
+   "domain": "zerohash.com",
+   "status": "https://status.zerohash.com",
+   "licence": "ESMA register"
+  }
+ ]
+}

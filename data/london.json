@@ -1,0 +1,106 @@
+[
+ {
+  "name": "elasticsearch",
+  "link": "https://status.elastic.co/incidents/fqp6s6mdd9pt",
+  "opened": "06:51",
+  "first_update": "06:51",
+  "names_google": "06:51",
+  "title": "Degraded availability for some Elastic Cloud Hosted and Serverless deployments in GCP europe-west2 (London)"
+ },
+ {
+  "name": "jfrog",
+  "link": "https://status.jfrog.io/incidents/wkc0h1mbqtld",
+  "opened": "06:04",
+  "first_update": "07:07",
+  "names_google": "07:07",
+  "title": "JFrog Cloud Platform - Multiple Service Disruptions in GCP Europe West"
+ },
+ {
+  "name": "tulip",
+  "link": "https://status.tulip.com/incidents/2p0s8lvvnt69",
+  "opened": "07:28",
+  "first_update": "07:28",
+  "names_google": "07:28",
+  "title": "Tulip apps unavailable for some customers due to Google Cloud outage"
+ },
+ {
+  "name": "mongodb",
+  "link": "https://status.mongodb.com/incidents/v2d572p364wf",
+  "opened": "07:32",
+  "first_update": "07:32",
+  "names_google": "07:32",
+  "title": "GCP Availability Zone europe-west2-b connectivity issues"
+ },
+ {
+  "name": "confluent",
+  "link": "https://status.confluent.cloud/incidents/fk6760fkdpnx",
+  "opened": "14:46",
+  "first_update": "08:02",
+  "names_google": "08:02",
+  "title": "Multiple Confluent Cloud services are in a degraded state - GCP EU-West2"
+ },
+ {
+  "name": "statuscake",
+  "link": "https://status.statuscake.com/incidents/8m424m2p8t92",
+  "opened": "08:08",
+  "first_update": "08:08",
+  "names_google": "08:08",
+  "title": "Public Reporting Bad Gateway Outage"
+ },
+ {
+  "name": "reltio",
+  "link": "https://status.reltio.com/incidents/7pwk0mc4tf83",
+  "opened": "08:17",
+  "first_update": "08:17",
+  "names_google": "08:58",
+  "title": "[GUK-PROD, GUK-TEST] Environment-wide service disruption on the GUK-Prod, Guk-Test environment"
+ },
+ {
+  "name": "snowflake",
+  "link": "https://status.snowflake.com/incidents/3401d2qn22bp",
+  "opened": "06:34",
+  "first_update": "06:34",
+  "names_google": "09:39",
+  "title": "INC20000294"
+ },
+ {
+  "name": "kinsta",
+  "link": "https://status.kinsta.com/incidents/j1zwxl0405wz",
+  "opened": "06:40",
+  "first_update": "06:40",
+  "names_google": "10:38",
+  "title": "Partial outage in London datacenter"
+ },
+ {
+  "name": "MoonPay",
+  "link": "https://status.moonpay.com/incidents/6hqw6cybd76l",
+  "opened": "07:05",
+  "first_update": "07:05",
+  "names_google": "12:16",
+  "title": "Revolut Service Disrupted"
+ },
+ {
+  "name": "grafana",
+  "link": "https://status.grafana.com/incidents/4z62z17qh88l",
+  "opened": "12:43",
+  "first_update": "06:49",
+  "names_google": "12:43",
+  "title": "Grafana Cloud unavailibity in the prod-gb-south-0 region"
+ },
+ {
+  "name": "Solidgate",
+  "link": "https://status.solidgate.com/incidents/s03qc0d2qzc6",
+  "opened": "12:52",
+  "first_update": "12:52",
+  "names_google": "14:19",
+  "title": "Revolut has issue on their side"
+ },
+ {
+  "name": "bloomreach",
+  "link": "https://status.bloomreach.com/incidents/tfhz1mz1fssf",
+  "opened": "07:03",
+  "first_update": "07:03",
+  "names_google": null,
+  "title": "Bloomreach Engagement - UK region unavailable"
+ }
+]
