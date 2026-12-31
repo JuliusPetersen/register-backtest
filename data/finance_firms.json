@@ -1,0 +1,32 @@
+{
+ "note": "Decided on 31 December 2026 from names, addresses and licences, before any incident of these companies was read. Companies found through the ESMA registers have a valid entry there. For the others the licence is shown by the page given here.",
+ "left_out": {
+  "1nce.com": "not a financial company", "bic.com": "not a financial company", "criteo.com": "not a financial company", "wikipedia.org": "not a financial company", "figma.com": "software supplier, and in the first test",
+  "saltedge.com": "software supplier, found through the entry of a bank that uses it",
+  "airwallex.com": "in the first test", "bitpay.com": "in the first test",
+  "eversend.co": "its licence page names authorities in Uganda, none in Europe",
+  "otpbank.ro": "OTP Bank Romania no longer exists as a bank of its own", "otpbank.hu": "the page belongs to OTP Bank Romania"
+ },
+ "names": {"hercle.financial": "Hercle", "monese.com": "Monese", "bsdex.de": "BSDEX", "swkbank.de": "SWK Bank", "bitpay.com": "BitPay", "holvi.com": "Holvi", "gemini.com": "Gemini", "osl.com": "OSL", "partnersbanka.cz": "Partners Banka", "wise.com": "Wise", "transferwise.com": "Wise"},
+ "licence": {
+  "bulder.no": ["Brand of Sparebanken Norge, bank", "https://www.bulder.no/om-oss"],
+  "soldo.com": ["E-money institution, Ireland", "https://registers.centralbank.ie/prerenderedreports/63.pdf"],
+  "starlingbank.com": ["Bank, United Kingdom", "https://register.fca.org.uk/s/firm?id=001b000002sy7IMAAY"],
+  "bankoflondon.com": ["Bank, United Kingdom", "https://register.fca.org.uk/s/firm?id=0014G00002WxZ4gQAF"],
+  "monzo.com": ["Bank, United Kingdom", "https://register.fca.org.uk/s/firm?id=001b000002syvKiAAI"],
+  "zemplerbank.com": ["Bank, United Kingdom", "https://www.bankofengland.co.uk/prudential-regulation/new-bank-start-up-unit/new-banks-authorised-since-2013"],
+  "tide.co": ["E-money institution, United Kingdom", "https://register.fca.org.uk/s/firm?id=001b00000410w6rAAA"],
+  "monese.com": ["E-money institution, United Kingdom", "https://register.fca.org.uk/s/firm?id=0010X00004QChyhQAD"],
+  "thinkmoney.co.uk": ["E-money institution, United Kingdom", "https://www.datocms-assets.com/22599/1772121407-thinkmoney-termsandconditions-final-feb26.pdf"],
+  "wirexapp.com": ["E-money institution, United Kingdom", "https://register.fca.org.uk/s/firm?id=0010X000047SC0tQAG"],
+  "wise.com": ["E-money institution, United Kingdom", "https://register.fca.org.uk/s/firm?id=001b000001EjC6SAAV"], "transferwise.com": ["E-money institution, United Kingdom", "https://register.fca.org.uk/s/firm?id=001b000001EjC6SAAV"],
+  "holvi.com": ["Payment institution, Finland", "https://support.holvi.com/hc/en-gb/articles/115005012289-How-is-Holvi-regulated"],
+  "neonomics.io": ["Payment institution, Norway", "https://www.finanstilsynet.no/en/finanstilsynets-registry/details?id=199328"],
+  "klarna.com": ["Bank, Sweden", "https://www.fi.se/sv/vara-register/foretagsregistret/details?id=70699"],
+  "snappibank.com": ["Bank, Greece", "https://www.bankofgreece.gr/RelatedDocuments/1_CreditInstitutions.xlsx"],
+  "vivawallet.com": ["Bank, Greece", "https://www.bankofgreece.gr/RelatedDocuments/1_CreditInstitutions.xlsx"],
+  "solarisgroup.com": ["Bank, Germany", "https://www.solarisgroup.com/en/licenses"],
+  "swkbank.de": ["Bank, Germany", "https://www.swkbank.de/impressum"],
+  "bcge.ch": ["Bank, Switzerland", "https://www.finma.ch/en/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf"]
+ }
+}
