@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>Call list from your own registers</title>
+<meta name="description" content="Reads registers of information and incident reports in the official formats, sorts the banks for a provider outage and replays past outages.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="own.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <p class="back"><a href="./">The test on public data</a></p>
+  <h1>Use it on your own registers</h1>
+  <p class="lede">Add the registers of information of your banks and their major incident reports, in the files you receive under DORA. You get a call list for an outage. You also see whether this order would have helped in past outages.</p>
+</header>
+<section class="desk" aria-label="Your files">
+  <div class="drop" id="drop">
+    <p><b>Drop files here.</b> Registers as ZIP packages in the plain-csv format of the EBA, incident reports as JSON. One ZIP may hold many of both.</p>
+    <p class="buttons"><button type="button" id="pick">Choose files</button> <button type="button" id="example">Load 60 invented banks</button></p>
+    <input type="file" id="files" multiple accept=".zip,.json" class="sr" tabindex="-1" aria-label="Files">
+  </div>
+  <p class="about">The files stay in this browser. This page has no server behind it, and its rules block every connection to other sites. For confidential files, <a href="call-list-offline.html" download id="offline">save it as one file</a> and open it on a computer without a network.</p>
+  <p class="answer" id="read" aria-live="polite"></p>
+  <details id="bad" hidden><summary id="bad-title"></summary><ul class="plain" id="bad-list"></ul></details>
+</section>
+<div id="work" hidden>
+<section class="desk" aria-labelledby="t1">
+  <h2 id="t1">Who depends on the provider</h2>
+  <div class="controls">
+    <div><label for="provider">Provider that failed</label><select id="provider"></select></div>
+    <div><label for="at">Start of the outage (UTC)</label><input type="datetime-local" id="at"></div>
+    <div><label for="n">Calls you can make</label><input type="number" id="n" min="1" max="500" value="20"></div>
+  </div>
+  <div id="alike"></div>
+  <p class="tick"><input type="checkbox" id="critical"><label for="critical">Only banks where it supports a critical or important function</label></p>
+  <p class="answer" id="answer" aria-live="polite"></p>
+  <div class="sheet own">
+    <h3 id="list-title">Call list</h3>
+    <table aria-labelledby="list-title"><thead><tr><th scope="col">Call</th><th scope="col">Bank</th><th scope="col">Why it is here</th><th scope="col">What depends on the provider</th></tr></thead><tbody id="rows"></tbody></table>
+    <button type="button" id="save">Save the whole list as CSV</button>
+  </div>
+</section>
+<section class="part">
+  <h2>Would this order have helped before?</h2>
+  <div class="say">
+    <p id="verdict"></p>
+    <p id="how"></p>
+  </div>
+  <div class="scroll"><table class="data" aria-label="Replay of past outages"><thead><tr><th scope="col">Outage</th><th scope="col">Banks on the list</th><th scope="col">Reported</th><th scope="col">No order, average</th><th scope="col">Most reports first</th><th scope="col">This order</th></tr></thead><tbody id="replay"></tbody></table></div>
+</section>
+</div>
+<section class="part">
+  <h2>What the page reads</h2>
+  <div class="say">
+    <p><b>Registers.</b> The provider codes come from the supply chain in B_05.02 and the contracts in B_02.02. Codes are grouped by the ultimate parent in B_05.01. If banks file different parents for one code, the most frequent one is used. DNB reported in November 2026 that <a href="https://www.dnb.nl/nieuws-voor-de-sector/toezicht-2026/q4/dnb-ziet-ruimte-voor-verdere-verbetering-van-dora-informatieregisters" hreflang="nl">providers appear under different names and codes</a> (in Dutch), so the page also shows providers with a similar name and lets you add them. Critical functions come from B_06.01, and how hard a provider is to replace from B_07.01.</p>
+    <p><b>Incident reports.</b> The provider comes from field 2.8. Since September 2026 the European authorities <a href="https://www.eba.europa.eu/sites/default/files/2026-09/3039fc09-0b6e-4468-99bb-e27ae88bcf85/DORA%20IR%20-%20Operational%20Instructions_for%20publication%20%281%29.pdf">recommend a fixed format</a> with name and code. Older reports with free text are matched by name. Initial, intermediate and final report of one incident count once.</p>
+    <p><b>Order.</b> First the number of earlier incidents a bank blamed on this provider, then the number of all its earlier reports, then the name. How critical the function is does not change the order, because I could not test that. You can filter by it.</p>
+    <p><b>Checked with.</b> The <a href="https://www.eba.europa.eu/activities/direct-supervision-and-oversight/digital-operational-resilience-act/preparation-dora-application">sample register of the EBA</a>, the <a href="https://www.bafin.de/DE/unternehmen-maerkte/mvp-portal/MVP_Fachverfahren_Digital_Operational_Resilience_Act_DORA/MVP_Fachverfahren_Digital_Operational_Resilience_Act_DORA.html" hreflang="de">sample report of BaFin</a> and invented files. No real register has been tested, because they are not public.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <p>Made by <a href="https://www.linkedin.com/in/julius-petersen-is">Julius Petersen</a> as a work sample for an application. This is an independent project. It is not connected to or endorsed by any authority or company named here.</p>
+</footer>
+</body>
+</html>

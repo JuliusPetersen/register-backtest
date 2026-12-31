@@ -91,3 +91,9 @@ footer { padding-top: 4rem; padding-bottom: 4rem; color: var(--soft); font-size:
 }
 @media (prefers-reduced-motion: reduce) { .cell { transition: none; } html { scroll-behavior: auto; } }
 @media (forced-colors: active) { .cell { border: 1px solid CanvasText; } .cell.hit.on { background: Highlight; forced-color-adjust: none; } }
+.back { margin: 0; padding-top: 1.5rem; } .back + h1 { padding-top: 1rem; }
+.drop { background: var(--sheet); border: 2px dashed var(--called); border-radius: 3px; padding: 1.5rem clamp(1rem, 3vw, 2rem); } .drop.over { border-color: var(--order); background: #ebe6f1; } .drop p { margin: 0; max-width: 46rem; }
+.buttons { display: flex; flex-wrap: wrap; gap: .8rem; } #pick { background: var(--ink); color: #fff; } #pick:hover { background: var(--order); border-color: var(--order); }
+.controls input { font: 600 1.125rem/1.2 var(--text); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 3px; padding: .6rem .7rem; min-height: 2.9rem; max-width: 100%; } .controls input[type=number] { width: 7rem; }
+.tick { display: flex; gap: .7rem; align-items: start; margin: .9rem 0 0; } .tick input { width: 1.35rem; height: 1.35rem; margin: .15rem 0 0; accent-color: var(--order); flex: none; }
+#work .desk h2 { margin-bottom: 1.4rem; } .own h3 { font-size: 1.5rem; margin: 0 0 .6rem; } #replay tr:last-child > * { font-weight: 600; border-bottom: 0; } #bad { margin-top: 1rem; } [hidden] { display: none !important; }

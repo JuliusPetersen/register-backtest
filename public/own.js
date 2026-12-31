@@ -1,0 +1,61 @@
+import * as R from './register.js';
+const $ = id => document.getElementById(id), text = b => new TextDecoder().decode(b), many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const el = (tag, t, cls) => { const e = document.createElement(tag); if (t != null) e.textContent = t; if (cls) e.className = cls; return e; };
+const date = at => new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }), HARD = ['easy to replace', 'can be replaced with some effort', 'very hard to replace', 'cannot be replaced'];
+let banks = new Map(), reports = [], bad = [], all = [], inc = [], list = [], invented = false;
+
+async function take(name, bytes) {
+  try {
+    if (/\.zip$/i.test(name)) {
+      const files = await R.unzip(bytes), tables = {};
+      for (const f of files) { const t = f.name.match(/b_\d\d\.\d\d(?=\.csv$)/i); if (t) tables[t[0].toLowerCase()] = R.csv(text(f.bytes)); }
+      if (Object.keys(tables).length) { const b = R.register(tables); banks.set(b.id, b); }
+      for (const f of files) if (/\.zip$/i.test(f.name) || (/\.json$/i.test(f.name) && !/(^|\/)report(Package)?\.json$/i.test(f.name))) await take(f.name, f.bytes);
+    } else reports.push(...R.report(JSON.parse(text(bytes))));
+  } catch (e) { bad.push([name.split('/').at(-1), e instanceof SyntaxError ? 'This is not valid JSON.' : e.message]); }
+}
+async function add(files, example = false) {
+  if (!files.length) return;
+  if (example || invented) { banks.clear(); reports = []; } bad = []; invented = example; $('read').textContent = 'Reading the files.';
+  for (const [name, bytes] of files) await take(name, bytes);
+  all = R.groups([...banks.values()]); inc = R.incidents(reports);
+  $('read').textContent = `${many(banks.size, 'register')} and ${many(inc.length, 'incident')} read.${invented ? ' All of it is invented, so the results mean nothing.' : ''}`;
+  $('bad').hidden = !bad.length; $('bad-title').textContent = `${many(bad.length, 'file')} could not be read`; $('bad-list').replaceChildren(...bad.map(([n, why]) => el('li', `${n}. ${why}`)));
+  $('work').hidden = !all.length; if (!all.length) return;
+  $('provider').replaceChildren(...all.map((g, i) => { const o = el('option', `${g.name}, ${many(g.banks.size, 'bank')}`); o.value = i; return o; }));
+  const last = Math.max(0, ...inc.map(r => r.at)); $('at').value = new Date(invented ? Date.UTC(2026, 11, 31, 9) : Math.max(Date.now(), last + 6e4)).toISOString().slice(0, 16);
+  if (invented) $('provider').value = Math.max(0, all.findIndex(g => g.name.startsWith('Northcloud Holding'))); provider();
+}
+function provider() {
+  const near = R.alike(all[$('provider').value], all);
+  $('alike').replaceChildren(...near.map(g => { const p = el('p', null, 'tick'), c = el('input'), l = el('label', `Also count ${g.name}. ${many(g.banks.size, 'bank files', 'banks file')} it under another parent.`); c.type = 'checkbox'; c.id = 'also-' + all.indexOf(g); c.value = all.indexOf(g); l.htmlFor = c.id; c.addEventListener('change', show); p.append(c, l); return p; })); show();
+}
+function depends(b) { return [b.functions.length ? b.functions.join(', ') : 'No critical function', b.rank > 1 && 'through a subcontractor', b.hard != null && HARD[b.hard]].filter(Boolean).join(', '); }
+function show() {
+  const g = R.join([all[$('provider').value], ...[...$('alike').querySelectorAll(':checked')].map(c => all[c.value])]), at = Date.parse($('at').value + 'Z'), n = Math.max(1, Math.min(500, Math.round(+$('n').value) || 20)), critical = $('critical').checked, B = [...banks.values()];
+  if (!Number.isFinite(at)) { $('answer').textContent = 'Set the start of the outage.'; return; }
+  list = R.callOrder(B, inc, g, at, critical); const known = list.filter(b => b.past).length, sub = list.filter(b => b.rank > 1).length;
+  $('answer').textContent = `${many(list.length, 'bank depends', 'banks depend')} on ${g.name}${sub ? `, ${sub} of them only through a subcontractor` : ''}. ${known} had an incident with it before.`;
+  $('list-title').textContent = list.length > n ? `The first ${n} calls` : 'All calls';
+  $('rows').replaceChildren(...list.slice(0, n).map((b, i) => { const tr = el('tr'); tr.append(el('td', i + 1), el('td', b.name), el('td', `${b.past ? many(b.past, 'past incident') : 'No past incident'} with this provider, ${many(b.all, 'report')} in all`), el('td', depends(b))); return tr; }));
+  const r = R.replay(B, inc, g, n, critical), v = R.verdict(r), byName = inc.filter(x => R.points(x, g) === 'name').length;
+  $('verdict').textContent = { none: 'These files cannot answer that. It takes at least two past outages in which three or more banks blamed this provider.', thin: `Too few cases to decide. Only ${r.hit} reports can be replayed, and it takes at least 20.`,
+    no: `No. With ${n} calls per outage, this order reaches ${r.order} of ${r.hit} banks that later reported. Without an order it would be about ${Math.round(r.chance)}. That can be luck.`,
+    chance: `Partly. With ${n} calls per outage, this order reaches ${r.order} of ${r.hit} banks that later reported, against about ${Math.round(r.chance)} without an order. Calling the banks with the most reports first reaches ${r.most}, so the past incidents with this provider do not clearly add anything.`,
+    both: `Yes, on these files. With ${n} calls per outage, this order reaches ${r.order} of ${r.hit} banks that later reported, against about ${Math.round(r.chance)} without an order and ${r.most} when the banks with the most reports come first.` }[v];
+  $('how').textContent = r.rows.length ? `Each outage is sorted only with reports from before it began. An outage is a day on which three or more banks blamed this provider. The first one is left out, because nothing was known before it.${byName ? ` ${many(byName, 'incident names', 'incidents name')} the provider without a code and ${byName === 1 ? 'was' : 'were'} matched by name.` : ''}${r.outside ? ` ${many(r.outside, 'report')} came from banks without this provider on the list.` : ''}` : '';
+  const cells = x => [x.list ?? '', x.hit, x.chance.toFixed(1), x.most, x.order];
+  $('replay').closest('.scroll').hidden = !r.rows.length;
+  $('replay').replaceChildren(...[...r.rows.map(x => [date(x.start), ...cells(x)]), ['All together', ...cells(r)]].map(c => { const tr = el('tr'), th = el('th', c[0]); th.scope = 'row'; tr.append(th, ...c.slice(1).map(v => el('td', v))); return tr; }));
+}
+function save() {
+  const q = v => { v = String(v); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };   // no formulas from file contents
+  const rows = [['call', 'lei', 'bank', 'past_incidents_with_provider', 'earlier_reports', 'critical_functions', 'rank_in_supply_chain', 'substitutability'], ...list.map((b, i) => [i + 1, b.id, b.name, b.past, b.all, b.functions.join('; '), b.rank, b.hard == null ? '' : HARD[b.hard]])];
+  const a = el('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = 'call-list.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const bytes = async f => [f.name, new Uint8Array(await f.arrayBuffer())];
+$('pick').addEventListener('click', () => $('files').click()); $('files').addEventListener('change', async e => { const f = await Promise.all([...e.target.files].map(bytes)); e.target.value = ''; add(f); });
+$('drop').addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add('over'); }); $('drop').addEventListener('dragleave', () => $('drop').classList.remove('over'));
+$('drop').addEventListener('drop', async e => { e.preventDefault(); $('drop').classList.remove('over'); add(await Promise.all([...e.dataTransfer.files].filter(f => /\.(zip|json)$/i.test(f.name)).map(bytes))); });
+$('example').addEventListener('click', async () => { const inline = document.getElementById('example-data'); add([['example.zip', inline ? Uint8Array.from(atob(inline.textContent), c => c.charCodeAt(0)) : new Uint8Array(await (await fetch('example.zip')).arrayBuffer())]], true); });
+$('provider').addEventListener('change', provider); for (const id of ['at', 'n', 'critical']) $(id).addEventListener('change', show); $('save').addEventListener('click', save);
