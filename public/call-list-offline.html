@@ -415,10 +415,11 @@ async function add(files, example = false) {
   all = R.groups([...banks.values()]); inc = R.incidents(reports, [...banks.values()]);
   $('read').textContent = `${many(banks.size, 'register')} and ${many(inc.length, 'incident')} read.${invented ? ' All of it is invented, so the results mean nothing.' : ''}`;
   $('bad').hidden = !bad.length; $('bad-title').textContent = `${many(bad.length, 'file')} could not be read`; $('bad-list').replaceChildren(...bad.map(([n, why]) => el('li', `${n}. ${why}`)));
-  $('work').hidden = !all.length; if (!all.length) return; if (location.hash === '#targets') requestAnimationFrame(() => $('targets').scrollIntoView());
+  $('work').hidden = !all.length; if (!all.length) return;
   $('provider').replaceChildren(...all.map((g, i) => { const o = el('option', `${g.name}, ${many(g.banks.size, 'bank')}`); o.value = i; return o; }));
   const last = Math.max(0, ...inc.map(r => r.at)); $('at').value = new Date(invented ? Date.UTC(2026, 11, 31, 9) : Math.max(Date.now(), last + 6e4)).toISOString().slice(0, 16);
   if (invented) $('provider').value = Math.max(0, all.findIndex(g => g.name.startsWith('Northcloud Holding'))); provider();
+  if (location.hash === '#targets') { $('targets').scrollIntoView({ behavior: 'instant' }); history.replaceState(null, '', location.pathname); }   // once, so that later files do not jump
 }
 function provider() {
   const near = R.alike(all[$('provider').value], all);
