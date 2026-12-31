@@ -1,0 +1,12 @@
+{
+ "bulder.no/lghq4f0jwj6h@gcp-2025-06-12": {"is": "upstream", "read": "none", "why": "The text blames a supplier without a name, in words the search did not know: underleverandør."},
+ "bitpanda.com/l64ttr3b1032@aws-2025-10-20": {"is": "none", "read": "named", "why": "The text only says that the company is watching the outage. It reports no problem of its own."},
+ "solidgate.com/y0t7nv6k8320@cloudflare-2025-11-18": {"is": "none", "read": "named", "why": "The text only says that the company is watching the outage. It reports no problem of its own."},
+ "coinmotion.com/hd83805zgc4p@cloudflare-2025-11-18": {"is": "named", "read": "none", "why": "The text names Cloudflare with a spelling mistake."},
+ "zemplerbank.com/2gzm9vdrpjj7@cloudflare-2025-11-18": {"is": "upstream", "read": "none", "why": "The text blames a supplier without a name, in words the search did not know: third party issue."},
+ "zemplerbank.com/d01tprhtxw9q@azure-2025-10-29": {"is": "none", "read": "upstream", "why": "The text blames another kind of supplier, not the failed cloud: a sender of text messages."},
+ "altery.com/3y1r0mxspmkx@cloudflare-2025-11-18": {"is": "none", "read": "upstream", "why": "The text blames another kind of supplier, not the failed cloud: a crypto network."},
+ "solarisgroup.com/0xzxq6nx4fzt@cloudflare-2025-11-18": {"is": "none", "read": "upstream", "why": "The text blames another kind of supplier, not the failed cloud: a service for company checks."},
+ "wirexapp.com/7qjbc38z37jw@aws-2026-11-11": {"is": "none", "read": "upstream", "why": "The text blames another kind of supplier, not the failed cloud: a login service."},
+ "drivewealth.com/5j3brgrmxyj7@azure-2026-12-13": {"is": "none", "read": "named", "why": "Another problem of Microsoft on the same day, a security gap. The outage was storage and name resolution."}
+}
